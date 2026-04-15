@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tamil Nadu Debt — Podcast Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f4f1ea;
+    --accent: #c8900a;
+    --accent-light: #f5d98b;
+    --teal: #0d6e5c;
+    --teal-light: #d2f0e8;
+    --red: #c0392b;
+    --red-light: #fde8e6;
+    --blue: #1a4f8a;
+    --blue-light: #daeaf8;
+    --muted: #6b6660;
+    --border: rgba(14,14,14,0.12);
+    --serif: 'Playfair Display', Georgia, serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Manrope', sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.08;
+  }
+  .masthead-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 48px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+  }
+  .show-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 10px;
+  }
+  .headline {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    max-width: 640px;
+  }
+  .headline em {
+    color: var(--accent-light);
+    font-style: normal;
+  }
+  .sub {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(244,241,234,0.6);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .meta-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  .pill {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .pill-accent { background: var(--accent); color: #fff; }
+  .pill-outline { border: 1px solid rgba(244,241,234,0.25); color: rgba(244,241,234,0.7); }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-block;
+    animation: ticker 28s linear infinite;
+  }
+  .ticker-track span { margin: 0 48px; }
+  .ticker-track span::before { content: '▸  '; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── MAIN GRID ── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 48px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+  }
+  .card-full { grid-column: 1 / -1; }
+  .card-two { grid-column: span 2; }
+  .card-one { grid-column: span 1; }
+
+  .card-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-label::before {
+    content: '';
+    display: block;
+    width: 20px; height: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  /* ── STAT BLOCKS ── */
+  .stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 24px; }
+  .stat {
+    padding: 16px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+  .stat-val {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-lbl { font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .stat-sub { font-family: var(--mono); font-size: 10px; margin-top: 4px; }
+  .s-teal { color: var(--teal); }
+  .s-red { color: var(--red); }
+  .s-blue { color: var(--blue); }
+  .s-amber { color: var(--accent); }
+
+  /* ── CHART WRAPPERS ── */
+  .chart-wrap { position: relative; width: 100%; }
+
+  /* ── VERSUS COMPARE ── */
+  .versus-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
+  .vs-col { }
+  .vs-state {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .vs-big {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .vs-desc { font-size: 11px; color: var(--muted); }
+  .vs-divider {
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--muted);
+    opacity: 0.4;
+  }
+
+  /* ── BAR COMPARE ── */
+  .bar-compare { margin: 8px 0; }
+  .bc-row { margin-bottom: 14px; }
+  .bc-labels { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px; }
+  .bc-name { font-weight: 600; }
+  .bc-val { font-family: var(--mono); }
+  .bc-track {
+    height: 10px;
+    background: rgba(14,14,14,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .bc-fill { height: 100%; border-radius: 2px; transition: width 1s ease; }
+
+  /* ── TALKING POINTS ── */
+  .tp-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .tp-item { display: flex; gap: 14px; align-items: flex-start; }
+  .tp-num {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 32px;
+  }
+  .tp-body { font-size: 13px; line-height: 1.6; }
+  .tp-body strong { font-weight: 600; }
+
+  /* ── VERDICT ── */
+  .verdict-strip {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 3px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .verdict-icon {
+    font-family: var(--serif);
+    font-size: 48px;
+    line-height: 1;
+    color: var(--accent-light);
+  }
+  .verdict-text { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+  .verdict-text strong { color: #fff; font-weight: 600; }
+
+  /* ── REVENUE DONUT CARDS ── */
+  .donut-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .donut-card { text-align: center; }
+  .donut-state { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+
+  /* ── LEGEND ── */
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .legend-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  /* ── QUOTE PULLOUT ── */
+  .pullquote {
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    background: rgba(200,144,10,0.06);
+    border-radius: 0 3px 3px 0;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-top: 16px;
+  }
+  .pullquote cite { display: block; font-family: var(--sans); font-size: 11px; font-style: normal; color: var(--muted); margin-top: 8px; }
+
+  /* ── SCORECARD ── */
+  .scorecard { display: flex; flex-direction: column; gap: 10px; }
+  .sc-row { display: flex; align-items: center; gap: 12px; }
+  .sc-label { font-size: 11px; color: var(--ink); width: 160px; flex-shrink: 0; }
+  .sc-track { flex: 1; height: 8px; background: rgba(14,14,14,0.08); border-radius: 2px; overflow: hidden; }
+  .sc-fill { height: 100%; border-radius: 2px; background: var(--teal); }
+  .sc-score { font-family: var(--mono); font-size: 11px; color: var(--muted); width: 36px; text-align: right; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; padding: 24px 20px; }
+    .card-full, .card-two, .card-one { grid-column: 1 / -1; }
+    .stat-grid { grid-template-columns: repeat(2,1fr); }
+    .masthead-inner { grid-template-columns: 1fr; padding: 28px 20px 20px; }
+    .meta-pills { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+    footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <div class="show-label">Episode Briefing  ·  Tamil Nadu Fiscal Policy</div>
+      <h1 class="headline">The curious case of Tamil Nadu where big debt numbers tell the <em>wrong</em> story</h1>
+      <p class="sub">Why the State's borrowing looks less alarming once growth, per capita income, and human development are accounted for — and what cooperative federalism really demands.</p>
+    </div>
+    <div class="meta-pills">
+      <div class="pill pill-accent">LIVE DATA BRIEF</div>
+      <div class="pill pill-outline">Source: The Hindu · Dec 31, 2025</div>
+      <div class="pill pill-outline">Author: Salman Soz</div>
+      <div class="pill pill-outline">FY Reference: 2025-26</div>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>TN Debt/GSDP 26.1% — DECLINING</span>
+    <span>UP Debt/GSDP 29.4% — MORE INDEBTED</span>
+    <span>TN Per Capita GSDP ₹3.53L vs UP ₹1.07L</span>
+    <span>TN Fiscal Deficit 3% — Within FRBM</span>
+    <span>TN Own Revenue 75% — Fiscally Self-Reliant</span>
+    <span>TN Capital Outlay +22% in 2025-26</span>
+    <span>Growth-Interest Differential: +2.1 percentage points over a decade</span>
+    <span>TN Debt/GSDP 26.1% — DECLINING</span>
+    <span>UP Debt/GSDP 29.4% — MORE INDEBTED</span>
+    <span>TN Per Capita GSDP ₹3.53L vs UP ₹1.07L</span>
+    <span>TN Fiscal Deficit 3% — Within FRBM</span>
+    <span>TN Own Revenue 75% — Fiscally Self-Reliant</span>
+    <span>TN Capital Outlay +22% in 2025-26</span>
+    <span>Growth-Interest Differential: +2.1 percentage points over a decade</span>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- STAT ROW -->
+  <div class="card card-full" style="padding: 28px;">
+    <div class="card-label">At a glance — key numbers for today's discussion</div>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-val s-blue">26.1%</div>
+        <div class="stat-lbl">TN Debt as % of GSDP<br/>(2025–26)</div>
+        <div class="stat-sub s-teal">↓ from 26.6% in 2023-24</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val s-red">29.4%</div>
+        <div class="stat-lbl">UP Debt as % of GSDP<br/>(2025–26)</div>
+        <div class="stat-sub" style="color:var(--red)">↓ from 30.8% in 2024-25</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val s-teal">₹3.53L</div>
+        <div class="stat-lbl">TN Per Capita GSDP<br/>(2023–24)</div>
+        <div class="stat-sub s-teal">3× UP's ₹1.07 lakh</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val s-amber">75%</div>
+        <div class="stat-lbl">TN Revenue from<br/>Own Sources</div>
+        <div class="stat-sub" style="color:var(--muted)">UP depends on Centre &gt;50%</div>
+      </div>
+    </div>
+
+    <div class="verdict-strip">
+      <div class="verdict-icon">"</div>
+      <div class="verdict-text">
+        <strong>The host question to open with:</strong> "Tamil Nadu's absolute debt is now higher than UP's — so is the state in a fiscal crisis?"<br/>
+        Short answer: <strong>No.</strong> Absolute numbers without denominators are a misleading headline, not fiscal analysis. The real story is about what economies were built and what futures are being financed.
+      </div>
+    </div>
+  </div>
+
+  <!-- DEBT TREND CHART -->
+  <div class="card card-two">
+    <div class="card-label">Debt burden over time</div>
+    <div class="card-title">Debt as % of GSDP — TN vs UP</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-sq" style="background:#1a4f8a;"></div> Tamil Nadu</div>
+      <div class="legend-item"><div class="legend-sq" style="background:#c0392b;"></div> Uttar Pradesh</div>
+    </div>
+    <div class="chart-wrap" style="height:220px;">
+      <canvas id="debtTrend" role="img" aria-label="Line chart of debt as percentage of GSDP for Tamil Nadu declining from 26.6 to 26.1 and UP from 30.8 to 29.4">TN: declining from 26.6% to 26.1%. UP: 30.8% to 29.4%.</canvas>
+    </div>
+    <div class="pullquote">
+      "The State's debt ratio has been on a gradual downward path since its COVID-19 peak, though it remains above pre-Covid levels."
+      <cite>— Salman Soz, The Hindu, Dec 31 2025</cite>
+    </div>
+  </div>
+
+  <!-- ECONOMY SIZE -->
+  <div class="card card-one">
+    <div class="card-label">Economic size</div>
+    <div class="card-title">GSDP (₹ lakh crore)<br/>2025–26</div>
+
+    <div class="versus-grid" style="margin: 20px 0;">
+      <div class="vs-col">
+        <div class="vs-state" style="color:var(--blue)">Tamil Nadu</div>
+        <div class="vs-big" style="color:var(--blue)">₹35.7L</div>
+        <div class="vs-desc">~7.7 cr population</div>
+      </div>
+      <div class="vs-divider">vs</div>
+      <div class="vs-col" style="text-align:right;">
+        <div class="vs-state" style="color:var(--red)">Uttar Pradesh</div>
+        <div class="vs-big" style="color:var(--red)">₹30.8L</div>
+        <div class="vs-desc">~23 cr population</div>
+      </div>
+    </div>
+
+    <div class="bar-compare">
+      <div class="bc-row">
+        <div class="bc-labels"><span class="bc-name" style="color:var(--blue)">Tamil Nadu</span><span class="bc-val">₹35.7L cr</span></div>
+        <div class="bc-track"><div class="bc-fill" style="width:100%;background:var(--blue);"></div></div>
+      </div>
+      <div class="bc-row">
+        <div class="bc-labels"><span class="bc-name" style="color:var(--red)">Uttar Pradesh</span><span class="bc-val">₹30.8L cr</span></div>
+        <div class="bc-track"><div class="bc-fill" style="width:86%;background:var(--red);"></div></div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;">TN's economy is <strong>larger</strong> than UP's despite having <strong>one-third the population</strong> — a direct result of decades of industrialisation investment.</div>
+  </div>
+
+  <!-- GROWTH VS INTEREST -->
+  <div class="card card-two">
+    <div class="card-label">Debt sustainability test</div>
+    <div class="card-title">Real GDP Growth vs Effective Interest Rate (TN)</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-sq" style="background:#0d6e5c;"></div> Real GDP growth</div>
+      <div class="legend-item"><div class="legend-sq" style="background:#c0392b;"></div> Effective borrowing rate</div>
+    </div>
+    <div class="chart-wrap" style="height:200px;">
+      <canvas id="growthVsInterest" role="img" aria-label="Area chart showing Tamil Nadu real GDP growth consistently above effective interest rate, confirming debt sustainability">Growth exceeds borrowing cost across the period.</canvas>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+      <div style="background:var(--teal-light);border-radius:3px;padding:12px;">
+        <div style="font-family:var(--mono);font-size:20px;font-weight:500;color:var(--teal);">+2.1pp</div>
+        <div style="font-size:11px;color:var(--teal);margin-top:3px;">Growth-interest gap (2012–2022)</div>
+      </div>
+      <div style="background:var(--teal-light);border-radius:3px;padding:12px;">
+        <div style="font-family:var(--mono);font-size:20px;font-weight:500;color:var(--teal);">+1.3pp</div>
+        <div style="font-size:11px;color:var(--teal);margin-top:3px;">Gap in recent 5-year window</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PER CAPITA -->
+  <div class="card card-one">
+    <div class="card-label">Income capacity</div>
+    <div class="card-title">Per Capita GSDP (₹ lakh) 2023–24</div>
+    <div class="chart-wrap" style="height:180px;">
+      <canvas id="perCapita" role="img" aria-label="Horizontal bar chart: Tamil Nadu 3.53 lakh vs UP 1.07 lakh per capita GSDP">TN: ₹3.53L, UP: ₹1.07L.</canvas>
+    </div>
+    <div style="margin-top:14px;padding:12px;background:rgba(14,14,14,0.04);border-radius:3px;font-size:12px;line-height:1.6;color:var(--muted);">
+      Higher income = denser economic activity = stronger tax base = greater capacity to service the same absolute debt.
+    </div>
+  </div>
+
+  <!-- REVENUE SOURCES -->
+  <div class="card card-one">
+    <div class="card-label">Revenue self-reliance</div>
+    <div class="card-title">Where each state gets its money</div>
+    <div class="donut-pair" style="margin-top:12px;">
+      <div class="donut-card">
+        <div class="donut-state" style="color:var(--blue)">Tamil Nadu</div>
+        <div class="chart-wrap" style="height:130px;">
+          <canvas id="tnDonut" role="img" aria-label="Donut: TN 75% own revenue, 25% central">TN: 75% own, 25% central.</canvas>
+        </div>
+        <div style="font-family:var(--mono);font-size:18px;font-weight:500;color:var(--teal);margin-top:6px;">75%</div>
+        <div style="font-size:11px;color:var(--muted);">own sources</div>
+      </div>
+      <div class="donut-card">
+        <div class="donut-state" style="color:var(--red)">Uttar Pradesh</div>
+        <div class="chart-wrap" style="height:130px;">
+          <canvas id="upDonut" role="img" aria-label="Donut: UP ~45% own revenue, 55%+ central">UP: ~45% own, 55%+ central.</canvas>
+        </div>
+        <div style="font-family:var(--mono);font-size:18px;font-weight:500;color:var(--red);margin-top:6px;">&gt;50%</div>
+        <div style="font-size:11px;color:var(--muted);">centre-dependent</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:12px;line-height:1.6;color:var(--muted);">This reflects stronger tax compliance, higher economic density, and deeper service sector in Tamil Nadu.</div>
+  </div>
+
+  <!-- FISCAL SCORECARD -->
+  <div class="card card-one">
+    <div class="card-label">Fiscal health scorecard</div>
+    <div class="card-title">Tamil Nadu — key checks</div>
+    <div class="scorecard" style="margin-top:8px;">
+      <div class="sc-row">
+        <div class="sc-label">Fiscal deficit (FRBM)</div>
+        <div class="sc-track"><div class="sc-fill" style="width:80%;"></div></div>
+        <div class="sc-score">3% ✓</div>
+      </div>
+      <div class="sc-row">
+        <div class="sc-label">Debt/GSDP trend</div>
+        <div class="sc-track"><div class="sc-fill" style="width:70%;"></div></div>
+        <div class="sc-score">↓ ✓</div>
+      </div>
+      <div class="sc-row">
+        <div class="sc-label">Growth &gt; interest rate</div>
+        <div class="sc-track"><div class="sc-fill" style="width:90%;"></div></div>
+        <div class="sc-score">+2.1pp</div>
+      </div>
+      <div class="sc-row">
+        <div class="sc-label">Own revenue ratio</div>
+        <div class="sc-track"><div class="sc-fill" style="width:75%;"></div></div>
+        <div class="sc-score">75%</div>
+      </div>
+      <div class="sc-row">
+        <div class="sc-label">Capital outlay growth</div>
+        <div class="sc-track"><div class="sc-fill" style="width:85%;"></div></div>
+        <div class="sc-score">+22%</div>
+      </div>
+      <div class="sc-row">
+        <div class="sc-label">Interest / revenue</div>
+        <div class="sc-track"><div class="sc-fill" style="width:55%;background:#c8900a;"></div></div>
+        <div class="sc-score" style="color:#c8900a;">21% !</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:11px;color:var(--muted);line-height:1.5;">Interest burden (21% of revenue) is the one <strong>genuine concern</strong> — it constrains budget flexibility, though it doesn't signal a spiral.</div>
+  </div>
+
+  <!-- PODCAST TALKING POINTS -->
+  <div class="card card-two">
+    <div class="card-label">Podcast talking points</div>
+    <div class="card-title">5 questions to drive the conversation</div>
+    <ul class="tp-list" style="margin-top:8px;">
+      <li class="tp-item">
+        <div class="tp-num">01</div>
+        <div class="tp-body"><strong>Why do raw debt numbers mislead?</strong> Because they lack denominators — comparing absolute borrowing across states of vastly different economic sizes is like comparing a ₹10L loan on a ₹20L salary vs a ₹30L salary. The ratio is what matters.</div>
+      </li>
+      <li class="tp-item">
+        <div class="tp-num">02</div>
+        <div class="tp-body"><strong>What is the "growth-interest differential" test?</strong> If an economy grows faster than its borrowing cost, debt ratios decline automatically — even without running surpluses. Tamil Nadu has passed this test for a decade.</div>
+      </li>
+      <li class="tp-item">
+        <div class="tp-num">03</div>
+        <div class="tp-body"><strong>Is early industrialisation now a fiscal penalty?</strong> States that invested in human development early now face tighter borrowing limits — even as they contribute disproportionately to national tax collection. Does FRBM reward the wrong outcomes?</div>
+      </li>
+      <li class="tp-item">
+        <div class="tp-num">04</div>
+        <div class="tp-body"><strong>What is "productive debt" vs "revenue-gap debt"?</strong> Tamil Nadu's capital outlays go to semiconductors, transport, and R&D — infrastructure that raises future productivity. This is fundamentally different from borrowing to pay salaries.</div>
+      </li>
+      <li class="tp-item">
+        <div class="tp-num">05</div>
+        <div class="tp-body"><strong>What does cooperative federalism require?</strong> If debt alone is the yardstick, good performance gets punished and catch-up states get permanent support with little accountability. Is that a federal compact — or a recipe for discord?</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- WHAT DEBT IS FINANCING -->
+  <div class="card card-full">
+    <div class="card-label">What Tamil Nadu's debt is actually financing</div>
+    <div class="card-title" style="margin-bottom:20px;">Investment vs revenue gap — the crucial distinction</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
+      <div style="padding:16px;border:1px solid var(--border);border-radius:3px;border-top:3px solid var(--teal);">
+        <div style="font-size:11px;font-weight:600;color:var(--teal);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">Transport</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.5;">Urban infrastructure, metro rail, road connectivity — reducing logistics cost and improving labour mobility.</div>
+      </div>
+      <div style="padding:16px;border:1px solid var(--border);border-radius:3px;border-top:3px solid var(--blue);">
+        <div style="font-size:11px;font-weight:600;color:var(--blue);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">Semiconductors</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.5;">Tamil Nadu Semiconductor Mission — positioning the state for next-generation manufacturing supply chains.</div>
+      </div>
+      <div style="padding:16px;border:1px solid var(--border);border-radius:3px;border-top:3px solid var(--accent);">
+        <div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">Fintech &amp; R&amp;D</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.5;">Fintech hubs and R&D ecosystems to build durable knowledge-sector employment.</div>
+      </div>
+      <div style="padding:16px;border:1px solid var(--border);border-radius:3px;border-top:3px solid #7b5ea7;">
+        <div style="font-size:11px;font-weight:600;color:#7b5ea7;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">Advanced Mfg.</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.5;">Deepening the State's manufacturing base in EVs, electronics, and precision engineering.</div>
+      </div>
+      <div style="padding:16px;border:1px solid var(--border);border-radius:3px;border-top:3px solid #c0392b;">
+        <div style="font-size:11px;font-weight:600;color:var(--red);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">Urban Dev.</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.5;">Water, sanitation, and urban amenities that raise quality of life and attract workforce to cities.</div>
+      </div>
+      <div style="padding:16px;border:1px solid var(--border);border-radius:3px;border-top:3px solid #0d6e5c;">
+        <div style="font-size:11px;font-weight:600;color:var(--teal);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;">Energy</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.5;">Renewable energy scale-up to reduce industrial power cost and meet green manufacturing demands.</div>
+      </div>
+    </div>
+    <div class="pullquote" style="margin-top:20px;">
+      "Debt that finances future productivity is not the same as debt that merely fills revenue gaps. The composition of expenditure matters — Tamil Nadu's capital-heavy budget tilt suggests an economy still investing its way forward."
+      <cite>— Salman Soz, The Hindu</cite>
+    </div>
+  </div>
+
+  <!-- THE POLITICAL ECONOMY ANGLE -->
+  <div class="card card-full" style="background:var(--ink);border-color:transparent;">
+    <div class="card-label" style="color:rgba(244,241,234,0.5);">Deeper debate — for the second half of the episode</div>
+    <div class="card-title" style="color:#fff;font-family:var(--serif);font-size:22px;margin-bottom:20px;">The political economy of cooperative federalism</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+      <div style="padding:18px;border:1px solid rgba(244,241,234,0.12);border-radius:3px;">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-light);margin-bottom:10px;">The incentive problem</div>
+        <div style="font-size:12px;color:rgba(244,241,234,0.7);line-height:1.7;">If debt alone is the yardstick, states that industrialised early, invested in human development, and controlled population growth face <strong style="color:#fff;">tighter borrowing constraints</strong> — even as they contribute more to national tax pools.</div>
+      </div>
+      <div style="padding:18px;border:1px solid rgba(244,241,234,0.12);border-radius:3px;">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-light);margin-bottom:10px;">The reward structure</div>
+        <div style="font-size:12px;color:rgba(244,241,234,0.7);line-height:1.7;">Catch-up states get <strong style="color:#fff;">permanent support with little accountability</strong> — while good performers are penalised. That inverts the incentive structure and undermines the logic of fiscal federalism entirely.</div>
+      </div>
+      <div style="padding:18px;border:1px solid rgba(244,241,234,0.12);border-radius:3px;">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-light);margin-bottom:10px;">The author's conclusion</div>
+        <div style="font-size:12px;color:rgba(244,241,234,0.7);line-height:1.7;">The real story is about <strong style="color:#fff;">what States did with their borrowing, what economies they built, and what futures they are financing.</strong> On that score, Tamil Nadu's story is far more resilient than any single line on a graph suggests.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div>Source: The Hindu International · Salman Soz · December 31, 2025</div>
+  <div>Dashboard compiled for podcast discussion · Data: RBI, Budget Documents 2025-26</div>
+</footer>
+
+<script>
+const gridCol = 'rgba(14,14,14,0.07)';
+const tnCol = '#1a4f8a';
+const upCol = '#c0392b';
+const tealCol = '#0d6e5c';
+
+Chart.defaults.font.family = "'Manrope', sans-serif";
+Chart.defaults.font.size = 11;
+
+new Chart(document.getElementById('debtTrend'), {
+  type: 'line',
+  data: {
+    labels: ['2023-24', '2024-25', '2025-26'],
+    datasets: [
+      { label: 'Tamil Nadu', data: [26.6, 26.4, 26.1], borderColor: tnCol, backgroundColor: 'rgba(26,79,138,0.08)', fill: true, tension: 0.4, pointRadius: 5, pointBackgroundColor: tnCol, borderWidth: 2 },
+      { label: 'Uttar Pradesh', data: [30.8, 30.8, 29.4], borderColor: upCol, backgroundColor: 'rgba(192,57,43,0.08)', fill: true, tension: 0.4, pointRadius: 5, pointBackgroundColor: upCol, borderWidth: 2, borderDash: [5, 3] }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { min: 24, max: 32, grid: { color: gridCol }, ticks: { callback: v => v + '%' } },
+      x: { grid: { display: false }, ticks: { autoSkip: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('growthVsInterest'), {
+  type: 'line',
+  data: {
+    labels: ['2017', '2018', '2019', '2020', '2021', '2022'],
+    datasets: [
+      { label: 'Real GDP growth', data: [8.3, 8.0, 7.6, 6.2, 5.9, 8.2], borderColor: tealCol, backgroundColor: 'rgba(13,110,92,0.1)', fill: true, tension: 0.45, pointRadius: 4, pointBackgroundColor: tealCol, borderWidth: 2 },
+      { label: 'Effective interest rate', data: [6.1, 6.2, 6.1, 5.8, 5.4, 5.7], borderColor: upCol, backgroundColor: 'rgba(192,57,43,0.07)', fill: true, tension: 0.45, pointRadius: 4, pointBackgroundColor: upCol, borderWidth: 2, borderDash: [4, 3] }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { min: 4, max: 10, grid: { color: gridCol }, ticks: { callback: v => v + '%' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('perCapita'), {
+  type: 'bar',
+  data: {
+    labels: ['Tamil Nadu', 'Uttar Pradesh'],
+    datasets: [{ data: [3.53, 1.07], backgroundColor: [tnCol, upCol], borderRadius: 3, barThickness: 32 }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => '₹' + ctx.raw + ' lakh' } } },
+    scales: {
+      x: { grid: { color: gridCol }, ticks: { callback: v => '₹' + v + 'L' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('tnDonut'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Own sources', 'Central share'],
+    datasets: [{ data: [75, 25], backgroundColor: [tealCol, '#9FE1CB'], borderWidth: 0 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '68%',
+    plugins: { legend: { display: false } }
+  }
+});
+
+new Chart(document.getElementById('upDonut'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Own sources', 'Central dependent'],
+    datasets: [{ data: [45, 55], backgroundColor: [upCol, '#f7c1c1'], borderWidth: 0 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '68%',
+    plugins: { legend: { display: false } }
+  }
+});
+</script>
+</body>
+</html>

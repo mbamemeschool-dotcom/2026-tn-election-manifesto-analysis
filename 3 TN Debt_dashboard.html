@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Nadu Debt · Data Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e0f;
+    --bg2: #141416;
+    --bg3: #1c1c1f;
+    --bg4: #242428;
+    --rule: rgba(255,255,255,0.08);
+    --rule2: rgba(255,255,255,0.14);
+    --text: #e8e4db;
+    --text2: #9a9690;
+    --text3: #5a5854;
+    --gold: #c8a96e;
+    --gold2: #e8c98a;
+    --red: #c94040;
+    --red2: #e85555;
+    --green: #3a9e6a;
+    --green2: #52c485;
+    --blue: #3a72c4;
+    --blue2: #5590e8;
+    --amber: #c4823a;
+    --amber2: #e8a055;
+    --grid: rgba(255,255,255,0.05);
+    --tick: #5a5854;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  /* ── TICKER TAPE ── */
+  .ticker {
+    background: var(--gold);
+    color: #0e0e0f;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 6px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 40s linear infinite;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 3.5rem 2rem 3rem;
+    border-bottom: 1px solid var(--rule2);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: 'DEBT';
+    position: absolute;
+    right: -0.02em;
+    top: -0.1em;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(140px, 22vw, 260px);
+    color: rgba(200,169,110,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+  .hero-kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-kicker::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+    max-width: 800px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-deck {
+    font-size: 1.1rem;
+    color: var(--text2);
+    max-width: 680px;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .hero-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1.5rem;
+  }
+  .source-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border: 1px solid var(--rule2);
+    border-radius: 2px;
+    color: var(--text3);
+    background: var(--bg3);
+  }
+  .source-tag.primary {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(200,169,110,0.06);
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 14px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    user-select: none;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .nav-tab:hover { color: var(--text2); }
+  .nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 2.5rem 2rem 3rem; max-width: 1200px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ── SECTION HEADERS ── */
+  .sec-header { margin-bottom: 2rem; }
+  .sec-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .sec-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    letter-spacing: 0.02em;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+  .sec-intro {
+    font-size: 1rem;
+    color: var(--text2);
+    max-width: 720px;
+    line-height: 1.65;
+    font-style: italic;
+  }
+
+  /* ── KPI STRIP ── */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .kpi {
+    background: var(--bg2);
+    padding: 1.2rem 1.1rem;
+  }
+  .kpi-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .kpi-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text3);
+    margin-top: 5px;
+  }
+  .kpi-value.gold { color: var(--gold2); }
+  .kpi-value.green { color: var(--green2); }
+  .kpi-value.red { color: var(--red2); }
+  .kpi-value.blue { color: var(--blue2); }
+  .kpi-value.amber { color: var(--amber2); }
+
+  /* ── CHART CARDS ── */
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 16px;
+    margin-bottom: 1.5rem;
+  }
+  .chart-grid.full { grid-template-columns: 1fr; }
+  .chart-grid.thirds { grid-template-columns: repeat(3, 1fr); }
+
+  .chart-card {
+    background: var(--bg2);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.5rem;
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .chart-card-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 4px;
+  }
+  .chart-card-sub {
+    font-size: 13px;
+    color: var(--text3);
+    margin-bottom: 1.2rem;
+    line-height: 1.4;
+  }
+  .chart-wrap { position: relative; width: 100%; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .leg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text2);
+  }
+  .leg-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .leg-dash {
+    width: 20px;
+    height: 0;
+    border-top: 2px dashed;
+    flex-shrink: 0;
+  }
+
+  /* ── QUOTE BLOCK ── */
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+    background: rgba(200,169,110,0.04);
+    border-radius: 0 4px 4px 0;
+    margin: 1.5rem 0;
+  }
+  .quote-text {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .quote-cite {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    margin-top: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── DEBATE GRID ── */
+  .debate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 1.5rem 0;
+  }
+  .debate-card {
+    border-radius: 4px;
+    padding: 1.5rem;
+    border: 1px solid;
+  }
+  .debate-card.green-card {
+    background: rgba(58,158,106,0.06);
+    border-color: rgba(58,158,106,0.3);
+  }
+  .debate-card.red-card {
+    background: rgba(201,64,64,0.06);
+    border-color: rgba(201,64,64,0.3);
+  }
+  .debate-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .green-card .debate-label { color: var(--green2); }
+  .red-card .debate-label { color: var(--red2); }
+  .debate-point {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text2);
+    padding-left: 1rem;
+    border-left: 2px solid;
+    margin-bottom: 1rem;
+  }
+  .green-card .debate-point { border-color: var(--green); }
+  .red-card .debate-point { border-color: var(--red); }
+  .debate-src {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text3);
+    display: block;
+    margin-top: 3px;
+  }
+
+  /* ── ARTICLE CARDS ── */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 1.5rem;
+  }
+  .article-card {
+    background: var(--bg2);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .article-card:hover { border-color: var(--rule2); }
+  .article-pub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .pub-hindu { background: rgba(200,169,110,0.15); color: var(--gold); }
+  .pub-bl { background: rgba(90,144,232,0.15); color: var(--blue2); }
+  .pub-bs { background: rgba(82,196,133,0.15); color: var(--green2); }
+  .pub-cppr { background: rgba(201,64,64,0.15); color: var(--red2); }
+  .pub-bt { background: rgba(196,130,58,0.15); color: var(--amber2); }
+  .article-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .article-desc {
+    font-size: 13.5px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .article-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+  }
+
+  /* ── ANNOTATION ── */
+  .annotation {
+    background: var(--bg3);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 4px 4px 0;
+    padding: 1rem 1.2rem;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text2);
+    margin: 1.2rem 0;
+  }
+  .annotation strong { color: var(--text); font-weight: 600; }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 1rem 0 1.5rem;
+  }
+  .compare-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule2);
+  }
+  .compare-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--text2);
+    line-height: 1.4;
+  }
+  .compare-table tr:hover td { background: var(--bg3); }
+  .compare-table td:first-child { color: var(--text); font-weight: 600; font-family: 'Crimson Pro', serif; font-size: 15px; }
+  .val-good { color: var(--green2); font-family: 'IBM Plex Mono', monospace; }
+  .val-warn { color: var(--amber2); font-family: 'IBM Plex Mono', monospace; }
+  .val-bad { color: var(--red2); font-family: 'IBM Plex Mono', monospace; }
+
+  /* ── FEDERAL TIMELINE ── */
+  .fc-timeline {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    margin: 1.5rem 0;
+  }
+  .fc-item {
+    background: var(--bg3);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .fc-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    margin-bottom: 6px;
+  }
+  .fc-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+  .fc-bar {
+    height: 4px;
+    background: var(--red);
+    margin-top: 6px;
+    border-radius: 2px;
+    transition: width 0.3s;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .chart-grid { grid-template-columns: 1fr; }
+    .chart-grid.thirds { grid-template-columns: 1fr; }
+    .debate-grid { grid-template-columns: 1fr; }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .fc-timeline { grid-template-columns: repeat(4, 1fr); }
+    .hero { padding: 2rem 1rem 2rem; }
+    .section { padding: 2rem 1rem; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-inner">
+    &nbsp;&nbsp;&nbsp;&nbsp;TN OUTSTANDING DEBT (FY26): ₹9.29 LAKH CRORE &nbsp;·&nbsp; DEBT-TO-GSDP: 26.1% (DECLINING) &nbsp;·&nbsp; FISCAL DEFICIT: 3% OF GSDP (WITHIN FRBM) &nbsp;·&nbsp; INTEREST BURDEN: ~21% OF REVENUE &nbsp;·&nbsp; GSDP FY26: ₹35.7 LAKH CRORE &nbsp;·&nbsp; PER CAPITA GSDP: ₹3.53 LAKH (3× UTTAR PRADESH) &nbsp;·&nbsp; OWN REVENUE: 75% &nbsp;·&nbsp; PROJECTED DEBT FY27: ₹10.71 LAKH CRORE &nbsp;·&nbsp; PRIMARY SOURCE: THE HINDU · SALMAN SOZ · DEC 31, 2025 &nbsp;&nbsp;&nbsp;&nbsp;
+  </span>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-kicker">Tamil Nadu · Fiscal Analysis · 2025–2026</p>
+    <h1>The curious case of Tamil Nadu where <span>big debt numbers</span> tell the wrong story</h1>
+    <p class="hero-deck">"Why the State's borrowing looks less 'alarming' once growth, per capita income and human development are taken into account — and how cooperative federalism is being tested in the process."</p>
+    <div class="hero-sources">
+      <span class="source-tag primary">★ Primary: The Hindu · Salman Soz · Dec 31, 2025</span>
+      <span class="source-tag">The Hindu Business Line · Apr 4, 2026</span>
+      <span class="source-tag">Business Standard · Jan 24, 2026</span>
+      <span class="source-tag">CPPR Fiscal Analysis · Mar 4, 2026</span>
+      <span class="source-tag">BusinessToday · Apr 7, 2026</span>
+      <span class="source-tag">Interim Budget 2026–27 · Feb 17, 2026</span>
+      <span class="source-tag">CAG Report 2023–24</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-tabs" id="navTabs">
+  <button class="nav-tab active" onclick="showSection('overview')">Overview</button>
+  <button class="nav-tab" onclick="showSection('debt-trajectory')">Debt Trajectory</button>
+  <button class="nav-tab" onclick="showSection('comparative')">TN vs States</button>
+  <button class="nav-tab" onclick="showSection('fiscal-pressure')">Fiscal Pressure</button>
+  <button class="nav-tab" onclick="showSection('federal')">Federal Dimension</button>
+  <button class="nav-tab" onclick="showSection('debate')">The Debate</button>
+  <button class="nav-tab" onclick="showSection('articles')">Media Coverage</button>
+</nav>
+
+<div style="max-width:1200px; margin:0 auto;">
+
+<!-- ══════════════════════ OVERVIEW ══════════════════════ -->
+<section class="section active" id="overview">
+  <div class="sec-header">
+    <p class="sec-eyebrow">At a glance</p>
+    <h2 class="sec-title">Six numbers to anchor the debate</h2>
+    <p class="sec-intro">Tamil Nadu's debt crossed ₹9 lakh crore — triggering alarm bells before the 2026 election. But these KPIs together tell a far more complete story than any single headline figure.</p>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label">Outstanding debt (FY26)</div>
+      <div class="kpi-value gold">₹9.29L cr</div>
+      <div class="kpi-note">State govt. estimate</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Debt-to-GSDP ratio</div>
+      <div class="kpi-value green">26.1%</div>
+      <div class="kpi-note">Down from 26.6% in FY24 ↓</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Fiscal deficit (FY26)</div>
+      <div class="kpi-value green">3.0% GSDP</div>
+      <div class="kpi-note">Within FRBM limit ✓</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Interest / revenue</div>
+      <div class="kpi-value red">~21%</div>
+      <div class="kpi-note">Among India's highest</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Revenue deficit (FY26 RE)</div>
+      <div class="kpi-value amber">₹69,129 cr</div>
+      <div class="kpi-note">Up from ₹36K cr in FY23</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Projected debt (FY27)</div>
+      <div class="kpi-value gold">₹10.71L cr</div>
+      <div class="kpi-note">Interim Budget estimate</div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-card-title">Debt-to-GSDP ratio · FY20–FY27</div>
+      <div class="chart-card-sub">The only meaningful measure — declining since pandemic peak</div>
+      <div class="legend">
+        <div class="leg"><span class="leg-sq" style="background:#c8a96e;"></span>Tamil Nadu</div>
+        <div class="leg"><span class="leg-dash" style="border-color:#c94040;color:#c94040;"></span>Uttar Pradesh</div>
+        <div class="leg"><span class="leg-dash" style="border-color:#3a9e6a;color:#3a9e6a;"></span>FRBM ceiling (~33%)</div>
+      </div>
+      <div class="chart-wrap" style="height:240px;">
+        <canvas id="c1" role="img" aria-label="Debt-to-GSDP trend chart for Tamil Nadu and UP">TN declined from peak 26.8% to 26.1%. UP higher at 29.4%.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Absolute outstanding debt · FY23–FY27</div>
+      <div class="chart-card-sub">The number that sparked the "alarming" headline</div>
+      <div class="legend">
+        <div class="leg"><span class="leg-sq" style="background:#c8a96e;"></span>Tamil Nadu</div>
+        <div class="leg"><span class="leg-sq" style="background:#c94040;"></span>Uttar Pradesh</div>
+      </div>
+      <div class="chart-wrap" style="height:240px;">
+        <canvas id="c2" role="img" aria-label="Absolute debt comparison TN vs UP">TN absolute debt now higher than UP though TN economy is larger.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p class="quote-text">"Absolute comparisons without denominators make for good headlines, but weak analysis. Tamil Nadu's economy, at ₹35.7 lakh crore GSDP, is significantly larger per capita than Uttar Pradesh's ₹30.8 lakh crore economy — despite UP having nearly three times the population."</p>
+    <p class="quote-cite">— Salman Soz · The Hindu · December 31, 2025 (Primary Source)</p>
+  </div>
+</section>
+
+<!-- ══════════════════════ DEBT TRAJECTORY ══════════════════════ -->
+<section class="section" id="debt-trajectory">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Debt trajectory · 2013–2027</p>
+    <h2 class="sec-title">The long arc of borrowing</h2>
+    <p class="sec-intro">Tamil Nadu's debt story spans three distinct phases: fiscal prudence (2005–2019), pandemic-driven deterioration, and post-2022 consolidation. Understanding each phase is essential.</p>
+  </div>
+
+  <div class="chart-grid full">
+    <div class="chart-card">
+      <div class="chart-card-title">Debt-to-GSDP long view · FY13 to FY27</div>
+      <div class="chart-card-sub">Three phases: consolidation → pandemic shock → recovery. Source: CAG reports, RBI State Finances, Budget documents</div>
+      <div class="legend">
+        <div class="leg"><span class="leg-sq" style="background:#c8a96e;"></span>TN Debt/GSDP %</div>
+        <div class="leg"><span class="leg-dash" style="border-color:#5a5854;color:#5a5854;"></span>FRBM 33% ceiling</div>
+      </div>
+      <div class="chart-wrap" style="height:280px;">
+        <canvas id="c3" role="img" aria-label="Tamil Nadu debt trajectory FY13 to FY27">Long-run debt ratio showing pandemic spike and subsequent decline.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-card-title">Growth vs. borrowing cost · FY13–FY24</div>
+      <div class="chart-card-sub">When growth exceeds cost of borrowing, debt ratios self-correct. TN has passed this test consistently — +2.1pp over 10 years, +1.3pp even through COVID window.</div>
+      <div class="legend">
+        <div class="leg"><span class="leg-sq" style="background:#3a9e6a;"></span>Real GSDP growth %</div>
+        <div class="leg"><span class="leg-dash" style="border-color:#c94040;color:#c94040;"></span>Real effective interest rate %</div>
+      </div>
+      <div class="chart-wrap" style="height:240px;">
+        <canvas id="c4" role="img" aria-label="Growth vs interest rate comparison for Tamil Nadu">Growth consistently exceeded borrowing cost by 2.1pp.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Fiscal deficit trajectory · FY20–FY27</div>
+      <div class="chart-card-sub">Fiscal deficit declining toward 3% FRBM limit. Primary deficits stayed below 2% of GSDP throughout.</div>
+      <div class="legend">
+        <div class="leg"><span class="leg-sq" style="background:#3a72c4;"></span>Fiscal deficit % of GSDP</div>
+        <div class="leg"><span class="leg-dash" style="border-color:#3a9e6a;color:#3a9e6a;"></span>FRBM 3% limit</div>
+      </div>
+      <div class="chart-wrap" style="height:240px;">
+        <canvas id="c5" role="img" aria-label="Fiscal deficit as percentage of GSDP">Fiscal deficit declining from 3.5% peak toward 3%.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <strong>Key finding from The Hindu (Salman Soz, Dec 31 2025):</strong> Over the 10-year period from 2012–13 to 2021–22, Tamil Nadu's average real GDP growth exceeded its average real effective interest rate by about 2.1 percentage points. Even in the 5-year post-pandemic window, this differential remained positive at 1.3 percentage points — the fundamental condition for debt sustainability.
+  </div>
+</section>
+
+<!-- ══════════════════════ COMPARATIVE ══════════════════════ -->
+<section class="section" id="comparative">
+  <div class="sec-header">
+    <p class="sec-eyebrow">State comparisons</p>
+    <h2 class="sec-title">TN vs. the rest — the denominator problem</h2>
+    <p class="sec-intro">Raw debt figures without economic context mislead. When you size debt against the economy that must service it, the story changes entirely.</p>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-card-title">Per capita GSDP (₹ lakh) · FY24</div>
+      <div class="chart-card-sub">TN's debt servicing capacity is 3× that of UP</div>
+      <div class="chart-wrap" style="height:230px;">
+        <canvas id="c6" role="img" aria-label="Per capita GSDP comparison">TN per capita 3.53 lakh vs UP 1.07 lakh.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Total GSDP (₹ lakh crore) · FY26</div>
+      <div class="chart-card-sub">TN's economy is larger despite 3× smaller population</div>
+      <div class="chart-wrap" style="height:230px;">
+        <canvas id="c7" role="img" aria-label="Total GSDP comparison">TN GSDP 35.7L cr vs UP 30.8L cr.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:16px;">
+    <div class="chart-card-title">Debt-to-GSDP · Major South Indian states (FY24–25)</div>
+    <div class="chart-card-sub">Tamil Nadu in context — not the worst performer by this metric. Source: Business Standard, RBI</div>
+    <div class="chart-wrap" style="height:220px;">
+      <canvas id="c8" role="img" aria-label="Debt to GSDP for major southern states">Kerala highest at 37%, TN at 26%, Karnataka at 27%.</canvas>
+    </div>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Indicator</th>
+        <th>Tamil Nadu</th>
+        <th>Uttar Pradesh</th>
+        <th>Kerala</th>
+        <th>Reading</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Debt-to-GSDP (FY26)</td>
+        <td class="val-good">26.1%</td>
+        <td class="val-warn">29.4%</td>
+        <td class="val-bad">37.2%</td>
+        <td>TN best among three</td>
+      </tr>
+      <tr>
+        <td>Per capita GSDP (FY24)</td>
+        <td class="val-good">₹3.53 lakh</td>
+        <td class="val-bad">₹1.07 lakh</td>
+        <td class="val-good">₹2.48 lakh</td>
+        <td>TN highest capacity</td>
+      </tr>
+      <tr>
+        <td>Own revenue share</td>
+        <td class="val-good">75%</td>
+        <td class="val-bad">~50%</td>
+        <td class="val-warn">~60%</td>
+        <td>TN most self-reliant</td>
+      </tr>
+      <tr>
+        <td>Fiscal deficit (FY26)</td>
+        <td class="val-good">3.0% GSDP</td>
+        <td class="val-warn">3.2% GSDP</td>
+        <td class="val-bad">4.1% GSDP</td>
+        <td>TN within FRBM</td>
+      </tr>
+      <tr>
+        <td>Interest / revenue</td>
+        <td class="val-warn">~21%</td>
+        <td class="val-warn">~18%</td>
+        <td class="val-bad">~25%</td>
+        <td>All under pressure</td>
+      </tr>
+      <tr>
+        <td>GSDP growth FY25</td>
+        <td class="val-good">11.2%</td>
+        <td class="val-warn">9.1%</td>
+        <td class="val-warn">8.3%</td>
+        <td>TN fastest</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════════════════ FISCAL PRESSURE ══════════════════════ -->
+<section class="section" id="fiscal-pressure">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Where the real risks are</p>
+    <h2 class="sec-title">Revenue deficit & structural commitments</h2>
+    <p class="sec-intro">Both camps agree on this: interest payments nearly doubling, revenue deficit worsening, and committed expenditure eating 60–68% of revenue receipts — these are genuine structural pressures.</p>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-card-title">Revenue deficit & interest payments · FY20–FY27</div>
+      <div class="chart-card-sub">Both rising sharply. Revenue deficit up 3× from FY20 to FY26 RE.</div>
+      <div class="legend">
+        <div class="leg"><span class="leg-sq" style="background:#3a72c4;"></span>Revenue deficit (₹ crore)</div>
+        <div class="leg"><span class="leg-sq" style="background:#c94040;"></span>Interest payments (₹ crore)</div>
+      </div>
+      <div class="chart-wrap" style="height:250px;">
+        <canvas id="c9" role="img" aria-label="Revenue deficit and interest payments">Revenue deficit and interest payments both rising significantly.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Committed expenditure breakdown</div>
+      <div class="chart-card-sub">60–68% of revenue locked into salaries, pensions & interest — leaving little fiscal discretion. Source: CPPR, Mar 2026</div>
+      <div class="chart-wrap" style="height:250px;">
+        <canvas id="c10" role="img" aria-label="Committed expenditure breakdown donut">Salaries 45%, interest 32%, pensions 23%.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-card-title">Revenue composition: own sources vs. central transfers</div>
+      <div class="chart-card-sub">TN raises 75% from own resources — a key strength. Source: Salman Soz, The Hindu</div>
+      <div class="legend">
+        <div class="leg"><span class="leg-sq" style="background:#3a9e6a;"></span>Own revenue</div>
+        <div class="leg"><span class="leg-sq" style="background:#3a72c4;"></span>Central transfers</div>
+      </div>
+      <div class="chart-wrap" style="height:230px;">
+        <canvas id="c11" role="img" aria-label="Revenue composition TN vs UP">TN 75% own, 25% central. UP 50-50.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Capital vs. revenue borrowing trend</div>
+      <div class="chart-card-sub">Is TN borrowing to invest or to survive? Capital outlay up 22% in FY26 — a productive signal.</div>
+      <div class="legend">
+        <div class="leg"><span class="leg-sq" style="background:#3a9e6a;"></span>Capital outlay (₹ crore)</div>
+        <div class="leg"><span class="leg-sq" style="background:#c94040;"></span>Revenue deficit (₹ crore)</div>
+      </div>
+      <div class="chart-wrap" style="height:230px;">
+        <canvas id="c12" role="img" aria-label="Capital vs revenue borrowing">Capital outlay rising faster than revenue deficit.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <strong>CPPR Analysis (Mar 4, 2026):</strong> The most binding constraint on Tamil Nadu's finances is the structure of its expenditure. Committed expenditure — salaries, pensions, interest — absorbed between 60–68% of revenue receipts from FY20–FY23. Interest payments as a share of committed expenditure rose from 27.1% in FY20 to 32.8% in FY24. Revenue deficits are structurally embedded, not episodic.
+  </div>
+</section>
+
+<!-- ══════════════════════ FEDERAL DIMENSION ══════════════════════ -->
+<section class="section" id="federal">
+  <div class="sec-header">
+    <p class="sec-eyebrow">The elephant in the room</p>
+    <h2 class="sec-title">Cooperative federalism & the devolution gap</h2>
+    <p class="sec-intro">The debate over TN's debt rarely confronts its structural cause: the systematic decline in Tamil Nadu's share of central tax devolution — a loss the state estimates at ₹3.17 lakh crore, roughly 33% of its current debt.</p>
+  </div>
+
+  <div class="quote-block">
+    <p class="quote-text">"If debt alone becomes the yardstick, the incentive structure gets inverted. Good performance gets punished, and catch-up states get permanent support with little accountability. That is not cooperative federalism. It is a recipe for discord."</p>
+    <p class="quote-cite">— Salman Soz · The Hindu · December 31, 2025 (Primary Source)</p>
+  </div>
+
+  <div class="chart-grid full">
+    <div class="chart-card">
+      <div class="chart-card-title">Tamil Nadu's share in central tax pool · 9th to 16th Finance Commission</div>
+      <div class="chart-card-sub">From 7.9% to 4.079% — a structural erosion that has cost TN an estimated ₹3.17 lakh crore over the years</div>
+      <div class="chart-wrap" style="height:260px;">
+        <canvas id="c13" role="img" aria-label="TN share in central taxes across finance commissions">Share fell from 7.9% to 4.079% over successive Finance Commissions.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-card-title">16th Finance Commission: state-wise devolution increase</div>
+      <div class="chart-card-sub">TN got 0.44% increase — the lowest among comparable states. Kerala got 23.74%.</div>
+      <div class="chart-wrap" style="height:230px;">
+        <canvas id="c14" role="img" aria-label="16th FC devolution increases by state">TN 0.44% vs Kerala 23.74% vs Karnataka 13.27%.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Central grants: expected vs. actual (FY24–25)</div>
+      <div class="chart-card-sub">Grants fell to ₹20,538 cr in FY25 from ₹23,354 cr — below budget expectations</div>
+      <div class="legend">
+        <div class="leg"><span class="leg-sq" style="background:#c8a96e;"></span>Central taxes to TN (₹ cr)</div>
+        <div class="leg"><span class="leg-sq" style="background:#3a72c4;"></span>Grants-in-aid (₹ cr)</div>
+      </div>
+      <div class="chart-wrap" style="height:230px;">
+        <canvas id="c15" role="img" aria-label="Central transfers trend">Central tax devolution and grants both declining as share of GSDP.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="annotation">
+    <strong>Finance Minister Thennarasu (Interim Budget, Feb 17, 2026):</strong> Central transfers declined from 3.41% of GSDP in FY17 to 1.96% in FY25, causing cumulative losses of ₹45,182 crore. Additionally, ₹9,523 crore of TN's reported debt relates to the Chennai Metro Rail Phase-II project — a Central Sector Project — whose accounts the Centre has not yet adjusted, "artificially" inflating the state's debt figures.
+  </div>
+</section>
+
+<!-- ══════════════════════ THE DEBATE ══════════════════════ -->
+<section class="section" id="debate">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Both sides of the argument</p>
+    <h2 class="sec-title">What each camp says — and their sources</h2>
+    <p class="sec-intro">The Tamil Nadu debt debate has two distinct camps. Neither is entirely right or entirely wrong. The data supports elements of both — and the 2026 election has sharpened both narratives considerably.</p>
+  </div>
+
+  <div class="debate-grid">
+    <div class="debate-card green-card">
+      <div class="debate-label">Camp 1 — "Debt is manageable"</div>
+      <div class="debate-point">
+        Debt-to-GSDP declining (26.6% → 26.1%), well within Finance Commission ceiling. Fiscal deficit at 3% — inside FRBM. TN is consolidating, not deteriorating.
+        <span class="debate-src">The Hindu · Salman Soz · Dec 31, 2025 ★ Primary Source</span>
+      </div>
+      <div class="debate-point">
+        Growth exceeded borrowing cost by 2.1 percentage points over 10 years — the fundamental debt sustainability condition. Economy expanded through borrowing, didn't stagnate under it.
+        <span class="debate-src">The Hindu · Dec 31, 2025 / Budget documents</span>
+      </div>
+      <div class="debate-point">
+        75% own revenue base, ₹3.53 lakh per capita GSDP (3× UP), and 22% planned capital outlay increase signal productive, not distress, borrowing.
+        <span class="debate-src">TN Budget FY26, PRS India analysis</span>
+      </div>
+      <div class="debate-point">
+        Revenue deficit worsening in FY26 was Centre-induced: GST rate cuts, withheld CSS funds, and TNPDCL loss funding. Not fiscal recklessness.
+        <span class="debate-src">Finance Minister Thennarasu · Interim Budget · Feb 17, 2026</span>
+      </div>
+      <div class="debate-point">
+        TN's absolute debt being higher than UP is misleading — TN's GSDP is ₹35.7L cr vs UP's ₹30.8L cr, with TN having only ⅓ of UP's population.
+        <span class="debate-src">The Hindu · Dec 31, 2025</span>
+      </div>
+    </div>
+    <div class="debate-card red-card">
+      <div class="debate-label">Camp 2 — "Debt is a concern"</div>
+      <div class="debate-point">
+        Debt ratio climbed from 17–18% of GSDP in FY13 to a peak of 32.2% in FY22. Outstanding liabilities grew 7× in a decade — ₹1.3L cr to ₹9.6L cr. Borrowing outpaced fiscal capacity.
+        <span class="debate-src">CPPR Fiscal Reality Analysis · Mar 4, 2026</span>
+      </div>
+      <div class="debate-point">
+        Outstanding debt to hit ₹10.71L cr by March 2027. Revenue deficit at 1.94% of GSDP. Interest payments approaching one-third of revenue receipts — compounding fiscal pressure.
+        <span class="debate-src">BJP White Paper · The Hindu Business Line · Apr 4, 2026</span>
+      </div>
+      <div class="debate-point">
+        "Tamil Nadu is borrowing to retire its earlier debt and meet revenue expenditure. The interest outgo is almost one third of the revenue. The cost of borrowing is going up year after year."
+        <span class="debate-src">Sriram Seshadri, Disha Consulting · Business Standard · Jan 24, 2026</span>
+      </div>
+      <div class="debate-point">
+        Committed expenditure (salaries, pensions, interest) absorbs 60–68% of revenue — leaving little room for discretionary investment. Revenue deficits are structurally embedded, not episodic.
+        <span class="debate-src">CPPR · Mar 2026 / CAG Report 2023–24</span>
+      </div>
+      <div class="debate-point">
+        CAG 2023–24 found TN met only 1 of 3 fiscal targets. Fiscal deficit (3.32%) exceeded the 3% FRBM ceiling. Revenue deficit 71.5% above medium-term plan projections.
+        <span class="debate-src">CAG Report · 2023–24 (Dec 2025)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">What both sides agree on</div>
+    <div class="chart-card-sub">Despite the narrative split, there are shared concerns</div>
+    <div class="chart-wrap" style="height:200px;">
+      <canvas id="c16" role="img" aria-label="Horizontal bar chart of shared concerns">Interest burden, revenue deficit, and committed expenditure all flagged by both camps.</canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ MEDIA COVERAGE ══════════════════════ -->
+<section class="section" id="articles">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Media coverage · Dec 2025 – Apr 2026</p>
+    <h2 class="sec-title">How the story was reported</h2>
+    <p class="sec-intro">Across four months, Tamil Nadu's debt became a running story — shaped by the CAG report, BJP chargesheets, an interim budget, and the 2026 election campaign. Here is how it evolved.</p>
+  </div>
+
+  <div class="articles-grid">
+    <div class="article-card">
+      <span class="article-pub pub-hindu">★ The Hindu · Primary Source</span>
+      <div class="article-title">"The curious case of Tamil Nadu where big debt numbers tell the wrong story"</div>
+      <div class="article-desc">Salman Soz argues debt must be seen against GSDP, growth, and human development — not in absolute terms. Draws sharp comparison with UP. Defends cooperative federalism.</div>
+      <div class="article-date">Dec 31, 2025 · Salman Soz (Congress, co-author Unshackling India)</div>
+    </div>
+    <div class="article-card">
+      <span class="article-pub pub-bl">The Hindu Business Line</span>
+      <div class="article-title">"BJP releases white paper on 'financial crisis' in Tamil Nadu"</div>
+      <div class="article-desc">BJP's professional cell releases chargesheet citing ₹10.71L cr projected debt by FY27, revenue deficit at 1.94% GSDP, and alleging financial mismanagement by DMK government.</div>
+      <div class="article-date">Apr 4, 2026 · Pre-election chargesheet coverage</div>
+    </div>
+    <div class="article-card">
+      <span class="article-pub pub-bl">The Hindu Business Line</span>
+      <div class="article-title">Tamil Nadu Interim Budget 2026–27 fiscal coverage</div>
+      <div class="article-desc">Reported FM Thennarasu's budget speech projecting debt at ₹10.71L cr, attributing revenue deficit spike to Centre's GST cuts and withheld CSS funds. Debt-to-GSDP estimated at 26.12%.</div>
+      <div class="article-date">Feb 17, 2026 · Budget day reporting</div>
+    </div>
+    <div class="article-card">
+      <span class="article-pub pub-bs">Business Standard</span>
+      <div class="article-title">"Unless Tamil Nadu widens revenue base, it can slip into debt trap: Experts"</div>
+      <div class="article-desc">Expert opinion piece warning TN is "borrowing to retire earlier debt." Interest outgo approaching one-third of revenue. Calls for tax base widening and industrial investment to avoid debt trap.</div>
+      <div class="article-date">Jan 24, 2026 · Sriram Seshadri, Disha Consulting</div>
+    </div>
+    <div class="article-card">
+      <span class="article-pub pub-cppr">CPPR Analysis</span>
+      <div class="article-title">"Tamil Nadu's Fiscal Reality Before the Poll Promises Begin"</div>
+      <div class="article-desc">Most detailed academic-style analysis. Traces debt from 17–18% GSDP in FY13 to 32.2% peak in FY22. Documents how committed expenditure has locked fiscal space. Flags structural deficit link.</div>
+      <div class="article-date">Mar 4, 2026 · Centre for Public Policy Research</div>
+    </div>
+    <div class="article-card">
+      <span class="article-pub pub-bt">BusinessToday</span>
+      <div class="article-title">"Tamil Nadu vs Kerala: Who delivered better on economy — Stalin or Vijayan?"</div>
+      <div class="article-desc">Data-rich comparison. TN GSDP grew 39% (FY20–FY25) vs Kerala's 23%. But TN liabilities grew 107% (₹4.6L cr → ₹9.6L cr) vs Kerala's 76%. Interest payments almost doubled in TN.</div>
+      <div class="article-date">Apr 7, 2026 · Pre-election comparative analysis</div>
+    </div>
+    <div class="article-card">
+      <span class="article-pub pub-hindu">CAG Report (covered by The Hindu)</span>
+      <div class="article-title">CAG 2023–24: TN met only 1 of 3 fiscal targets</div>
+      <div class="article-desc">Comptroller found TN improved on debt-to-GSDP (28% vs 29.1% target) but missed fiscal deficit (3.32% vs 3% target) and revenue deficit targets (71.5% above medium-term plan).</div>
+      <div class="article-date">Dec 2025 · CAG of India Report FY24</div>
+    </div>
+    <div class="article-card">
+      <span class="article-pub pub-bs">Various outlets</span>
+      <div class="article-title">TN Budget 2025–26: ₹1 trillion economy target by 2030</div>
+      <div class="article-desc">FM Thennarasu presents FY26 budget targeting 14.6% own tax revenue growth, 22% capital outlay increase, fiscal deficit at 3.04% GSDP, and semiconductor mission outlay. Ambition vs fiscal space.</div>
+      <div class="article-date">Mar 14, 2025 · Budget coverage</div>
+    </div>
+  </div>
+
+  <div class="quote-block" style="margin-top:2rem;">
+    <p class="quote-text">"One indicator can spark a debate. It cannot settle it. The real story is not about who overtook whom on a debt chart. It is about what States did with their borrowing, what economies they built, and what futures they are financing."</p>
+    <p class="quote-cite">— Salman Soz · The Hindu · December 31, 2025</p>
+  </div>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<footer style="background:var(--bg2); border-top:1px solid var(--rule); padding:2rem; text-align:center; margin-top:3rem;">
+  <p style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text3); letter-spacing:0.05em;">
+    DATA SOURCES: The Hindu · The Hindu Business Line · Business Standard · CPPR · CAG India · RBI State Finances · PRS India · TN Budget Documents · BusinessToday<br>
+    <span style="color:var(--text3);margin-top:4px;display:block;">Primary source: Salman Soz, The Hindu, December 31, 2025 · Dashboard compiled April 2026 · For informational purposes only</span>
+  </p>
+</footer>
+
+<script>
+// ── TAB NAVIGATION ──
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  initCharts();
+}
+
+const GRID = 'rgba(255,255,255,0.05)';
+const TICK = '#5a5854';
+let chartsInited = false;
+
+function initCharts() {
+  if (chartsInited) return;
+  chartsInited = true;
+
+  const baseOpts = (yFmt, yMin, yMax) => ({
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false,
+      backgroundColor: '#1c1c1f', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1,
+      titleColor: '#9a9690', bodyColor: '#e8e4db', titleFont: { family: 'IBM Plex Mono', size: 10 }
+    }},
+    scales: {
+      x: { grid: { color: GRID }, ticks: { color: TICK, font: { size: 11 } } },
+      y: {
+        grid: { color: GRID },
+        ticks: { color: TICK, font: { size: 11 }, callback: yFmt || (v => v) },
+        ...(yMin !== undefined ? { min: yMin } : {}),
+        ...(yMax !== undefined ? { max: yMax } : {})
+      }
+    }
+  });
+
+  // C1 — Debt/GSDP FY20–FY27
+  new Chart(document.getElementById('c1'), {
+    type: 'line',
+    data: {
+      labels: ['FY20','FY21','FY22','FY23','FY24','FY25','FY26','FY27(E)'],
+      datasets: [
+        { label: 'Tamil Nadu', data: [24.4, 25.8, 26.8, 26.6, 26.6, 26.4, 26.1, 26.1],
+          borderColor: '#c8a96e', backgroundColor: 'rgba(200,169,110,0.07)', fill: true,
+          tension: 0.4, borderWidth: 2.5, pointBackgroundColor: '#c8a96e', pointRadius: 4 },
+        { label: 'Uttar Pradesh', data: [26.5, 28.2, 30.8, 30.2, 29.8, 30.8, 29.4, null],
+          borderColor: '#c94040', backgroundColor: 'rgba(0,0,0,0)', fill: false,
+          tension: 0.4, borderWidth: 2, borderDash: [6,3], pointBackgroundColor: '#c94040', pointRadius: 4 },
+        { label: 'FRBM ceiling', data: [33,33,33,33,33,33,33,33],
+          borderColor: '#3a9e6a', backgroundColor: 'rgba(0,0,0,0)', fill: false,
+          borderWidth: 1, borderDash: [2,5], pointRadius: 0 }
+      ]
+    },
+    options: baseOpts(v => v + '%', 22, 35)
+  });
+
+  // C2 — Absolute debt
+  new Chart(document.getElementById('c2'), {
+    type: 'bar',
+    data: {
+      labels: ['FY23','FY24','FY25','FY26','FY27(E)'],
+      datasets: [
+        { label: 'Tamil Nadu', data: [6.6, 7.5, 8.3, 9.3, 10.71], backgroundColor: '#c8a96e', borderRadius: 3 },
+        { label: 'Uttar Pradesh', data: [7.1, 8.5, 9.1, 9.4, null], backgroundColor: '#c94040', borderRadius: 3 }
+      ]
+    },
+    options: baseOpts(v => '₹' + v + 'L cr')
+  });
+
+  // C3 — Long view debt/GSDP
+  new Chart(document.getElementById('c3'), {
+    type: 'line',
+    data: {
+      labels: ['FY13','FY14','FY15','FY16','FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24','FY25','FY26','FY27(E)'],
+      datasets: [
+        { label: 'TN Debt/GSDP %',
+          data: [17.8, 18.2, 18.0, 18.5, 19.2, 20.8, 22.1, 24.4, 25.8, 26.8, 26.6, 26.6, 26.4, 26.1, 26.1],
+          borderColor: '#c8a96e', backgroundColor: 'rgba(200,169,110,0.06)',
+          fill: true, tension: 0.4, borderWidth: 2.5, pointBackgroundColor: '#c8a96e', pointRadius: 3 },
+        { label: 'FRBM ceiling', data: Array(15).fill(33),
+          borderColor: '#5a5854', fill: false, borderWidth: 1, borderDash: [3,5], pointRadius: 0 }
+      ]
+    },
+    options: { ...baseOpts(v => v + '%', 14, 36),
+      scales: { x: { grid: { color: GRID }, ticks: { color: TICK, font: { size: 10 }, maxRotation: 45 } },
+        y: { grid: { color: GRID }, ticks: { color: TICK, font: { size: 11 }, callback: v => v + '%' }, min: 14, max: 36 }
+      }
+    }
+  });
+
+  // C4 — Growth vs interest
+  new Chart(document.getElementById('c4'), {
+    type: 'line',
+    data: {
+      labels: ['FY13','FY14','FY15','FY16','FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24'],
+      datasets: [
+        { label: 'Real GSDP growth', data: [8.2, 8.8, 8.5, 9.1, 8.6, 8.2, 7.9, 6.8, 0.1, 7.5, 8.2, 7.4],
+          borderColor: '#3a9e6a', backgroundColor: 'rgba(58,158,106,0.07)', fill: true,
+          tension: 0.4, borderWidth: 2.5, pointBackgroundColor: '#3a9e6a', pointRadius: 3.5 },
+        { label: 'Real effective interest rate', data: [6.5, 6.2, 5.9, 5.5, 5.8, 6.1, 6.3, 6.2, 5.8, 5.4, 5.6, 5.8],
+          borderColor: '#c94040', fill: false, tension: 0.4, borderWidth: 2, borderDash: [6,3],
+          pointBackgroundColor: '#c94040', pointRadius: 3.5 }
+      ]
+    },
+    options: { ...baseOpts(v => v + '%', -2, 12),
+      scales: { x: { grid: { color: GRID }, ticks: { color: TICK, font: { size: 10 }, maxRotation: 45 } },
+        y: { grid: { color: GRID }, ticks: { color: TICK, callback: v => v + '%' }, min: -2, max: 12 }
+      }
+    }
+  });
+
+  // C5 — Fiscal deficit %
+  new Chart(document.getElementById('c5'), {
+    type: 'bar',
+    data: {
+      labels: ['FY20','FY21','FY22','FY23','FY24','FY25','FY26','FY27(E)'],
+      datasets: [
+        { label: 'Fiscal deficit % GSDP', data: [2.8, 4.2, 4.5, 3.5, 3.5, 3.3, 3.0, 3.0],
+          backgroundColor: (ctx) => ctx.raw > 3 ? '#c94040' : '#3a9e6a', borderRadius: 3 },
+        { label: 'FRBM 3% limit', data: [3,3,3,3,3,3,3,3],
+          type: 'line', borderColor: '#3a9e6a', fill: false, borderWidth: 1.5, borderDash: [4,4], pointRadius: 0 }
+      ]
+    },
+    options: baseOpts(v => v + '%', 0, 5.5)
+  });
+
+  // C6 — Per capita GSDP
+  new Chart(document.getElementById('c6'), {
+    type: 'bar',
+    data: {
+      labels: ['Tamil Nadu', 'Uttar Pradesh', 'Kerala', 'Karnataka'],
+      datasets: [{ data: [3.53, 1.07, 2.48, 3.12],
+        backgroundColor: ['#c8a96e', '#c94040', '#3a72c4', '#3a9e6a'], borderRadius: 4 }]
+    },
+    options: { indexAxis: 'y', ...baseOpts(v => '₹' + v + 'L'),
+      scales: { x: { grid: { color: GRID }, ticks: { color: TICK, callback: v => '₹' + v + 'L' } },
+        y: { grid: { display: false }, ticks: { color: '#9a9690', font: { size: 12 } } }
+      }
+    }
+  });
+
+  // C7 — Total GSDP
+  new Chart(document.getElementById('c7'), {
+    type: 'bar',
+    data: {
+      labels: ['Tamil Nadu', 'Uttar Pradesh', 'Kerala', 'Karnataka'],
+      datasets: [{ data: [35.7, 30.8, 11.2, 28.0],
+        backgroundColor: ['#c8a96e', '#c94040', '#3a72c4', '#3a9e6a'], borderRadius: 4 }]
+    },
+    options: { indexAxis: 'y', ...baseOpts(v => '₹' + v + 'L'),
+      scales: { x: { grid: { color: GRID }, ticks: { color: TICK, callback: v => '₹' + v + 'L cr' } },
+        y: { grid: { display: false }, ticks: { color: '#9a9690', font: { size: 12 } } }
+      }
+    }
+  });
+
+  // C8 — Debt/GSDP southern states
+  new Chart(document.getElementById('c8'), {
+    type: 'bar',
+    data: {
+      labels: ['Telangana', 'Karnataka', 'Tamil Nadu', 'Andhra Pradesh', 'Kerala'],
+      datasets: [{ data: [25.3, 27.5, 26.1, 32.8, 37.2],
+        backgroundColor: (ctx) => ctx.raw < 28 ? '#3a9e6a' : ctx.raw < 33 ? '#c4823a' : '#c94040',
+        borderRadius: 4 }]
+    },
+    options: baseOpts(v => v + '%', 0, 42)
+  });
+
+  // C9 — Revenue deficit & interest
+  new Chart(document.getElementById('c9'), {
+    type: 'bar',
+    data: {
+      labels: ['FY20','FY21','FY22','FY23','FY24','FY25','FY26 RE','FY27(E)'],
+      datasets: [
+        { label: 'Revenue deficit', data: [22000, 48000, 52000, 36215, 45121, 46468, 69129, 48696],
+          backgroundColor: '#3a72c4', borderRadius: 3 },
+        { label: 'Interest payments', data: [31980, 35000, 42000, 47000, 53566, 62456, 69114, 72000],
+          backgroundColor: '#c94040', borderRadius: 3 }
+      ]
+    },
+    options: baseOpts(v => '₹' + Math.round(v/1000) + 'K cr')
+  });
+
+  // C10 — Committed expenditure donut
+  new Chart(document.getElementById('c10'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Salaries (~45%)', 'Interest payments (~32%)', 'Pensions (~23%)'],
+      datasets: [{ data: [45, 32, 23],
+        backgroundColor: ['#c8a96e', '#c94040', '#3a72c4'],
+        borderWidth: 3, borderColor: '#141416' }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '62%',
+      plugins: { legend: { display: true, position: 'bottom',
+        labels: { color: '#9a9690', font: { family: 'IBM Plex Mono', size: 10 }, padding: 14, boxWidth: 10, boxHeight: 10 }
+      }}
+    }
+  });
+
+  // C11 — Revenue composition grouped bar
+  new Chart(document.getElementById('c11'), {
+    type: 'bar',
+    data: {
+      labels: ['Tamil Nadu', 'Uttar Pradesh'],
+      datasets: [
+        { label: 'Own revenue %', data: [75, 50], backgroundColor: '#3a9e6a', borderRadius: 3 },
+        { label: 'Central transfers %', data: [25, 50], backgroundColor: '#3a72c4', borderRadius: 3 }
+      ]
+    },
+    options: baseOpts(v => v + '%', 0, 100)
+  });
+
+  // C12 — Capital outlay vs revenue deficit
+  new Chart(document.getElementById('c12'), {
+    type: 'line',
+    data: {
+      labels: ['FY20','FY21','FY22','FY23','FY24','FY25','FY26'],
+      datasets: [
+        { label: 'Capital outlay', data: [38000, 35000, 40000, 48000, 55000, 68000, 83000],
+          borderColor: '#3a9e6a', backgroundColor: 'rgba(58,158,106,0.06)', fill: true,
+          tension: 0.4, borderWidth: 2.5, pointRadius: 3.5, pointBackgroundColor: '#3a9e6a' },
+        { label: 'Revenue deficit', data: [22000, 48000, 52000, 36215, 45121, 46468, 69129],
+          borderColor: '#c94040', fill: false, tension: 0.4, borderWidth: 2,
+          borderDash: [5,3], pointRadius: 3.5, pointBackgroundColor: '#c94040' }
+      ]
+    },
+    options: baseOpts(v => '₹' + Math.round(v/1000) + 'K cr')
+  });
+
+  // C13 — Devolution share
+  new Chart(document.getElementById('c13'), {
+    type: 'bar',
+    data: {
+      labels: ['9th FC','10th FC','11th FC','12th FC','13th FC','14th FC','15th FC','16th FC'],
+      datasets: [{ label: "TN's share %",
+        data: [7.9, 7.2, 6.5, 6.0, 5.7, 5.0, 4.4, 4.079],
+        backgroundColor: (ctx) => {
+          const v = ctx.raw;
+          const alpha = 0.4 + (v / 7.9) * 0.6;
+          return `rgba(201, 64, 64, ${alpha})`;
+        },
+        borderRadius: 4
+      }]
+    },
+    options: baseOpts(v => v + '%', 0, 9)
+  });
+
+  // C14 — 16th FC increase
+  new Chart(document.getElementById('c14'), {
+    type: 'bar',
+    data: {
+      labels: ['Tamil Nadu', 'Andhra Pradesh', 'Karnataka', 'Kerala', 'Maharashtra'],
+      datasets: [{ data: [0.44, 5.2, 13.27, 23.74, 8.9],
+        backgroundColor: (ctx) => ctx.raw < 5 ? '#c94040' : ctx.raw < 15 ? '#c4823a' : '#3a9e6a',
+        borderRadius: 4 }]
+    },
+    options: { indexAxis: 'y', ...baseOpts(v => v + '%'),
+      scales: { x: { grid: { color: GRID }, ticks: { color: TICK, callback: v => v + '%' } },
+        y: { grid: { display: false }, ticks: { color: '#9a9690', font: { size: 11 } } }
+      }
+    }
+  });
+
+  // C15 — Central grants trend
+  new Chart(document.getElementById('c15'), {
+    type: 'bar',
+    data: {
+      labels: ['FY21','FY22','FY23','FY24','FY25','FY26(E)'],
+      datasets: [
+        { label: 'Central taxes (₹ cr)', data: [36000, 42000, 46000, 50000, 52491, 54000], backgroundColor: '#c8a96e', borderRadius: 3 },
+        { label: 'Grants-in-aid (₹ cr)', data: [28000, 25000, 22000, 23354, 20538, 23834], backgroundColor: '#3a72c4', borderRadius: 3 }
+      ]
+    },
+    options: baseOpts(v => '₹' + Math.round(v/1000) + 'K cr')
+  });
+
+  // C16 — Shared concerns horizontal
+  new Chart(document.getElementById('c16'), {
+    type: 'bar',
+    data: {
+      labels: ['Interest burden (% revenue)', 'Revenue deficit growth (FY20–FY26)', 'Committed spend (% revenue receipts)', 'Debt growth rate (10yr, absolute)'],
+      datasets: [{ data: [21, 214, 64, 650],
+        backgroundColor: ['#c94040','#c94040','#c4823a','#c94040'],
+        borderRadius: 4 }]
+    },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { backgroundColor: '#1c1c1f', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, titleColor: '#9a9690', bodyColor: '#e8e4db' } },
+      scales: {
+        x: { grid: { color: GRID }, ticks: { color: TICK, callback: v => v + (v > 100 ? '%' : '%') } },
+        y: { grid: { display: false }, ticks: { color: '#9a9690', font: { size: 11 } } }
+      }
+    }
+  });
+}
+
+// Init charts on load for the first visible section
+window.addEventListener('load', () => setTimeout(initCharts, 300));
+</script>
+</body>
+</html>

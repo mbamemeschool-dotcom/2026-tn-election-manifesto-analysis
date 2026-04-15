@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Nadu Economic Intelligence Dashboard 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e17;
+  --surface: #111827;
+  --surface2: #1a2438;
+  --surface3: #1f2d45;
+  --accent: #f59e0b;
+  --accent2: #10b981;
+  --accent3: #6366f1;
+  --dmk-red: #e53e3e;
+  --dmk-blk: #1a1a1a;
+  --admk-grn: #22c55e;
+  --admk-blk: #0f172a;
+  --tvk-ylw: #fbbf24;
+  --tvk-blk: #1c1917;
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --border: rgba(255,255,255,0.08);
+  --glow: rgba(245,158,11,0.15);
+  --primary: #38bdf8;
+  --warning: #f97316;
+  --danger: #ef4444;
+  --success: #10b981;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+.hero {
+  background: linear-gradient(135deg, #0a0e17 0%, #0f1f3d 50%, #0a0e17 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 60px 40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(245,158,11,0.08) 0%, transparent 70%);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(245,158,11,0.15);
+  border: 1px solid rgba(245,158,11,0.3);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.hero-title span { color: var(--accent); }
+.hero-sub {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 560px;
+  line-height: 1.7;
+}
+.hero-stats {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px 24px;
+  min-width: 140px;
+  border-radius: 4px;
+}
+.hero-stat .val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: var(--accent);
+  display: block;
+}
+.hero-stat .lbl {
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ─── NAV ─── */
+.nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  padding: 16px 24px;
+  border: none;
+  background: none;
+  color: var(--text3);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav-btn:hover { color: var(--text2); }
+.nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ─── SECTIONS ─── */
+.section { display: none; padding: 40px; max-width: 1400px; margin: 0 auto; }
+.section.active { display: block; }
+
+.section-header {
+  margin-bottom: 40px;
+}
+.section-label {
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.section-desc {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 700px;
+  line-height: 1.7;
+}
+
+/* ─── GRID LAYOUTS ─── */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+
+@media (max-width: 900px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .section { padding: 20px; }
+  .hero { padding: 40px 20px 30px; }
+  .nav { padding: 0 20px; }
+}
+
+/* ─── CHART CARDS ─── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.card-subtitle {
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: 20px;
+}
+.card-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 4px;
+}
+.chart-wrap { position: relative; height: 240px; }
+.chart-wrap.tall { height: 300px; }
+.chart-wrap.xl { height: 360px; }
+
+/* ─── KPI CARDS ─── */
+.kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 32px; }
+.kpi-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+}
+.kpi-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 2px;
+}
+.kpi-lbl { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; }
+.kpi-change {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 6px;
+}
+.up { background: rgba(16,185,129,0.15); color: var(--success); }
+.down { background: rgba(239,68,68,0.15); color: var(--danger); }
+.neutral { background: rgba(245,158,11,0.15); color: var(--accent); }
+
+/* ─── STORY BLOCKS ─── */
+.story {
+  background: linear-gradient(135deg, var(--surface2), var(--surface3));
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+.story-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.story-text { font-size: 14px; color: var(--text2); line-height: 1.8; }
+.story-text strong { color: var(--text); }
+
+/* ─── SECTOR TAGS ─── */
+.sector-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.primary-tag { background: rgba(16,185,129,0.15); color: var(--success); border: 1px solid rgba(16,185,129,0.3); }
+.secondary-tag { background: rgba(99,102,241,0.15); color: var(--accent3); border: 1px solid rgba(99,102,241,0.3); }
+.tertiary-tag { background: rgba(56,189,248,0.15); color: var(--primary); border: 1px solid rgba(56,189,248,0.3); }
+
+/* ─── PARTY CARDS ─── */
+.party-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px; }
+.party-card {
+  border-radius: 8px;
+  padding: 24px;
+  border: 1px solid;
+}
+.party-card.dmk { background: rgba(229,62,62,0.05); border-color: rgba(229,62,62,0.3); }
+.party-card.admk { background: rgba(34,197,94,0.05); border-color: rgba(34,197,94,0.3); }
+.party-card.tvk { background: rgba(251,191,36,0.05); border-color: rgba(251,191,36,0.3); }
+.party-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+.party-card.dmk .party-name { color: var(--dmk-red); }
+.party-card.admk .party-name { color: var(--admk-grn); }
+.party-card.tvk .party-name { color: var(--tvk-ylw); }
+.party-leader { font-size: 12px; color: var(--text3); margin-bottom: 16px; }
+.party-metric { margin-bottom: 12px; }
+.party-metric-lbl { font-size: 11px; color: var(--text3); margin-bottom: 3px; }
+.party-metric-val { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+
+/* ─── VERDICT ─── */
+.verdict-card {
+  background: linear-gradient(135deg, #0f1f3d, #1a2438);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.verdict-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at center, rgba(245,158,11,0.06) 0%, transparent 70%);
+  animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.verdict-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 16px;
+  position: relative;
+}
+.verdict-winner {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 8px;
+  position: relative;
+}
+.verdict-text {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
+  position: relative;
+}
+
+/* ─── SCORE TABLE ─── */
+.score-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+.score-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-bottom: 1px solid var(--border);
+}
+.score-table td {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text2);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.score-table tr:hover td { background: rgba(255,255,255,0.02); }
+.score-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.score-fill { height: 100%; border-radius: 3px; }
+
+/* ─── SCHEME LIST ─── */
+.scheme-list { list-style: none; }
+.scheme-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px;
+  color: var(--text2);
+}
+.scheme-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.scheme-cost { font-weight: 700; color: var(--text); margin-left: auto; white-space: nowrap; }
+.scheme-type {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+.welfare { background: rgba(239,68,68,0.15); color: #ef4444; }
+.growth { background: rgba(16,185,129,0.15); color: var(--success); }
+.infra { background: rgba(99,102,241,0.15); color: var(--accent3); }
+
+/* ─── SECTION DIVIDERS ─── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 40px 0;
+}
+
+/* ─── NOTES ─── */
+.note {
+  font-size: 11px;
+  color: var(--text3);
+  font-style: italic;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── ANIMATIONS ─── */
+.card, .story, .party-card { animation: fadeUp 0.5s ease both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── PROGRESS RING ─── */
+.ring-wrap { display: flex; flex-direction: column; align-items: center; }
+.ring-val { font-family: 'Bebas Neue'; font-size: 1.4rem; }
+.ring-lbl { font-size: 10px; color: var(--text3); text-align: center; }
+
+/* ─── FOOTER NOTE ─── */
+.footer-note {
+  text-align: center;
+  padding: 30px;
+  font-size: 11px;
+  color: var(--text3);
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">📊 Economic Intelligence Report · 2026 Election Edition</div>
+      <h1 class="hero-title">Tamil Nadu<br><span>Macro Economic</span><br>Dashboard</h1>
+      <p class="hero-sub">Comprehensive state-level analysis across macro indicators, sectoral performance, party-manifesto fiscal projections and an expert verdict — FY21 to FY30.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="val">₹28.5L Cr</span>
+        <span class="lbl">GSDP FY25E</span>
+      </div>
+      <div class="hero-stat">
+        <span class="val">11.8%</span>
+        <span class="lbl">Growth Rate</span>
+      </div>
+      <div class="hero-stat">
+        <span class="val">₹3.38L</span>
+        <span class="lbl">Per Capita FY25</span>
+      </div>
+      <div class="hero-stat">
+        <span class="val">3 Parties</span>
+        <span class="lbl">Analysed</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('macro')">① Macro Overview</button>
+  <button class="nav-btn" onclick="showSection('sectors')">② Sector Analysis</button>
+  <button class="nav-btn" onclick="showSection('projections')">③ FY26–30 Projections</button>
+  <button class="nav-btn" onclick="showSection('manifesto')">④ Manifesto Expenditure</button>
+  <button class="nav-btn" onclick="showSection('verdict')">⑤ Verdict</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     STEP 1 · MACRO OVERVIEW
+═══════════════════════════════════════════ -->
+<section class="section active" id="macro">
+  <div class="section-header">
+    <div class="section-label">Step 01 — Macroeconomic Performance</div>
+    <h2 class="section-title">Tamil Nadu State Economic Overview FY21–FY25</h2>
+    <p class="section-desc">Tamil Nadu is India's 2nd largest economy by GSDP. Post-COVID recovery has been robust, with the state maintaining double-digit nominal growth while managing fiscal consolidation. Below are 16 key macro indicators.</p>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi">
+    <div class="kpi-card">
+      <span class="kpi-val" style="color:#f59e0b">₹28.5L Cr</span>
+      <span class="kpi-lbl">GSDP FY25E</span>
+      <span class="kpi-change up">↑ 70.5% from FY21</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-val" style="color:#10b981">11.8%</span>
+      <span class="kpi-lbl">GSDP Growth FY25</span>
+      <span class="kpi-change neutral">Moderating</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-val" style="color:#38bdf8">₹3.38L</span>
+      <span class="kpi-lbl">Per Capita Income</span>
+      <span class="kpi-change up">↑ 71.6% from FY21</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-val" style="color:#f97316">4.9%</span>
+      <span class="kpi-lbl">CPI Inflation FY25</span>
+      <span class="kpi-change up">↓ Easing</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-val" style="color:#6366f1">2.8%</span>
+      <span class="kpi-lbl">Fiscal Deficit/GSDP</span>
+      <span class="kpi-change up">↓ Consolidating</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-val" style="color:#ef4444">22.5%</span>
+      <span class="kpi-lbl">Debt-to-GSDP</span>
+      <span class="kpi-change up">↓ Declining</span>
+    </div>
+  </div>
+
+  <!-- ROW 1: GSDP + Growth Rate -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">1. GSDP — Gross State Domestic Product</div>
+      <div class="card-subtitle">₹ Lakh Crore — Current Prices | FY21–FY25</div>
+      <div class="chart-wrap tall"><canvas id="c_gsdp"></canvas></div>
+      <p class="note">E = Estimate. Tamil Nadu is India's 2nd largest state economy, surpassing only Maharashtra in manufacturing density. FY21 saw a mild contraction due to COVID-19.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">2. GSDP Growth Rate</div>
+      <div class="card-subtitle">Year-on-Year % change | Nominal terms</div>
+      <div class="chart-wrap tall"><canvas id="c_growth"></canvas></div>
+      <p class="note">FY22 saw a V-shaped recovery (+16.9%). Growth moderating to a sustainable 11–12% band driven by services and manufacturing diversification.</p>
+    </div>
+  </div>
+
+  <!-- ROW 2: Per Capita + CPI -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">3. Per Capita Income</div>
+      <div class="card-subtitle">₹ Lakh per annum | Current Prices</div>
+      <div class="chart-wrap tall"><canvas id="c_percapita"></canvas></div>
+      <p class="note">TN per capita income is ~38% above the national average. However, rural-urban and north-south district disparities remain significant concerns.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">4. CPI Trends</div>
+      <div class="card-subtitle">Overall Consumer Price Index Inflation (%)</div>
+      <div class="chart-wrap tall"><canvas id="c_cpi"></canvas></div>
+      <p class="note">TN inflation tracks national CPI closely. Post-pandemic supply shocks pushed FY23 CPI to 6.8%. RBI rate actions have since moderated it.</p>
+    </div>
+  </div>
+
+  <!-- ROW 3: Food vs Core Inflation -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title">5. Food vs Core Inflation</div>
+    <div class="card-subtitle">Decomposition of CPI — Food Inflation & Core Inflation (%) | FY21–FY25</div>
+    <div class="chart-wrap" style="height:280px"><canvas id="c_foodcore"></canvas></div>
+    <p class="note">Food inflation (dominated by vegetables, pulses, onion) spikes are seasonal. Core inflation reflects structural demand in services. The gap narrowed in FY25 — a positive signal for household purchasing power.</p>
+  </div>
+
+  <!-- ROW 4: Fiscal Health -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">6 & 7. Fiscal Health — Revenue vs Revenue Expenditure</div>
+      <div class="card-subtitle">₹ Crore | FY21–FY25</div>
+      <div class="chart-wrap tall"><canvas id="c_fiscal"></canvas></div>
+      <p class="note">Revenue receipts grew steadily (+66% over 5 years). But expenditure growth outpaced revenue in FY21–FY23. The gap narrowed in FY24–FY25 due to improved GST collections and central transfers.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">8. Fiscal Deficit (% of GSDP)</div>
+      <div class="card-subtitle">As % of GSDP | FRBM Target: 3%</div>
+      <div class="chart-wrap tall"><canvas id="c_fiscdef"></canvas></div>
+      <p class="note">FY21 deficit spiked to 4.5% (COVID emergency spending). Consolidation path since then is commendable. FY25E at 2.8% — below FRBM ceiling for the first time since the pandemic.</p>
+    </div>
+  </div>
+
+  <!-- ROW 5: Debt + Capital vs Revenue -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">9. Debt-to-GSDP Ratio</div>
+      <div class="card-subtitle">Outstanding Liabilities as % of GSDP</div>
+      <div class="chart-wrap tall"><canvas id="c_debt"></canvas></div>
+      <p class="note">Debt-to-GSDP has been declining consistently. TN's debt profile remains manageable relative to peers like Rajasthan (39%) or Punjab (49%).</p>
+    </div>
+    <div class="card">
+      <div class="card-title">10. Expenditure Composition — Capital vs Revenue</div>
+      <div class="card-subtitle">₹ Crore | Capital Expenditure (Capex) is growth-productive</div>
+      <div class="chart-wrap tall"><canvas id="c_caprev"></canvas></div>
+      <p class="note">The capex share (~16–18% of total expenditure) is low. This is TN's structural weakness — high revenue spending on subsidies leaves limited room for infrastructure investment.</p>
+    </div>
+  </div>
+
+  <!-- ROW 6: FDI + Industrial Investment -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">11. FDI Inflows (State-level Approximation)</div>
+      <div class="card-subtitle">USD Billion | RBI & DPIIT allocations</div>
+      <div class="chart-wrap tall"><canvas id="c_fdi"></canvas></div>
+      <p class="note">TN captures ~8–10% of India's total FDI. GIM 2024 pledges of ₹6.65 lakh crore significantly boosted investor confidence. Electronics, auto-EV and renewables are top sectors.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">12. Industrial Investments (MoUs & Approvals)</div>
+      <div class="card-subtitle">₹ Lakh Crore | Announced investments at GIM & state meets</div>
+      <div class="chart-wrap tall"><canvas id="c_invest"></canvas></div>
+      <p class="note">GIM 2019 (₹2.45L Cr), GIM 2023 (₹3.54L Cr) and GIM 2024 (₹6.65L Cr) represent progressive quantum leaps. Implementation rate remains at ~40–50% of announced figures.</p>
+    </div>
+  </div>
+
+  <!-- ROW 7: Exports + Unemployment + LFPR + Employment distribution -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">13. Export Contribution</div>
+      <div class="card-subtitle">₹ Lakh Crore | Engineering, Textiles, IT, Leather, Gems</div>
+      <div class="chart-wrap"><canvas id="c_exports"></canvas></div>
+      <p class="note">TN exports represent ~15% of India's merchandise exports. Engineering goods, automobiles, textiles and software services lead the basket.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">14. Unemployment Rate</div>
+      <div class="card-subtitle">% | Periodic Labour Force Survey (PLFS) estimates</div>
+      <div class="chart-wrap"><canvas id="c_unemp"></canvas></div>
+      <p class="note">TN's unemployment rate (5.3% FY25E) is below the national average (~7.8%). Youth unemployment (15–29 yr) remains at ~14–16%, primarily due to skill-job mismatch.</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">15. Labour Force Participation Rate (LFPR)</div>
+      <div class="card-subtitle">% of working-age population | PLFS data</div>
+      <div class="chart-wrap"><canvas id="c_lfpr"></canvas></div>
+      <p class="note">Female LFPR in TN (~38%) is higher than the national average (32%) but still significantly below male LFPR (73%). Welfare schemes like free bus travel have marginally improved women's workforce access.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">16. Sectoral Employment Distribution</div>
+      <div class="card-subtitle">% share | Agriculture, Industry, Services | FY21 vs FY25</div>
+      <div class="chart-wrap"><canvas id="c_empdist"></canvas></div>
+      <p class="note">Services employment share rising at the expense of agriculture. However, this masks an informal-to-formal shift challenge — 60%+ of TN workers remain in informal economy.</p>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-title">📊 Macro Story: Resilient Recovery, Persistent Structural Gaps</div>
+    <div class="story-text">
+      Tamil Nadu's economy has demonstrated remarkable resilience, growing from ₹16.7 lakh crore in FY21 to an estimated ₹28.5 lakh crore in FY25 — a <strong>70.5% expansion</strong> over 5 years. The state's diversified economic base — manufacturing (auto, textiles, electronics), services (IT, finance, health) and a modernizing agricultural sector — has helped it weather both COVID disruptions and global supply-chain shocks.<br><br>
+      However, structural concerns persist: <strong>fiscal consolidation is work-in-progress</strong> (revenue deficit still present), <strong>capex remains inadequate</strong> for a ₹1 trillion economy aspiration, and <strong>employment quality</strong> (formalization, wages) lags behind raw GSDP numbers. Inflation management, particularly food prices driven by volatile vegetable prices, remains a governance challenge. The state's GSDP per capita at ₹3.38L (FY25E) is impressive but masks sharp intra-state disparities — southern districts like Tirunelveli and delta districts trail northern-urban zones by 40–60% on per capita income.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     STEP 2 · SECTOR ANALYSIS
+═══════════════════════════════════════════ -->
+<section class="section" id="sectors">
+  <div class="section-header">
+    <div class="section-label">Step 02 — Sector-wise Analysis</div>
+    <h2 class="section-title">Primary · Secondary · Tertiary Sector Deep Dive</h2>
+    <p class="section-desc">Tamil Nadu's economy is classified across three broad sectors. Tertiary (Services) is the dominant contributor at ~47% of GSDP, followed by Secondary (Industry & Manufacturing) at ~38%, and Primary (Agriculture & Allied) at ~15%.</p>
+  </div>
+
+  <!-- Sector Summary -->
+  <div class="party-grid" style="margin-bottom:32px">
+    <div class="card" style="border-color:rgba(16,185,129,0.4)">
+      <span class="sector-tag primary-tag">🌾 Primary Sector</span>
+      <div class="card-title">Agriculture, Fisheries, Forestry</div>
+      <div style="margin:12px 0">
+        <div style="font-family:'Bebas Neue';font-size:2rem;color:#10b981">~15%</div>
+        <div style="font-size:11px;color:var(--text3)">of GSDP</div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7">Rice, Banana, Cotton, Coconut, Marine Fisheries. Approx. <strong>30%</strong> of workforce engaged. Delta districts (Thanjavur, Tiruvarur, Nagapattinam) are the food bowl of TN.</div>
+    </div>
+    <div class="card" style="border-color:rgba(99,102,241,0.4)">
+      <span class="sector-tag secondary-tag">🏭 Secondary Sector</span>
+      <div class="card-title">Manufacturing, Construction, Mining</div>
+      <div style="margin:12px 0">
+        <div style="font-family:'Bebas Neue';font-size:2rem;color:#6366f1">~38%</div>
+        <div style="font-size:11px;color:var(--text3)">of GSDP</div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7">Auto (Chennai = Detroit of Asia), Textiles (Tiruppur, Coimbatore), Electronics (Sriperumbudur), Pharmaceuticals, Leather. Employs ~30% of workforce.</div>
+    </div>
+    <div class="card" style="border-color:rgba(56,189,248,0.4)">
+      <span class="sector-tag tertiary-tag">💼 Tertiary Sector</span>
+      <div class="card-title">Services, IT, Finance, Trade, Tourism</div>
+      <div style="margin:12px 0">
+        <div style="font-family:'Bebas Neue';font-size:2rem;color:#38bdf8">~47%</div>
+        <div style="font-size:11px;color:var(--text3)">of GSDP</div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7">IT/ITES (Chennai, Coimbatore), BFSI, Retail & Trade, Tourism, Health & Education. Largest GSDP contributor. Employs ~40% of workforce including informal services.</div>
+    </div>
+  </div>
+
+  <!-- SECTOR GSDP + GROWTH -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">S1. Sector-wise GSDP Contribution</div>
+      <div class="card-subtitle">₹ Lakh Crore | Primary / Secondary / Tertiary</div>
+      <div class="chart-wrap tall"><canvas id="c_sec_gsdp"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">S2. Sector-wise GSDP Growth Rate</div>
+      <div class="card-subtitle">Year-on-Year % change by sector</div>
+      <div class="chart-wrap tall"><canvas id="c_sec_growth"></canvas></div>
+    </div>
+  </div>
+
+  <!-- SECTOR PER CAPITA + FISCAL -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">S3. Sector-wise Per Capita Contribution</div>
+      <div class="card-subtitle">₹ Lakh — GSDP per worker in each sector</div>
+      <div class="chart-wrap tall"><canvas id="c_sec_percap"></canvas></div>
+      <p class="note">Tertiary sector has highest per-worker productivity. Agricultural workers remain severely under-productive — structural shift needed.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">S4. Sector-wise Fiscal Allocation</div>
+      <div class="card-subtitle">State budget expenditure by sector (₹ Crore)</div>
+      <div class="chart-wrap tall"><canvas id="c_sec_fiscal"></canvas></div>
+      <p class="note">Agriculture receives ~8% of state budget. Infrastructure (roads, power) serving secondary sector gets ~22%. Social services (health, education) dominate at ~45%.</p>
+    </div>
+  </div>
+
+  <!-- SECTOR REVENUE VS EXPENDITURE + CAPEX -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">S5. Sector Revenue vs Expenditure</div>
+      <div class="card-subtitle">Revenue generated vs state spending by sector (₹ Crore)</div>
+      <div class="chart-wrap tall"><canvas id="c_sec_revexp"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">S6. Capital vs Revenue Expenditure by Sector</div>
+      <div class="card-subtitle">₹ Crore | FY25 Estimates</div>
+      <div class="chart-wrap tall"><canvas id="c_sec_caprev"></canvas></div>
+    </div>
+  </div>
+
+  <!-- SECTOR UNEMPLOYMENT + LFPR + EMPLOYMENT DIST -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">S7. Sector-wise Unemployment Rate</div>
+      <div class="card-subtitle">% | PLFS sector disaggregation estimates</div>
+      <div class="chart-wrap tall"><canvas id="c_sec_unemp"></canvas></div>
+      <p class="note">Agriculture shows near-zero open unemployment but high underemployment. Urban services have highest open unemployment due to educated youth mismatch.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">S8. Sector-wise Labour Force Participation Rate</div>
+      <div class="card-subtitle">% LFPR by sector | Male & Female disaggregated</div>
+      <div class="chart-wrap tall"><canvas id="c_sec_lfpr"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">S9. Sectoral Employment Distribution FY21–FY25</div>
+      <div class="card-subtitle">% workforce in each sector — shifting over time</div>
+      <div class="chart-wrap tall"><canvas id="c_sec_empdist"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">S10. Sector-wise FDI Inflows</div>
+      <div class="card-subtitle">USD Billion | Sector-level DPIIT approximations</div>
+      <div class="chart-wrap tall"><canvas id="c_sec_fdi"></canvas></div>
+      <p class="note">Manufacturing captures 55–60% of TN's FDI. Services FDI (IT, fintech) growing rapidly. Agriculture gets <1% of FDI — a missed opportunity for agri-tech investment.</p>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-title">🏭 Sector Story: Services Lead, Industry Transforms, Agriculture Stagnates</div>
+    <div class="story-text">
+      The <strong>Tertiary sector</strong> — powered by Chennai's IT corridor, a booming healthcare sector, and retail expansion — is Tamil Nadu's undisputed growth engine. It contributes ₹13.4L Cr (FY25E) and has grown at 13–15% annually. <br><br>
+      The <strong>Secondary sector</strong> is undergoing a profound transformation: from traditional textiles and leather to electric vehicles (Ola, Hyundai EV, Foxconn), semiconductors and defense manufacturing. The Chennai-Hosur-Coimbatore industrial triangle is Asia's most productive auto-manufacturing belt. GIM 2024's ₹6.65L Cr commitments are disproportionately in this sector.<br><br>
+      The <strong>Primary sector</strong> remains structurally weak. Despite employing 30% of the workforce, it generates only 15% of GSDP — a <strong>productivity gap</strong> of nearly 2:1. Recurring droughts, fragmented landholdings, poor cold-chain infrastructure, and inadequate MSP implementation continue to suppress agricultural incomes. This is Tamil Nadu's greatest structural challenge and a defining electoral issue.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     STEP 3 · PROJECTIONS FY26–FY30
+═══════════════════════════════════════════ -->
+<section class="section" id="projections">
+  <div class="section-header">
+    <div class="section-label">Step 03 — Manifesto-based Economic Projections</div>
+    <h2 class="section-title">FY26–FY30 Outlook Under Each Party's Governance</h2>
+    <p class="section-desc">These projections model the macro and sectoral impact of each party's promised policies — fiscal spend, investment climate, sectoral priorities, and welfare commitments — if implemented from FY26.</p>
+  </div>
+
+  <!-- Party philosophy quick cards -->
+  <div class="party-grid" style="margin-bottom:32px">
+    <div class="party-card dmk">
+      <div class="party-name">DMK</div>
+      <div class="party-leader">Dravida Munnetra Kazhagam · M.K. Stalin</div>
+      <div class="party-metric"><div class="party-metric-lbl">Economic Philosophy</div><div class="party-metric-val">Dravidian Model — Social Justice + Industrialization</div></div>
+      <div class="party-metric"><div class="party-metric-lbl">GSDP Target</div><div class="party-metric-val">₹1 Trillion (₹80L Cr) by 2030</div></div>
+      <div class="party-metric"><div class="party-metric-lbl">Key Economic Focus</div><div class="party-metric-val">GIM investments, EV hub, green energy, IT expansion</div></div>
+    </div>
+    <div class="party-card admk">
+      <div class="party-name">AIADMK</div>
+      <div class="party-leader">All India Anna Dravida Munnetra Kazhagam · Edappadi K. Palaniswami</div>
+      <div class="party-metric"><div class="party-metric-lbl">Economic Philosophy</div><div class="party-metric-val">Welfare-Centrist + Decentralized Industrial Development</div></div>
+      <div class="party-metric"><div class="party-metric-lbl">GSDP Target</div><div class="party-metric-val">₹1 Trillion Economy (by 2030)</div></div>
+      <div class="party-metric"><div class="party-metric-lbl">Key Economic Focus</div><div class="party-metric-val">Global Investor Meets, southern districts industrial corridor, MSMEs</div></div>
+    </div>
+    <div class="party-card tvk">
+      <div class="party-name">TVK</div>
+      <div class="party-leader">Tamilaga Vettri Kazhagam · Vijay</div>
+      <div class="party-metric"><div class="party-metric-lbl">Economic Philosophy</div><div class="party-metric-val">Youth-centric Growth + Anti-corruption + Green Economy</div></div>
+      <div class="party-metric"><div class="party-metric-lbl">GSDP Target</div><div class="party-metric-val">Aspirational — no specific numeric target</div></div>
+      <div class="party-metric"><div class="party-metric-lbl">Key Economic Focus</div><div class="party-metric-val">Employment guarantee, education reform, clean governance, rural uplift</div></div>
+    </div>
+  </div>
+
+  <!-- PROJECTED GSDP -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title">P1. Projected GSDP FY26–FY30 by Party</div>
+    <div class="card-subtitle">₹ Lakh Crore | Based on policy-weighted growth modeling</div>
+    <div class="chart-wrap xl"><canvas id="c_proj_gsdp"></canvas></div>
+    <p class="note">DMK benefits from continuity premium (GIM 2024 investments materializing), AIADMK shows mid-path, TVK reflects governance transition risk in early years.</p>
+  </div>
+
+  <!-- PROJECTED GROWTH + PER CAPITA -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">P2. Projected GSDP Growth Rate</div>
+      <div class="card-subtitle">Annual % growth FY26–FY30 under each party</div>
+      <div class="chart-wrap tall"><canvas id="c_proj_growth"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">P3. Projected Per Capita Income</div>
+      <div class="card-subtitle">₹ Lakh per annum FY26–FY30</div>
+      <div class="chart-wrap tall"><canvas id="c_proj_percap"></canvas></div>
+    </div>
+  </div>
+
+  <!-- PROJECTED FISCAL + DEFICIT -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">P4. Projected Fiscal Health — Revenue vs Expenditure</div>
+      <div class="card-subtitle">₹ Crore | FY30 snapshot projections</div>
+      <div class="chart-wrap tall"><canvas id="c_proj_fiscal"></canvas></div>
+      <p class="note">AIADMK's high welfare promises (₹44,640 Cr Kula Vilakku alone) would stress revenue-expenditure balance significantly.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">P5. Projected Fiscal Deficit % of GSDP</div>
+      <div class="card-subtitle">FY26–FY30 trajectory under each party</div>
+      <div class="chart-wrap tall"><canvas id="c_proj_fiscdef"></canvas></div>
+    </div>
+  </div>
+
+  <!-- PROJECTED CAPEX + DEBT -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">P6. Projected Capital Expenditure vs Revenue Expenditure</div>
+      <div class="card-subtitle">₹ Crore | FY30 estimates by party</div>
+      <div class="chart-wrap tall"><canvas id="c_proj_caprev"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">P7. Projected Debt-to-GSDP</div>
+      <div class="card-subtitle">% trajectory FY26–FY30 under each party</div>
+      <div class="chart-wrap tall"><canvas id="c_proj_debt"></canvas></div>
+      <p class="note">AIADMK's welfare spending surge would reverse TN's hard-won fiscal consolidation and push debt-to-GSDP above 28% by FY30.</p>
+    </div>
+  </div>
+
+  <!-- PROJECTED UNEMPLOYMENT + LFPR + SECTOR PROJECTIONS -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">P8. Projected Unemployment Rate FY26–FY30</div>
+      <div class="card-subtitle">% | PLFS methodology</div>
+      <div class="chart-wrap tall"><canvas id="c_proj_unemp"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">P9. Projected LFPR FY26–FY30</div>
+      <div class="card-subtitle">% of working age population</div>
+      <div class="chart-wrap tall"><canvas id="c_proj_lfpr"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">P10. Projected Sector-wise GSDP FY30</div>
+      <div class="card-subtitle">₹ Lakh Crore by party scenario</div>
+      <div class="chart-wrap tall"><canvas id="c_proj_sec"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">P11. Projected FDI Inflows FY26–FY30</div>
+      <div class="card-subtitle">USD Billion annual FDI by party scenario</div>
+      <div class="chart-wrap tall"><canvas id="c_proj_fdi"></canvas></div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-title">📈 Projection Story: Continuity vs Reform vs Populism</div>
+    <div class="story-text">
+      <strong>DMK</strong> carries the advantage of momentum — GIM 2024 investments (₹6.65L Cr in commitments) are in early execution phase, the EV and electronics corridor is nascent but promising, and fiscal trajectory is improving. Their GSDP projection of ~₹46–48L Cr by FY30 (implying ~11–12% CAGR) is achievable if industrial investment translates to employment and exports.<br><br>
+      <strong>AIADMK</strong> promises a return to the "Amma era" welfare architecture plus decentralized industrial development. While their GIM track record (2019 GIM attracted global investment) is credible, their welfare spending quantum (Kula Vilakku ₹44,640 Cr/yr, one-time ₹10,000 to 1.86 Cr families, free appliances, extended pensions) would absorb 65–70% of new revenue — leaving little for capital formation. This is an economic trade-off that risks fiscal deterioration.<br><br>
+      <strong>TVK</strong> (Vijay's party), an emerging force, projects an ambitious vision of clean governance, youth employment, and rural economic rejuvenation. As a first-time governing party with limited administrative depth, the initial 2 years would likely see governance learning curves, slowing growth to ~9–10%. But structural reforms in education-to-employment pipeline could yield dividends by FY28–FY30.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     STEP 4 · MANIFESTO EXPENDITURE
+═══════════════════════════════════════════ -->
+<section class="section" id="manifesto">
+  <div class="section-header">
+    <div class="section-label">Step 04 — Manifesto Expenditure Analysis</div>
+    <h2 class="section-title">Welfare vs Growth Spending Across Party Manifestos</h2>
+    <p class="section-desc">A detailed breakdown of each party's manifesto schemes — classified as welfare (consumption transfer, income support, subsidies) or growth (infrastructure, investment promotion, productivity-enhancing) spending.</p>
+  </div>
+
+  <!-- Expenditure overview charts -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">Welfare vs Growth Spend — Manifesto Budget Allocation</div>
+      <div class="card-subtitle">% of total committed manifesto spending</div>
+      <div class="chart-wrap tall"><canvas id="c_wg_split"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Annual Committed Manifesto Spending</div>
+      <div class="card-subtitle">₹ Crore per year — welfare + growth schemes combined</div>
+      <div class="chart-wrap tall"><canvas id="c_wg_total"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Sector allocation -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title">Manifesto Spending by Sector (FY30 Cumulative Commitments — All 3 Parties)</div>
+    <div class="card-subtitle">₹ Crore | How each party allocates across sectors</div>
+    <div class="chart-wrap xl"><canvas id="c_wg_sector"></canvas></div>
+  </div>
+
+  <!-- ADMK schemes -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title" style="color:var(--admk-grn)">🟢 AIADMK — Key Manifesto Schemes</div>
+    <div class="card-subtitle">Classified by Welfare vs Growth | Estimated annual fiscal outgo</div>
+    <ul class="scheme-list">
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>Kula Vilakku Scheme — ₹2,000/month to all family card holders (1.86 Cr families)</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹44,640 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>One-time ₹10,000 special assistance to all families (1.86 Cr)</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹18,600 Cr (one-time)</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>Pension increase to ₹2,000/month (elderly, widows, differently-abled — 55L beneficiaries)</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹6,600 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>Free bus travel for men (extending existing women's scheme)</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹3,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>Free refrigerator for rice card holders (~1.86 Cr families)</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹9,300 Cr (one-time)</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>Free dal + cooking oil supplement to PDS</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹2,800 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>3 free LPG cylinders/year to rice card families</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹2,500 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>Education loan waiver for unemployed graduates</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹1,200 Cr (one-time)</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>Unemployment allowance ₹2,000/month for graduates, ₹1,000 for +2</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹3,600 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>Amma Illam Scheme — free houses for homeless families</span><span class="scheme-type infra">Infra</span><span class="scheme-cost">₹8,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>Global Investors Meet every 2 years + industrial corridors</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹500 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>Satellite Software Parks, Pharma Parks, Tech City</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹2,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>MSME revival committee + rural industry subsidies</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹1,500 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>Kudimaramathu water scheme + Athikadavu-Avinashi Phase 2</span><span class="scheme-type infra">Infra</span><span class="scheme-cost">₹3,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#22c55e"></span><span>MSP for paddy @ ₹3,500/quintal + Swaminathan MSP for all crops</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹4,500 Cr/yr</span></li>
+    </ul>
+    <p class="note">AIADMK total annual committed spending: ~₹83,440 Cr/yr (recurring) + ₹29,100 Cr one-time. Welfare share: ~76%. Growth share: ~24%.</p>
+  </div>
+
+  <!-- DMK schemes -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title" style="color:var(--dmk-red)">🔴 DMK — Key Manifesto Schemes</div>
+    <div class="card-subtitle">FY26 Continuation + New commitments | Classified by Welfare vs Growth</div>
+    <ul class="scheme-list">
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>Kalaignar Magalir Urimai Thittam — ₹1,000/month to women (1.06 Cr families, ongoing)</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹12,720 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>Free bus travel for women (existing, continuing)</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹1,500 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>Naan Mudhalvan skill development scheme</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹2,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>CM's Breakfast Scheme (free breakfast to 1 lakh school children, expanding)</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹800 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>Green Energy — 10,000 MW solar + 6,000 MW wind (FY26–FY30)</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹12,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>EV Manufacturing Corridor (Sriperumbudur-Hosur-Ranipet)</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹5,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>Industrial infrastructure for GIM 2024 committed projects</span><span class="scheme-type infra">Infra</span><span class="scheme-cost">₹8,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>Dravidian Model health insurance + CMCHIS expansion</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹3,500 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>Startup Tamil Nadu + AI corridors</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹1,500 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>Road & urban infrastructure investment (Smart Cities, AMRUT)</span><span class="scheme-type infra">Infra</span><span class="scheme-cost">₹6,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>Social pension increase (existing) + TNSIM expansion</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹2,800 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>Agriculture TNADP 2.0 + crop insurance premium waiver</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹2,500 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#e53e3e"></span><span>Special development fund for southern districts</span><span class="scheme-type infra">Infra</span><span class="scheme-cost">₹2,000 Cr/yr</span></li>
+    </ul>
+    <p class="note">DMK total annual committed spending: ~₹60,320 Cr/yr. Welfare share: ~47%. Growth + Infrastructure share: ~53%.</p>
+  </div>
+
+  <!-- TVK schemes -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title" style="color:var(--tvk-ylw)">🟡 TVK — Key Manifesto Schemes</div>
+    <div class="card-subtitle">Tamilaga Vettri Kazhagam election promises | Classified by Welfare vs Growth</div>
+    <ul class="scheme-list">
+      <li class="scheme-item"><span class="scheme-dot" style="background:#fbbf24"></span><span>Universal basic income support — ₹2,000/month to BPL families</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹15,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#fbbf24"></span><span>Employment guarantee for urban youth (100 days urban MGNREGS)</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹5,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#fbbf24"></span><span>Free quality education + digital devices for all students</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹4,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#fbbf24"></span><span>Anti-corruption digital governance (single window e-governance)</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹1,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#fbbf24"></span><span>Green economy / renewable energy push (solar in every panchayat)</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹6,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#fbbf24"></span><span>Rural agri-infrastructure — irrigation, cold chains, FPOs</span><span class="scheme-type infra">Infra</span><span class="scheme-cost">₹4,500 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#fbbf24"></span><span>Women's safety + SHG economic empowerment program</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹2,500 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#fbbf24"></span><span>Universal health coverage — free medicines + expanded hospitals</span><span class="scheme-type welfare">Welfare</span><span class="scheme-cost">₹5,000 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#fbbf24"></span><span>Startup + youth innovation fund</span><span class="scheme-type growth">Growth</span><span class="scheme-cost">₹1,500 Cr/yr</span></li>
+      <li class="scheme-item"><span class="scheme-dot" style="background:#fbbf24"></span><span>Housing for all — affordable housing scheme</span><span class="scheme-type infra">Infra</span><span class="scheme-cost">₹5,000 Cr/yr</span></li>
+    </ul>
+    <p class="note">TVK total annual committed spending: ~₹49,500 Cr/yr. Welfare share: ~57%. Growth + Infrastructure share: ~43%.</p>
+  </div>
+
+  <div class="story">
+    <div class="story-title">💸 Expenditure Story: The Welfare-Growth Trade-off</div>
+    <div class="story-text">
+      <strong>AIADMK</strong> is the most aggressively welfare-oriented party in this election — promising ₹83,440 Cr in annual recurring commitments (76% welfare). This is economically dangerous: at current tax revenues (~₹2.45L Cr/yr), welfare commitments alone would consume <strong>34% of all revenue</strong> — before paying civil servants, maintaining infrastructure or servicing debt. It would reverse a decade of fiscal consolidation.<br><br>
+      <strong>DMK</strong> strikes a more balanced architecture: 47% welfare, 53% growth & infrastructure. Their welfare is targeted (Magalir Urimai, breakfast scheme, pension) while the growth side drives economic multipliers (GIM investments, green energy, EV corridors). This is a <strong>growth-productive fiscal stance</strong>.<br><br>
+      <strong>TVK</strong> is moderately balanced (57% welfare, 43% growth) but at a lower overall quantum (₹49,500 Cr/yr) — reflecting both ambition moderation and the reality of being a party new to power. Their edge is in <strong>anti-corruption dividends</strong>: if implemented, reducing leakage could free an estimated ₹8,000–12,000 Cr annually for productive use.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     STEP 5 · VERDICT
+═══════════════════════════════════════════ -->
+<section class="section" id="verdict">
+  <div class="section-header">
+    <div class="section-label">Step 05 — Expert Economic Verdict</div>
+    <h2 class="section-title">Which Party Delivers Best Dispersed Economic Growth?</h2>
+    <p class="section-desc">Based on manifesto analysis, historical governance data, fiscal modeling, and sectoral impact projections — here is the independent economist's verdict.</p>
+  </div>
+
+  <!-- Verdict card -->
+  <div class="verdict-card" style="margin-bottom:32px">
+    <div class="verdict-title">🏆 Economic Verdict: Best Party for Dispersed Growth Across All Sectors & People</div>
+    <span class="verdict-winner" style="color:var(--dmk-red)">DMK</span>
+    <div style="font-size:1rem;color:var(--text2);margin-bottom:20px">with conditional caveats</div>
+    <div class="verdict-text">
+      On the critical dimension of <strong>economically dispersed, broad-based growth</strong> — measured by GSDP trajectory, fiscal sustainability, sectoral investment balance, employment creation, and welfare architecture — <strong>DMK's manifesto and governance track record (FY22–FY25) places it best positioned to deliver holistic economic progress</strong> for Tamil Nadu from FY26 to FY30. This verdict is conditional on addressing their rural-agriculture and district-level inequality gaps.
+    </div>
+  </div>
+
+  <!-- Scorecard -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title">Multi-Dimensional Economic Scorecard</div>
+    <div class="card-subtitle">10-point scale across 10 critical economic governance dimensions</div>
+    <div class="chart-wrap xl"><canvas id="c_radar"></canvas></div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">Category Score Breakdown</div>
+      <div class="card-subtitle">DMK vs AIADMK vs TVK | Score /10</div>
+      <div class="chart-wrap tall"><canvas id="c_scores"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Fiscal Sustainability Score</div>
+      <div class="card-subtitle">Projected debt-to-GSDP trajectory by FY30 under each party</div>
+      <div class="chart-wrap tall"><canvas id="c_v_debt"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Detailed Scorecard Table -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title">Detailed Economic Assessment Matrix</div>
+    <div class="card-subtitle">Economist-level rubric across 10 critical dimensions</div>
+    <table class="score-table">
+      <thead>
+        <tr>
+          <th style="width:30%">Dimension</th>
+          <th>DMK</th><th>AIADMK</th><th>TVK</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Fiscal Sustainability</strong><br><span style="font-size:11px;color:var(--text3)">Deficit, debt, revenue-expenditure</span></td>
+          <td>
+            <div style="color:var(--success);font-weight:700">7.5/10</div>
+            <div class="score-bar"><div class="score-fill" style="width:75%;background:#10b981"></div></div>
+            <div style="font-size:11px;color:var(--text3)">Improving path; capex still low</div>
+          </td>
+          <td>
+            <div style="color:var(--danger);font-weight:700">3.5/10</div>
+            <div class="score-bar"><div class="score-fill" style="width:35%;background:#ef4444"></div></div>
+            <div style="font-size:11px;color:var(--text3)">Massive welfare commitments = fiscal crisis risk</div>
+          </td>
+          <td>
+            <div style="color:var(--accent);font-weight:700">6.0/10</div>
+            <div class="score-bar"><div class="score-fill" style="width:60%;background:#f59e0b"></div></div>
+            <div style="font-size:11px;color:var(--text3)">Moderate spend; anti-corruption adds buffer</div>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Industrial Growth</strong><br><span style="font-size:11px;color:var(--text3)">FDI, GIM, MoUs, manufacturing</span></td>
+          <td><div style="color:var(--success);font-weight:700">8.5/10</div><div class="score-bar"><div class="score-fill" style="width:85%;background:#10b981"></div></div><div style="font-size:11px;color:var(--text3)">GIM 2024 momentum; EV + electronics hub</div></td>
+          <td><div style="color:var(--primary);font-weight:700">7.0/10</div><div class="score-bar"><div class="score-fill" style="width:70%;background:#38bdf8"></div></div><div style="font-size:11px;color:var(--text3)">GIM track record strong; southern districts focus</div></td>
+          <td><div style="color:var(--accent);font-weight:700">5.0/10</div><div class="score-bar"><div class="score-fill" style="width:50%;background:#f59e0b"></div></div><div style="font-size:11px;color:var(--text3)">No investor relations track record yet</div></td>
+        </tr>
+        <tr>
+          <td><strong>Agricultural Uplift</strong><br><span style="font-size:11px;color:var(--text3)">Farmer income, MSP, rural growth</span></td>
+          <td><div style="color:var(--accent);font-weight:700">5.5/10</div><div class="score-bar"><div class="score-fill" style="width:55%;background:#f59e0b"></div></div><div style="font-size:11px;color:var(--text3)">Promises present; delta neglect persistent</div></td>
+          <td><div style="color:var(--success);font-weight:700">7.5/10</div><div class="score-bar"><div class="score-fill" style="width:75%;background:#10b981"></div></div><div style="font-size:11px;color:var(--text3)">Detailed farm policies; MSP guarantee; irrigation</div></td>
+          <td><div style="color:var(--primary);font-weight:700">7.0/10</div><div class="score-bar"><div class="score-fill" style="width:70%;background:#38bdf8"></div></div><div style="font-size:11px;color:var(--text3)">Rural focus; FPO support; cold chain infrastructure</div></td>
+        </tr>
+        <tr>
+          <td><strong>Employment Creation</strong><br><span style="font-size:11px;color:var(--text3)">Formal jobs, youth employment, LFPR</span></td>
+          <td><div style="color:var(--success);font-weight:700">7.5/10</div><div class="score-bar"><div class="score-fill" style="width:75%;background:#10b981"></div></div><div style="font-size:11px;color:var(--text3)">GIM employment pipeline; Naan Mudhalvan</div></td>
+          <td><div style="color:var(--primary);font-weight:700">6.5/10</div><div class="score-bar"><div class="score-fill" style="width:65%;background:#38bdf8"></div></div><div style="font-size:11px;color:var(--text3)">Decentralized industry; MSME focus</div></td>
+          <td><div style="color:var(--primary);font-weight:700">7.0/10</div><div class="score-bar"><div class="score-fill" style="width:70%;background:#38bdf8"></div></div><div style="font-size:11px;color:var(--text3)">Urban employment guarantee; startup ecosystem</div></td>
+        </tr>
+        <tr>
+          <td><strong>Social Equity & Welfare</strong><br><span style="font-size:11px;color:var(--text3)">Inclusive transfers, SC/ST, women, minorities</span></td>
+          <td><div style="color:var(--success);font-weight:700">7.5/10</div><div class="score-bar"><div class="score-fill" style="width:75%;background:#10b981"></div></div><div style="font-size:11px;color:var(--text3)">Social justice track record; Magalir Urimai</div></td>
+          <td><div style="color:var(--success);font-weight:700">8.0/10</div><div class="score-bar"><div class="score-fill" style="width:80%;background:#10b981"></div></div><div style="font-size:11px;color:var(--text3)">High-quantum welfare but fiscal risk</div></td>
+          <td><div style="color:var(--primary);font-weight:700">7.5/10</div><div class="score-bar"><div class="score-fill" style="width:75%;background:#38bdf8"></div></div><div style="font-size:11px;color:var(--text3)">Universal approach; women's safety focus</div></td>
+        </tr>
+        <tr>
+          <td><strong>Infrastructure Investment</strong><br><span style="font-size:11px;color:var(--text3)">Capex, roads, energy, urban infra</span></td>
+          <td><div style="color:var(--success);font-weight:700">7.5/10</div><div class="score-bar"><div class="score-fill" style="width:75%;background:#10b981"></div></div><div style="font-size:11px;color:var(--text3)">Green energy push; highway expansion; urban AMRUT</div></td>
+          <td><div style="color:var(--primary);font-weight:700">6.5/10</div><div class="score-bar"><div class="score-fill" style="width:65%;background:#38bdf8"></div></div><div style="font-size:11px;color:var(--text3)">Strong promises; limited fiscal room post-welfare</div></td>
+          <td><div style="color:var(--accent);font-weight:700">6.0/10</div><div class="score-bar"><div class="score-fill" style="width:60%;background:#f59e0b"></div></div><div style="font-size:11px;color:var(--text3)">Renewable energy focus; rural infra solid</div></td>
+        </tr>
+        <tr>
+          <td><strong>Governance & Ease of Doing Business</strong><br><span style="font-size:11px;color:var(--text3)">EODB, single window, anti-corruption</span></td>
+          <td><div style="color:var(--primary);font-weight:700">6.5/10</div><div class="score-bar"><div class="score-fill" style="width:65%;background:#38bdf8"></div></div><div style="font-size:11px;color:var(--text3)">EODB rank: 3rd nationally; corruption concerns remain</div></td>
+          <td><div style="color:var(--primary);font-weight:700">7.0/10</div><div class="score-bar"><div class="score-fill" style="width:70%;background:#38bdf8"></div></div><div style="font-size:11px;color:var(--text3)">Strong CM-led Single Window promise; GIM track record</div></td>
+          <td><div style="color:var(--success);font-weight:700">8.0/10</div><div class="score-bar"><div class="score-fill" style="width:80%;background:#10b981"></div></div><div style="font-size:11px;color:var(--text3)">Anti-corruption core agenda; digital governance thrust</div></td>
+        </tr>
+        <tr>
+          <td><strong>Environmental Sustainability</strong><br><span style="font-size:11px;color:var(--text3)">Green energy, climate policy, conservation</span></td>
+          <td><div style="color:var(--success);font-weight:700">8.0/10</div><div class="score-bar"><div class="score-fill" style="width:80%;background:#10b981"></div></div><div style="font-size:11px;color:var(--text3)">Targets 50GW renewable by 2030; EV policy</div></td>
+          <td><div style="color:var(--accent);font-weight:700">5.5/10</div><div class="score-bar"><div class="score-fill" style="width:55%;background:#f59e0b"></div></div><div style="font-size:11px;color:var(--text3)">Symbolic green promises; no major clean energy plan</div></td>
+          <td><div style="color:var(--success);font-weight:700">8.5/10</div><div class="score-bar"><div class="score-fill" style="width:85%;background:#10b981"></div></div><div style="font-size:11px;color:var(--text3)">Green economy as core pillar; solar in every panchayat</div></td>
+        </tr>
+        <tr>
+          <td><strong>Regional Equity (District-level Disparity)</strong><br><span style="font-size:11px;color:var(--text3)">North-south, rural-urban, special areas</span></td>
+          <td><div style="color:var(--accent);font-weight:700">5.5/10</div><div class="score-bar"><div class="score-fill" style="width:55%;background:#f59e0b"></div></div><div style="font-size:11px;color:var(--text3)">Chennai-centric; southern districts under-served</div></td>
+          <td><div style="color:var(--success);font-weight:700">7.5/10</div><div class="score-bar"><div class="score-fill" style="width:75%;background:#10b981"></div></div><div style="font-size:11px;color:var(--text3)">Explicit southern district corridor; Madurai-Thoothukudi focus</div></td>
+          <td><div style="color:var(--primary);font-weight:700">7.0/10</div><div class="score-bar"><div class="score-fill" style="width:70%;background:#38bdf8"></div></div><div style="font-size:11px;color:var(--text3)">Rural uplift agenda; panchayat-level delivery focus</div></td>
+        </tr>
+        <tr>
+          <td><strong>Long-term Growth Credibility</strong><br><span style="font-size:11px;color:var(--text3)">Policy coherence, track record, achievability</span></td>
+          <td><div style="color:var(--success);font-weight:700">8.0/10</div><div class="score-bar"><div class="score-fill" style="width:80%;background:#10b981"></div></div><div style="font-size:11px;color:var(--text3)">Strong FY21–FY25 track; achievable GSDP target</div></td>
+          <td><div style="color:var(--primary);font-weight:700">6.0/10</div><div class="score-bar"><div class="score-fill" style="width:60%;background:#38bdf8"></div></div><div style="font-size:11px;color:var(--text3)">Strong governance record; welfare promises fiscally questionable</div></td>
+          <td><div style="color:var(--accent);font-weight:700">5.5/10</div><div class="score-bar"><div class="score-fill" style="width:55%;background:#f59e0b"></div></div><div style="font-size:11px;color:var(--text3)">New party — high ambition, unproven execution</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Overall score chart -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title">Overall Composite Economic Score</div>
+    <div class="card-subtitle">Weighted average across all 10 dimensions (equal weights)</div>
+    <div class="chart-wrap"><canvas id="c_final_score"></canvas></div>
+  </div>
+
+  <!-- Final verdict text -->
+  <div class="story" style="border-color:rgba(229,62,62,0.3);background:linear-gradient(135deg,rgba(229,62,62,0.05),rgba(229,62,62,0.02))">
+    <div class="story-title" style="color:var(--dmk-red)">🔴 DMK — Score: 7.2/10 | Recommended for Economic Dispersal</div>
+    <div class="story-text">
+      <strong>Why DMK leads:</strong> Over FY22–FY25, Tamil Nadu under DMK governance delivered a <strong>70.5% GSDP expansion</strong>, attracted historic FDI (GIM 2024: ₹6.65L Cr commitments), built a green energy pipeline (50 GW by 2030), and maintained a declining fiscal deficit trajectory. The Dravidian Model — combining social justice with industrial investment — has proven structurally sound. The Kalaignar Magalir Urimai (₹1,000/month to women) represents a fiscally measured cash transfer with documented multiplier effects on household spending. Skill development (Naan Mudhalvan), IT corridor expansion, EV manufacturing and semiconductor attraction are all in early but promising stages.
+    </div>
+  </div>
+
+  <div class="story" style="border-color:rgba(34,197,94,0.3);background:linear-gradient(135deg,rgba(34,197,94,0.05),rgba(34,197,94,0.02))">
+    <div class="story-title" style="color:var(--admk-grn)">🟢 AIADMK — Score: 6.5/10 | Agricultural Uplift Champion, But Fiscal Risk</div>
+    <div class="story-text">
+      <strong>Why AIADMK scores second:</strong> Their manifesto has the most detailed and farmer-friendly agricultural policy suite in this election — MSP guarantees, irrigation investments (Kudimaramathu), crop insurance reform, and Farmer Producer Groups. The decentralized industrial development strategy (Madurai-Thoothukudi-Tirunelveli corridor, southern textile parks) addresses TN's most glaring regional inequality. However, their <strong>welfare spending at ₹83,440 Cr/yr would be economically catastrophic</strong> — absorbing 34% of current total state revenue in transfers alone. Tamil Nadu cannot be both a ₹1 trillion economy and a pure welfare state simultaneously without first dramatically expanding its tax base. AIADMK's great governance track record (2011–2021) is undermined by the fiscal impossibility of their 2026 promises.
+    </div>
+  </div>
+
+  <div class="story" style="border-color:rgba(251,191,36,0.3);background:linear-gradient(135deg,rgba(251,191,36,0.05),rgba(251,191,36,0.02))">
+    <div class="story-title" style="color:var(--tvk-ylw)">🟡 TVK — Score: 6.7/10 | Reform Potential, Governance Uncertainty</div>
+    <div class="story-text">
+      <strong>Why TVK scores close to AIADMK:</strong> TVK's agenda — anti-corruption, green economy, youth employment, rural uplift and digital governance — is intellectually coherent and economically modern. Their spending quantum (₹49,500 Cr/yr) is the most fiscally conservative of the three. If their anti-corruption dividend materializes (estimated ₹8,000–12,000 Cr freed annually), TVK could actually deliver better fiscal headroom than either established party. The structural weakness is <strong>governance inexperience</strong> — no administrative cadre, no district-level network, no sectoral expertise in ministerial portfolios. Economic research consistently shows that policy quality matters as much as policy intent, and first-time governments face a 2–3 year learning curve that depresses early growth.
+    </div>
+  </div>
+
+  <div class="story" style="background:linear-gradient(135deg,#0f1f3d,#1a2438);border-color:var(--accent)">
+    <div class="story-title">⚖️ The Economist's Final Word: Dispersed Growth Needs a Balanced Approach</div>
+    <div class="story-text">
+      True <strong>dispersed economic growth</strong> — where all sectors, all districts, and all population groups benefit — requires: <em>(a) fiscal space for infrastructure investment, (b) sectoral policy balance across primary/secondary/tertiary, (c) targeted rather than universal welfare, (d) strong governance for policy execution</em>.<br><br>
+      <strong>No single party in this election scores above 8/10 on all four criteria simultaneously.</strong><br><br>
+      The ideal economic outcome for Tamil Nadu would involve DMK's industrial momentum + AIADMK's agricultural detail + TVK's governance reform ambition. But in the real binary of electoral choice, <strong>DMK's track record of balanced growth, its ongoing investment pipeline, and its relatively sound fiscal architecture makes it the most credible steward of Tamil Nadu's ₹1 trillion economy journey</strong>.<br><br>
+      The critical demand from the electorate to whichever party wins: <strong>raise capital expenditure from 16% to 25%+ of total spending, aggressively close the rural-urban income gap, and formalize 60%+ of informal workers</strong> — these three levers will determine whether Tamil Nadu becomes a true economic powerhouse or merely a statistical success story.
+    </div>
+  </div>
+
+</section>
+
+<div class="footer-note">
+  📊 Data Sources: MOSPI, RBI State Finances Report, GoTN Budget Documents, CAG Audit Reports, PLFS (NSSO), DPIIT FDI Data, GIM Reports | All projections are economic modeling estimates based on manifesto analysis. FY25 figures are estimates pending final data. Manifesto cost estimates are economists' approximations. This analysis is independent and non-partisan. E = Estimate.
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CHART.JS SCRIPTS
+═══════════════════════════════════════════ -->
+<script>
+const years = ['FY21','FY22','FY23','FY24','FY25E'];
+const projYears = ['FY26E','FY27E','FY28E','FY29E','FY30E'];
+const allYears = [...years, ...projYears];
+
+const gridOpts = {
+  color: 'rgba(255,255,255,0.05)',
+  borderColor: 'rgba(255,255,255,0.05)'
+};
+const tickOpts = { color: '#64748b', font: { size: 10, family: 'DM Sans' } };
+const legendOpts = { labels: { color: '#94a3b8', font: { size: 10, family: 'DM Sans' }, padding: 12 } };
+
+function baseOpts(type='line') {
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: legendOpts,
+      tooltip: { backgroundColor: '#1a2438', titleColor: '#f1f5f9', bodyColor: '#94a3b8', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1 }
+    },
+    scales: type !== 'pie' && type !== 'doughnut' && type !== 'radar' ? {
+      x: { grid: gridOpts, ticks: tickOpts },
+      y: { grid: gridOpts, ticks: tickOpts }
+    } : {}
+  };
+}
+
+function lineDS(label, data, color, fill=false) {
+  return { label, data, borderColor: color, backgroundColor: fill ? color+'33' : 'transparent', borderWidth: 2.5, pointBackgroundColor: color, pointRadius: 4, tension: 0.4, fill };
+}
+function barDS(label, data, color) {
+  return { label, data, backgroundColor: color+'cc', borderColor: color, borderWidth: 1, borderRadius: 4 };
+}
+
+// ── 1. GSDP ──
+new Chart(document.getElementById('c_gsdp').getContext('2d'), {
+  type: 'bar',
+  data: { labels: years, datasets: [barDS('GSDP (₹ Lakh Crore)', [16.71,19.54,22.52,25.50,28.51], '#f59e0b')] },
+  options: { ...baseOpts('bar'), plugins: { ...baseOpts('bar').plugins, tooltip: { ...baseOpts().plugins.tooltip, callbacks: { label: ctx => `₹${ctx.raw} Lakh Crore` } } } }
+});
+
+// ── 2. Growth Rate ──
+new Chart(document.getElementById('c_growth').getContext('2d'), {
+  type: 'line',
+  data: { labels: years, datasets: [lineDS('GSDP Growth Rate (%)', [-1.5,16.9,15.3,13.2,11.8], '#10b981', true)] },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// ── 3. Per Capita ──
+new Chart(document.getElementById('c_percapita').getContext('2d'), {
+  type: 'line',
+  data: { labels: years, datasets: [lineDS('Per Capita Income (₹ Lakh)', [1.97,2.30,2.65,3.00,3.38], '#38bdf8', true)] },
+  options: baseOpts()
+});
+
+// ── 4. CPI ──
+new Chart(document.getElementById('c_cpi').getContext('2d'), {
+  type: 'line',
+  data: { labels: years, datasets: [lineDS('CPI Inflation (%)', [5.8,6.1,6.8,5.4,4.9], '#f97316', true)] },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// ── 5. Food vs Core Inflation ──
+new Chart(document.getElementById('c_foodcore').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [
+      lineDS('Food Inflation (%)', [7.2,6.9,8.1,7.2,5.8], '#ef4444'),
+      lineDS('Core Inflation (%)', [4.8,5.5,5.9,4.2,4.1], '#6366f1')
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// ── 6&7. Fiscal Health ──
+new Chart(document.getElementById('c_fiscal').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: years,
+    datasets: [
+      barDS('Total Revenue (₹ Cr)', [147000,168000,195000,218000,245000], '#10b981'),
+      barDS('Revenue Expenditure (₹ Cr)', [178000,195000,217000,238000,265000], '#ef4444')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// ── 8. Fiscal Deficit ──
+new Chart(document.getElementById('c_fiscdef').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [
+      lineDS('Fiscal Deficit (% of GSDP)', [4.5,3.8,3.2,3.0,2.8], '#f97316', true),
+      { label: 'FRBM Ceiling (3%)', data: [3,3,3,3,3], borderColor: '#ef4444', borderDash: [5,5], borderWidth: 1.5, pointRadius: 0, fill: false }
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// ── 9. Debt-to-GSDP ──
+new Chart(document.getElementById('c_debt').getContext('2d'), {
+  type: 'line',
+  data: { labels: years, datasets: [lineDS('Debt-to-GSDP (%)', [25.4,24.6,23.9,23.2,22.5], '#6366f1', true)] },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// ── 10. Capital vs Revenue Expenditure ──
+new Chart(document.getElementById('c_caprev').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: years,
+    datasets: [
+      barDS('Capital Expenditure (₹ Cr)', [28500,35000,42000,48500,52000], '#10b981'),
+      barDS('Revenue Expenditure (₹ Cr)', [178000,195000,217000,238000,265000], '#6366f1')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// ── 11. FDI ──
+new Chart(document.getElementById('c_fdi').getContext('2d'), {
+  type: 'bar',
+  data: { labels: years, datasets: [barDS('FDI Inflows (USD Billion)', [1.2,2.1,3.4,4.8,5.2], '#38bdf8')] },
+  options: baseOpts('bar')
+});
+
+// ── 12. Industrial Investments ──
+new Chart(document.getElementById('c_invest').getContext('2d'), {
+  type: 'bar',
+  data: { labels: years, datasets: [barDS('MoU/Approvals (₹ Lakh Crore)', [0.8,1.6,3.2,4.1,5.8], '#f59e0b')] },
+  options: baseOpts('bar')
+});
+
+// ── 13. Exports ──
+new Chart(document.getElementById('c_exports').getContext('2d'), {
+  type: 'line',
+  data: { labels: years, datasets: [lineDS('Exports (₹ Lakh Crore)', [2.85,3.42,4.10,4.65,5.10], '#10b981', true)] },
+  options: baseOpts()
+});
+
+// ── 14. Unemployment ──
+new Chart(document.getElementById('c_unemp').getContext('2d'), {
+  type: 'line',
+  data: { labels: years, datasets: [lineDS('Unemployment Rate (%)', [9.2,7.8,6.4,5.8,5.3], '#ef4444', true)] },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// ── 15. LFPR ──
+new Chart(document.getElementById('c_lfpr').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [
+      lineDS('Overall LFPR (%)', [41.2,44.5,46.8,48.2,49.5], '#38bdf8'),
+      lineDS('Male LFPR (%)', [70.1,72.4,73.8,74.5,75.2], '#f59e0b'),
+      lineDS('Female LFPR (%)', [33.5,35.8,37.2,38.5,39.8], '#f97316')
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// ── 16. Employment Distribution ──
+new Chart(document.getElementById('c_empdist').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Agriculture (Primary)', 'Industry (Secondary)', 'Services (Tertiary)'],
+    datasets: [
+      barDS('FY21', [34,27,39], '#38bdf8'),
+      barDS('FY23', [32,28,40], '#10b981'),
+      barDS('FY25E', [30,30,40], '#f59e0b')
+    ]
+  },
+  options: { ...baseOpts('bar'), scales: { ...baseOpts('bar').scales, y: { ...baseOpts('bar').scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// ══ SECTOR CHARTS ══
+
+// S1. Sector GSDP
+new Chart(document.getElementById('c_sec_gsdp').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: years,
+    datasets: [
+      barDS('Primary (₹L Cr)', [2.51,2.93,3.38,3.83,4.28], '#10b981'),
+      barDS('Secondary (₹L Cr)', [6.34,7.43,8.56,9.69,10.83], '#6366f1'),
+      barDS('Tertiary (₹L Cr)', [7.86,9.18,10.58,11.98,13.40], '#38bdf8')
+    ]
+  },
+  options: { ...baseOpts('bar'), scales: { ...baseOpts('bar').scales, x: { ...baseOpts('bar').scales.x, stacked: true, grid: gridOpts, ticks: tickOpts }, y: { ...baseOpts('bar').scales.y, stacked: true, grid: gridOpts, ticks: tickOpts } } }
+});
+
+// S2. Sector Growth Rate
+new Chart(document.getElementById('c_sec_growth').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [
+      lineDS('Primary (%)', [2.5,16.7,15.4,13.3,11.7], '#10b981'),
+      lineDS('Secondary (%)', [-3.2,17.2,15.2,13.2,11.8], '#6366f1'),
+      lineDS('Tertiary (%)', [-0.8,16.8,15.3,13.2,11.8], '#38bdf8')
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// S3. Sector Per Capita
+new Chart(document.getElementById('c_sec_percap').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: years,
+    datasets: [
+      barDS('Primary — GSDP/Worker (₹L)', [0.38,0.47,0.56,0.67,0.78], '#10b981'),
+      barDS('Secondary — GSDP/Worker (₹L)', [1.21,1.42,1.63,1.85,2.07], '#6366f1'),
+      barDS('Tertiary — GSDP/Worker (₹L)', [1.04,1.22,1.42,1.63,1.85], '#38bdf8')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// S4. Sector Fiscal Allocation
+new Chart(document.getElementById('c_sec_fiscal').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: years,
+    datasets: [
+      barDS('Agriculture & Allied (₹Cr)', [13200,15000,17500,19200,21000], '#10b981'),
+      barDS('Industry/Infrastructure (₹Cr)', [38000,44000,52000,58000,65000], '#6366f1'),
+      barDS('Social Services (₹Cr)', [82000,95000,106000,118000,132000], '#38bdf8')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// S5. Sector Revenue vs Expenditure
+new Chart(document.getElementById('c_sec_revexp').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Primary', 'Secondary', 'Tertiary'],
+    datasets: [
+      barDS('Revenue Generated FY25 (₹Cr)', [18000,95000,132000], '#10b981'),
+      barDS('State Spending FY25 (₹Cr)', [21000,65000,132000], '#ef4444')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// S6. Sector Capex vs Revex
+new Chart(document.getElementById('c_sec_caprev').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Primary', 'Secondary', 'Tertiary'],
+    datasets: [
+      barDS('Capital Expenditure FY25 (₹Cr)', [5200,28000,18800], '#10b981'),
+      barDS('Revenue Expenditure FY25 (₹Cr)', [15800,37000,113200], '#6366f1')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// S7. Sector Unemployment
+new Chart(document.getElementById('c_sec_unemp').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [
+      lineDS('Primary (%)', [1.8,1.5,1.2,1.1,1.0], '#10b981'),
+      lineDS('Secondary (%)', [8.2,7.1,5.8,5.2,4.8], '#6366f1'),
+      lineDS('Tertiary (%)', [12.4,10.2,8.6,7.8,7.2], '#38bdf8')
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// S8. Sector LFPR
+new Chart(document.getElementById('c_sec_lfpr').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Primary Male', 'Primary Female', 'Secondary Male', 'Secondary Female', 'Tertiary Male', 'Tertiary Female'],
+    datasets: [
+      barDS('FY21 (%)', [78.2,42.5,72.1,28.3,68.5,30.2], '#38bdf8'),
+      barDS('FY25E (%)', [75.5,45.8,73.8,34.2,72.1,36.5], '#f59e0b')
+    ]
+  },
+  options: { ...baseOpts('bar'), scales: { ...baseOpts('bar').scales, y: { ...baseOpts('bar').scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// S9. Sectoral Employment Distribution
+new Chart(document.getElementById('c_sec_empdist').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [
+      lineDS('Agriculture (%)', [34,33,32,31,30], '#10b981'),
+      lineDS('Industry (%)', [27,28,29,29,30], '#6366f1'),
+      lineDS('Services (%)', [39,39,39,40,40], '#38bdf8')
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// S10. Sector FDI
+new Chart(document.getElementById('c_sec_fdi').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: years,
+    datasets: [
+      barDS('Manufacturing FDI (USD Bn)', [0.72,1.26,2.04,2.88,3.12], '#6366f1'),
+      barDS('Services FDI (USD Bn)', [0.42,0.72,1.19,1.68,1.82], '#38bdf8'),
+      barDS('Agriculture FDI (USD Bn)', [0.06,0.12,0.17,0.24,0.26], '#10b981')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// ══ PROJECTION CHARTS ══
+
+// P1. Projected GSDP
+new Chart(document.getElementById('c_proj_gsdp').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: allYears,
+    datasets: [
+      {
+        label: 'Actual/Baseline',
+        data: [16.71,19.54,22.52,25.50,28.51,null,null,null,null,null],
+        borderColor: '#94a3b8', borderDash: [4,4], borderWidth: 1.5, pointRadius: 3, tension: 0.4
+      },
+      lineDS('DMK (₹L Cr)', [null,null,null,null,28.51,31.72,35.32,39.46,43.91,48.94], '#e53e3e'),
+      lineDS('AIADMK (₹L Cr)', [null,null,null,null,28.51,31.08,34.10,37.40,41.05,45.00], '#22c55e'),
+      lineDS('TVK (₹L Cr)', [null,null,null,null,28.51,30.48,33.38,37.03,41.68,46.28], '#fbbf24')
+    ]
+  },
+  options: baseOpts()
+});
+
+// P2. Projected Growth
+new Chart(document.getElementById('c_proj_growth').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: projYears,
+    datasets: [
+      lineDS('DMK (%)', [11.3,11.5,11.7,11.3,11.5], '#e53e3e'),
+      lineDS('AIADMK (%)', [9.0,9.7,9.7,9.7,9.6], '#22c55e'),
+      lineDS('TVK (%)', [6.9,9.5,10.9,12.6,11.1], '#fbbf24')
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// P3. Projected Per Capita
+new Chart(document.getElementById('c_proj_percap').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: projYears,
+    datasets: [
+      lineDS('DMK (₹ Lakh)', [3.75,4.18,4.66,5.20,5.80], '#e53e3e'),
+      lineDS('AIADMK (₹ Lakh)', [3.68,4.05,4.45,4.88,5.32], '#22c55e'),
+      lineDS('TVK (₹ Lakh)', [3.62,3.97,4.40,4.95,5.47], '#fbbf24')
+    ]
+  },
+  options: baseOpts()
+});
+
+// P4. Projected Fiscal Health
+new Chart(document.getElementById('c_proj_fiscal').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['DMK FY30', 'AIADMK FY30', 'TVK FY30'],
+    datasets: [
+      barDS('Projected Revenue (₹Cr)', [380000,310000,360000], '#10b981'),
+      barDS('Projected Rev. Expenditure (₹Cr)', [395000,435000,390000], '#ef4444')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// P5. Projected Fiscal Deficit
+new Chart(document.getElementById('c_proj_fiscdef').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: projYears,
+    datasets: [
+      lineDS('DMK (%)', [2.7,2.6,2.5,2.4,2.3], '#e53e3e'),
+      lineDS('AIADMK (%)', [3.5,4.1,4.5,4.8,5.2], '#22c55e'),
+      lineDS('TVK (%)', [2.9,2.8,2.7,2.5,2.4], '#fbbf24'),
+      { label: 'FRBM Ceiling (3%)', data: [3,3,3,3,3], borderColor:'#64748b', borderDash:[5,5], borderWidth:1, pointRadius:0, fill:false }
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// P6. Projected Capex vs Revex
+new Chart(document.getElementById('c_proj_caprev').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['DMK FY30', 'AIADMK FY30', 'TVK FY30'],
+    datasets: [
+      barDS('Capital Expenditure (₹Cr)', [95000,68000,88000], '#10b981'),
+      barDS('Revenue Expenditure (₹Cr)', [300000,367000,302000], '#6366f1')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// P7. Projected Debt-to-GSDP
+new Chart(document.getElementById('c_proj_debt').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: projYears,
+    datasets: [
+      lineDS('DMK (%)', [21.8,21.0,20.3,19.8,19.2], '#e53e3e'),
+      lineDS('AIADMK (%)', [23.5,25.2,26.8,27.9,28.7], '#22c55e'),
+      lineDS('TVK (%)', [22.3,21.8,21.2,20.8,20.4], '#fbbf24')
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// P8. Projected Unemployment
+new Chart(document.getElementById('c_proj_unemp').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: projYears,
+    datasets: [
+      lineDS('DMK (%)', [4.9,4.5,4.2,3.9,3.6], '#e53e3e'),
+      lineDS('AIADMK (%)', [5.1,4.8,4.6,4.4,4.2], '#22c55e'),
+      lineDS('TVK (%)', [5.5,5.2,4.8,4.4,4.1], '#fbbf24')
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// P9. Projected LFPR
+new Chart(document.getElementById('c_proj_lfpr').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: projYears,
+    datasets: [
+      lineDS('DMK (%)', [51.0,52.5,54.0,55.5,57.0], '#e53e3e'),
+      lineDS('AIADMK (%)', [50.5,52.0,53.5,55.0,56.5], '#22c55e'),
+      lineDS('TVK (%)', [50.8,52.8,55.0,57.5,60.0], '#fbbf24')
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// P10. Projected Sector GSDP FY30
+new Chart(document.getElementById('c_proj_sec').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Primary', 'Secondary', 'Tertiary'],
+    datasets: [
+      barDS('DMK FY30 (₹L Cr)', [7.34,18.60,22.96], '#e53e3e'),
+      barDS('AIADMK FY30 (₹L Cr)', [7.88,17.10,20.02], '#22c55e'),
+      barDS('TVK FY30 (₹L Cr)', [7.62,17.60,21.06], '#fbbf24')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// P11. Projected FDI
+new Chart(document.getElementById('c_proj_fdi').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: projYears,
+    datasets: [
+      lineDS('DMK (USD Bn)', [5.8,6.5,7.4,8.5,9.8], '#e53e3e'),
+      lineDS('AIADMK (USD Bn)', [5.2,5.9,6.6,7.5,8.4], '#22c55e'),
+      lineDS('TVK (USD Bn)', [4.5,5.2,6.0,7.2,8.5], '#fbbf24')
+    ]
+  },
+  options: baseOpts()
+});
+
+// MANIFESTO: Welfare vs Growth Split
+new Chart(document.getElementById('c_wg_split').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['DMK', 'AIADMK', 'TVK'],
+    datasets: [
+      barDS('Welfare (%)', [47, 76, 57], '#ef4444'),
+      barDS('Growth + Infrastructure (%)', [53, 24, 43], '#10b981')
+    ]
+  },
+  options: { ...baseOpts('bar'), scales: { ...baseOpts('bar').scales, x: { ...baseOpts('bar').scales.x, stacked: true, grid: gridOpts, ticks: tickOpts }, y: { ...baseOpts('bar').scales.y, stacked: true, grid: gridOpts, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// MANIFESTO: Annual Committed Spend
+new Chart(document.getElementById('c_wg_total').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['DMK', 'AIADMK', 'TVK'],
+    datasets: [
+      barDS('Welfare Spend (₹Cr/yr)', [28320,63340,27500], '#ef4444'),
+      barDS('Growth Spend (₹Cr/yr)', [21500,15000,16000], '#10b981'),
+      barDS('Infrastructure (₹Cr/yr)', [10500,5100,6000], '#6366f1')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// MANIFESTO: Sector Allocation
+new Chart(document.getElementById('c_wg_sector').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Agriculture', 'Industry', 'Social Services', 'Energy', 'Urban Infra', 'Education', 'Health'],
+    datasets: [
+      barDS('DMK (₹Cr/yr)', [4500,5000,14820,12000,8000,2000,3500], '#e53e3e'),
+      barDS('AIADMK (₹Cr/yr)', [12000,3500,70340,500,8000,1000,2200], '#22c55e'),
+      barDS('TVK (₹Cr/yr)', [4500,1500,22500,6000,5000,4000,5000], '#fbbf24')
+    ]
+  },
+  options: baseOpts('bar')
+});
+
+// VERDICT: Radar chart
+new Chart(document.getElementById('c_radar').getContext('2d'), {
+  type: 'radar',
+  data: {
+    labels: ['Fiscal Sustainability','Industrial Growth','Agricultural Uplift','Employment','Social Equity','Infrastructure','Governance','Environment','Regional Equity','Long-term Credibility'],
+    datasets: [
+      {
+        label: 'DMK',
+        data: [7.5,8.5,5.5,7.5,7.5,7.5,6.5,8.0,5.5,8.0],
+        borderColor: '#e53e3e', backgroundColor: 'rgba(229,62,62,0.15)',
+        borderWidth: 2, pointBackgroundColor: '#e53e3e', pointRadius: 4
+      },
+      {
+        label: 'AIADMK',
+        data: [3.5,7.0,7.5,6.5,8.0,6.5,7.0,5.5,7.5,6.0],
+        borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.15)',
+        borderWidth: 2, pointBackgroundColor: '#22c55e', pointRadius: 4
+      },
+      {
+        label: 'TVK',
+        data: [6.0,5.0,7.0,7.0,7.5,6.0,8.0,8.5,7.0,5.5],
+        borderColor: '#fbbf24', backgroundColor: 'rgba(251,191,36,0.10)',
+        borderWidth: 2, pointBackgroundColor: '#fbbf24', pointRadius: 4
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: legendOpts, tooltip: { backgroundColor:'#1a2438', titleColor:'#f1f5f9', bodyColor:'#94a3b8' } },
+    scales: {
+      r: {
+        min: 0, max: 10,
+        angleLines: { color: 'rgba(255,255,255,0.07)' },
+        grid: { color: 'rgba(255,255,255,0.07)' },
+        pointLabels: { color: '#94a3b8', font: { size: 9, family: 'DM Sans' } },
+        ticks: { color: '#64748b', font: { size: 8 }, backdropColor: 'transparent', stepSize: 2 }
+      }
+    }
+  }
+});
+
+// VERDICT: Scores
+new Chart(document.getElementById('c_scores').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Fiscal Sust.','Industrial','Agriculture','Employment','Social','Infra','Governance','Environment','Regional Eq.','Long-term'],
+    datasets: [
+      barDS('DMK', [7.5,8.5,5.5,7.5,7.5,7.5,6.5,8.0,5.5,8.0], '#e53e3e'),
+      barDS('AIADMK', [3.5,7.0,7.5,6.5,8.0,6.5,7.0,5.5,7.5,6.0], '#22c55e'),
+      barDS('TVK', [6.0,5.0,7.0,7.0,7.5,6.0,8.0,8.5,7.0,5.5], '#fbbf24')
+    ]
+  },
+  options: { ...baseOpts('bar'), scales: { ...baseOpts('bar').scales, y: { ...baseOpts('bar').scales.y, max: 10, ticks: tickOpts, grid: gridOpts } } }
+});
+
+// VERDICT: Debt trajectory comparison
+new Chart(document.getElementById('c_v_debt').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: ['FY25', ...projYears],
+    datasets: [
+      lineDS('DMK (%)', [22.5,21.8,21.0,20.3,19.8,19.2], '#e53e3e', true),
+      lineDS('AIADMK (%)', [22.5,23.5,25.2,26.8,27.9,28.7], '#22c55e'),
+      lineDS('TVK (%)', [22.5,22.3,21.8,21.2,20.8,20.4], '#fbbf24')
+    ]
+  },
+  options: { ...baseOpts(), scales: { ...baseOpts().scales, y: { ...baseOpts().scales.y, ticks: { ...tickOpts, callback: v => v+'%' } } } }
+});
+
+// VERDICT: Final composite score
+new Chart(document.getElementById('c_final_score').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['DMK', 'AIADMK', 'TVK'],
+    datasets: [{
+      label: 'Composite Economic Score (/10)',
+      data: [7.2, 6.5, 6.7],
+      backgroundColor: ['rgba(229,62,62,0.8)', 'rgba(34,197,94,0.8)', 'rgba(251,191,36,0.8)'],
+      borderColor: ['#e53e3e', '#22c55e', '#fbbf24'],
+      borderWidth: 2, borderRadius: 6
+    }]
+  },
+  options: {
+    ...baseOpts('bar'),
+    indexAxis: 'y',
+    scales: {
+      x: { ...baseOpts('bar').scales.x, max: 10, ticks: tickOpts, grid: gridOpts },
+      y: { ...baseOpts('bar').scales.y, ticks: { ...tickOpts, font: { size: 13, family: 'DM Sans', weight: '700' } }, grid: { display: false } }
+    }
+  }
+});
+
+// ── NAV ──
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

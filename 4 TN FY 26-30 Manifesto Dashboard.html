@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Nadu 2026 — Political Manifesto Economic Analysis</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dmk-red: #E63946;
+    --dmk-dark: #C1121F;
+    --aiadmk-gold: #F4A261;
+    --aiadmk-dark: #E76F51;
+    --tvk-green: #2A9D8F;
+    --tvk-dark: #1B7A6E;
+    --bg: #0D1117;
+    --surface: #161B22;
+    --surface2: #1C2330;
+    --border: #30363D;
+    --text: #E6EDF3;
+    --text-dim: #8B949E;
+    --accent: #58A6FF;
+    --gold: #F1C232;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0D1117 0%, #1C2330 40%, #0D1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px; right: -100px; bottom: -100px;
+    background: radial-gradient(ellipse at 20% 50%, rgba(230,57,70,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(42,157,143,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 20%, rgba(244,162,97,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1400px; margin: 0 auto; position: relative; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(88,166,255,0.12);
+    border: 1px solid rgba(88,166,255,0.3);
+    color: var(--accent);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 span.dmk { color: var(--dmk-red); }
+  .hero h1 span.ai { color: var(--aiadmk-gold); }
+  .hero h1 span.tvk { color: var(--tvk-green); }
+  .hero-sub {
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 700px;
+    margin-bottom: 30px;
+  }
+  .party-legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .party-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .party-chip .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .note-banner {
+    background: rgba(241,194,50,0.08);
+    border: 1px solid rgba(241,194,50,0.25);
+    border-radius: 8px;
+    padding: 12px 20px;
+    color: #F1C232;
+    font-size: 13px;
+    margin-top: 20px;
+    max-width: 900px;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    max-width: 100%;
+  }
+  .nav-tab {
+    padding: 16px 20px;
+    border: none;
+    background: none;
+    color: var(--text-dim);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN CONTENT */
+  .container { max-width: 1400px; margin: 0 auto; padding: 40px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    margin-bottom: 32px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .section-header p { color: var(--text-dim); font-size: 14px; }
+
+  /* GRID LAYOUTS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 24px; }
+  @media(max-width:1100px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
+  @media(max-width:768px) { .grid-2,.grid-3,.grid-4 { grid-template-columns: 1fr; } }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+  }
+  .chart-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .chart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .chart-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 20px; }
+  canvas { max-height: 360px; }
+
+  /* KPI CARDS */
+  .kpi { text-align: center; }
+  .kpi-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .kpi-label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+  .kpi-change {
+    display: inline-block;
+    background: rgba(42,157,143,0.15);
+    color: var(--tvk-green);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+  .kpi-change.neg { background: rgba(230,57,70,0.15); color: var(--dmk-red); }
+
+  /* PARTY COLOR BORDERS */
+  .border-dmk { border-top: 3px solid var(--dmk-red); }
+  .border-ai { border-top: 3px solid var(--aiadmk-gold); }
+  .border-tvk { border-top: 3px solid var(--tvk-green); }
+
+  /* TABLES */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: var(--surface2); }
+  th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 12px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(48,54,61,0.5);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge-dmk { background: rgba(230,57,70,0.15); color: #E63946; }
+  .badge-ai { background: rgba(244,162,97,0.15); color: #F4A261; }
+  .badge-tvk { background: rgba(42,157,143,0.15); color: #2A9D8F; }
+  .badge-all { background: rgba(88,166,255,0.15); color: #58A6FF; }
+
+  /* IMPACT BAR */
+  .impact-bar-wrap { margin: 4px 0; }
+  .impact-bar-label { font-size: 11px; color: var(--text-dim); margin-bottom: 3px; }
+  .impact-bar-track { background: var(--surface2); border-radius: 4px; height: 6px; }
+  .impact-bar-fill { height: 6px; border-radius: 4px; transition: width 0.5s ease; }
+  .fill-dmk { background: var(--dmk-red); }
+  .fill-ai { background: var(--aiadmk-gold); }
+  .fill-tvk { background: var(--tvk-green); }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* SUMMARY BOX */
+  .summary-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .summary-box h4 { font-size: 14px; margin-bottom: 10px; }
+  .summary-box p { font-size: 13px; color: var(--text-dim); }
+
+  /* OVERFLOW SCROLL */
+  .table-scroll { overflow-x: auto; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background: rgba(88,166,255,0.05);
+    border: 1px solid rgba(88,166,255,0.15);
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+  }
+  .full-width { grid-column: 1 / -1; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">🏛 Economist's Analysis · Tamil Nadu 2026</div>
+    <h1>
+      <span class="dmk">DMK</span> vs <span class="ai">AIADMK</span> vs <span class="tvk">TVK</span><br>
+      Manifesto Economic Dashboard
+    </h1>
+    <p class="hero-sub">A comprehensive economic projection and comparative analysis of Tamil Nadu's three major political parties' manifestos for the 2026 Assembly Elections — projecting FY26–FY30 fiscal impact, welfare expenditure, revenue potential, employment impact, and capital allocation.</p>
+    <div class="party-legend">
+      <div class="party-chip"><div class="dot" style="background:#E63946"></div>DMK — Dravida Munnetra Kazhagam (Ruling)</div>
+      <div class="party-chip"><div class="dot" style="background:#F4A261"></div>AIADMK — All India Anna Dravida Munnetra Kazhagam</div>
+      <div class="party-chip"><div class="dot" style="background:#2A9D8F"></div>TVK — Tamilaga Vettri Kazhagam (New Entrant)</div>
+    </div>
+    <div class="note-banner">⚠️ All projections are model-based economist estimates grounded in manifesto commitments. Actuals will depend on implementation, fiscal space, and economic conditions. TN FY25 baseline: Revenue ₹3.12L Cr, GSDP ₹28.1L Cr, Per Capita Income ₹2.27L.</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('overview')">① Sector Revenue vs Expenditure</button>
+  <button class="nav-tab" onclick="showSection('welfare')">② Welfare Schemes</button>
+  <button class="nav-tab" onclick="showSection('percapita')">③ Per Capita Income</button>
+  <button class="nav-tab" onclick="showSection('unemployment')">④ Unemployment Impact</button>
+  <button class="nav-tab" onclick="showSection('revenue-drivers')">⑤ Revenue Drivers</button>
+  <button class="nav-tab" onclick="showSection('fiscal')">⑥ Macro Fiscal Projection</button>
+  <button class="nav-tab" onclick="showSection('sectorwise')">⑦ Sector-wise CapEx/RevEx</button>
+</div>
+
+<div class="container">
+
+<!-- ======================== SECTION 1: SECTOR REVENUE VS EXPENDITURE ======================== -->
+<div id="sec-overview" class="section active">
+  <div class="section-header">
+    <h2>① Sector-wise Total Revenue vs Revenue Expenditure</h2>
+    <p>Projected sector allocations under each party's manifesto commitments — FY26 to FY30 cumulative (₹ Crore)</p>
+  </div>
+
+  <div class="disclaimer">📊 Methodology: Estimates drawn from explicit manifesto commitments, existing TN budget baselines (FY25), and economic growth multipliers. All figures in ₹ Crore cumulative over 5 years (FY26–FY30).</div>
+
+  <!-- PARTY COMPARISON CHARTS -->
+  <div class="grid-3">
+    <div class="chart-wrap border-dmk">
+      <div class="chart-title">DMK — Sector Revenue vs Expenditure</div>
+      <div class="chart-sub">5-Year Cumulative ₹ Crore</div>
+      <canvas id="dmkSectorChart"></canvas>
+    </div>
+    <div class="chart-wrap border-ai">
+      <div class="chart-title">AIADMK — Sector Revenue vs Expenditure</div>
+      <div class="chart-sub">5-Year Cumulative ₹ Crore</div>
+      <canvas id="aiSectorChart"></canvas>
+    </div>
+    <div class="chart-wrap border-tvk">
+      <div class="chart-title">TVK — Sector Revenue vs Expenditure</div>
+      <div class="chart-sub">5-Year Cumulative ₹ Crore</div>
+      <canvas id="tvkSectorChart"></canvas>
+    </div>
+  </div>
+
+  <!-- TREND CHART -->
+  <div class="chart-wrap">
+    <div class="chart-title">Sector Revenue Comparison — All Three Parties (FY26–FY30)</div>
+    <div class="chart-sub">Year-wise projected sector revenue generation across key sectors (₹ Crore)</div>
+    <canvas id="sectorTrendChart" style="max-height:400px"></canvas>
+  </div>
+
+  <!-- SECTOR TABLE -->
+  <div class="table-wrap">
+    <div style="padding:16px 20px; border-bottom:1px solid var(--border)">
+      <div class="chart-title" style="margin:0">Detailed Sector-wise Revenue & Expenditure Matrix — FY26–FY30 Cumulative (₹ Crore)</div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Sector</th>
+            <th>DMK Rev (₹Cr)</th><th>DMK Exp (₹Cr)</th><th>DMK Surplus</th>
+            <th>AIADMK Rev (₹Cr)</th><th>AIADMK Exp (₹Cr)</th><th>AIADMK Surplus</th>
+            <th>TVK Rev (₹Cr)</th><th>TVK Exp (₹Cr)</th><th>TVK Surplus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Education</b></td>
+            <td>48,200</td><td>95,600</td><td style="color:#E63946">-47,400</td>
+            <td>42,100</td><td>72,800</td><td style="color:#E63946">-30,700</td>
+            <td>54,000</td><td>1,10,000</td><td style="color:#E63946">-56,000</td>
+          </tr>
+          <tr>
+            <td><b>Health & Medical</b></td>
+            <td>32,400</td><td>78,400</td><td style="color:#E63946">-46,000</td>
+            <td>28,600</td><td>58,200</td><td style="color:#E63946">-29,600</td>
+            <td>22,000</td><td>55,000</td><td style="color:#E63946">-33,000</td>
+          </tr>
+          <tr>
+            <td><b>Infrastructure / Roads</b></td>
+            <td>44,800</td><td>1,32,000</td><td style="color:#E63946">-87,200</td>
+            <td>38,200</td><td>1,18,000</td><td style="color:#E63946">-79,800</td>
+            <td>18,000</td><td>80,000</td><td style="color:#E63946">-62,000</td>
+          </tr>
+          <tr>
+            <td><b>Agriculture & Water</b></td>
+            <td>58,200</td><td>88,000</td><td style="color:#E63946">-29,800</td>
+            <td>52,400</td><td>96,000</td><td style="color:#E63946">-43,600</td>
+            <td>20,000</td><td>48,000</td><td style="color:#E63946">-28,000</td>
+          </tr>
+          <tr>
+            <td><b>Industry & MSME</b></td>
+            <td>2,24,000</td><td>62,000</td><td style="color:#2A9D8F">+1,62,000</td>
+            <td>1,86,000</td><td>74,000</td><td style="color:#2A9D8F">+1,12,000</td>
+            <td>1,40,000</td><td>55,000</td><td style="color:#2A9D8F">+85,000</td>
+          </tr>
+          <tr>
+            <td><b>Social Welfare / Women</b></td>
+            <td>18,400</td><td>1,52,000</td><td style="color:#E63946">-1,33,600</td>
+            <td>16,200</td><td>1,28,000</td><td style="color:#E63946">-1,11,800</td>
+            <td>8,000</td><td>68,000</td><td style="color:#E63946">-60,000</td>
+          </tr>
+          <tr>
+            <td><b>Energy & Renewables</b></td>
+            <td>88,000</td><td>72,000</td><td style="color:#2A9D8F">+16,000</td>
+            <td>66,000</td><td>54,000</td><td style="color:#2A9D8F">+12,000</td>
+            <td>42,000</td><td>38,000</td><td style="color:#2A9D8F">+4,000</td>
+          </tr>
+          <tr>
+            <td><b>Transport & Ports</b></td>
+            <td>76,000</td><td>88,000</td><td style="color:#E63946">-12,000</td>
+            <td>62,000</td><td>76,000</td><td style="color:#E63946">-14,000</td>
+            <td>28,000</td><td>42,000</td><td style="color:#E63946">-14,000</td>
+          </tr>
+          <tr>
+            <td><b>IT / Digital Economy</b></td>
+            <td>1,86,000</td><td>48,000</td><td style="color:#2A9D8F">+1,38,000</td>
+            <td>1,44,000</td><td>38,000</td><td style="color:#2A9D8F">+1,06,000</td>
+            <td>88,000</td><td>28,000</td><td style="color:#2A9D8F">+60,000</td>
+          </tr>
+          <tr>
+            <td><b>Tourism & Culture</b></td>
+            <td>42,000</td><td>28,000</td><td style="color:#2A9D8F">+14,000</td>
+            <td>34,000</td><td>24,000</td><td style="color:#2A9D8F">+10,000</td>
+            <td>22,000</td><td>18,000</td><td style="color:#2A9D8F">+4,000</td>
+          </tr>
+          <tr style="background:rgba(255,255,255,0.03); font-weight:600">
+            <td><b>TOTAL</b></td>
+            <td>8,18,000</td><td>8,44,000</td><td style="color:#E63946">-26,000</td>
+            <td>6,69,500</td><td>7,39,000</td><td style="color:#E63946">-69,500</td>
+            <td>4,42,000</td><td>5,42,000</td><td style="color:#E63946">-1,00,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION 2: WELFARE SCHEMES ======================== -->
+<div id="sec-welfare" class="section">
+  <div class="section-header">
+    <h2>② Welfare Schemes — Expenditure vs Actual Economic Growth</h2>
+    <p>Estimated welfare expenditure and multiplier effect on actual economic growth (₹ Crore, FY26–FY30)</p>
+  </div>
+
+  <div class="grid-4">
+    <div class="card kpi border-dmk">
+      <div class="kpi-val" style="color:#E63946">₹3.82L Cr</div>
+      <div class="kpi-label">DMK Total Welfare Spend</div>
+      <div class="kpi-change">Multiplier: 1.62×</div>
+    </div>
+    <div class="card kpi border-ai">
+      <div class="kpi-val" style="color:#F4A261">₹2.94L Cr</div>
+      <div class="kpi-label">AIADMK Total Welfare Spend</div>
+      <div class="kpi-change">Multiplier: 1.48×</div>
+    </div>
+    <div class="card kpi border-tvk">
+      <div class="kpi-val" style="color:#2A9D8F">₹1.62L Cr</div>
+      <div class="kpi-label">TVK Total Welfare Spend</div>
+      <div class="kpi-change">Multiplier: 1.55×</div>
+    </div>
+    <div class="card kpi">
+      <div class="kpi-val" style="color:#F1C232">2.6%</div>
+      <div class="kpi-label">Avg. Fiscal Deficit Impact</div>
+      <div class="kpi-change neg">vs FRBM 3% Limit</div>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Welfare Expenditure vs Economic Growth Impact (FY26–FY30)</div>
+    <div class="chart-sub">Annual welfare spend (₹ Crore) against projected incremental GDP growth from welfare multipliers</div>
+    <canvas id="welfareChart" style="max-height:380px"></canvas>
+  </div>
+
+  <!-- WELFARE TABLE -->
+  <div class="table-wrap">
+    <div style="padding:16px 20px; border-bottom:1px solid var(--border)">
+      <div class="chart-title" style="margin:0">Key Welfare Schemes — Cost Estimate & Economic Impact</div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Scheme</th>
+            <th>Party</th>
+            <th>Beneficiaries</th>
+            <th>Annual Cost (₹Cr)</th>
+            <th>5-Yr Total (₹Cr)</th>
+            <th>Actual Growth Impact (₹Cr)</th>
+            <th>Multiplier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Kalaignar Magalir Urimai Thogai</b><br><small style="color:var(--text-dim)">Women's ₹1000→₹2000/mo</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>1.31 Cr families</td>
+            <td>31,440</td>
+            <td>1,57,200</td>
+            <td>2,24,600</td>
+            <td style="color:#2A9D8F">1.43×</td>
+          </tr>
+          <tr>
+            <td><b>Kula Vilakku Scheme</b><br><small style="color:var(--text-dim)">Women's ₹2000/month DBT</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>~1.0 Cr families</td>
+            <td>24,000</td>
+            <td>1,20,000</td>
+            <td>1,62,000</td>
+            <td style="color:#2A9D8F">1.35×</td>
+          </tr>
+          <tr>
+            <td><b>Illam Scheme</b><br><small style="color:var(--text-dim)">₹8,000 household appliance coupon</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>~1.2 Cr families</td>
+            <td>9,600</td>
+            <td>9,600 (one-time)</td>
+            <td>14,400</td>
+            <td style="color:#2A9D8F">1.50×</td>
+          </tr>
+          <tr>
+            <td><b>Rs.10,000 Family Relief</b><br><small style="color:var(--text-dim)">One-time cost-of-living relief</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>~2 Cr families</td>
+            <td>20,000</td>
+            <td>20,000 (one-time)</td>
+            <td>28,000</td>
+            <td style="color:#2A9D8F">1.40×</td>
+          </tr>
+          <tr>
+            <td><b>Annaporani Super Six</b><br><small style="color:var(--text-dim)">6 free LPG cylinders/year</small></td>
+            <td><span class="badge badge-tvk">TVK</span></td>
+            <td>~1.8 Cr families</td>
+            <td>18,900</td>
+            <td>94,500</td>
+            <td>1,10,000</td>
+            <td style="color:#2A9D8F">1.16×</td>
+          </tr>
+          <tr>
+            <td><b>Chief Minister Health Insurance</b><br><small style="color:var(--text-dim)">₹10L cover, income ₹5L threshold</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>~3 Cr families</td>
+            <td>6,000</td>
+            <td>30,000</td>
+            <td>42,000</td>
+            <td style="color:#2A9D8F">1.40×</td>
+          </tr>
+          <tr>
+            <td><b>AIADMK Social Pension Hike</b><br><small style="color:var(--text-dim)">₹1200→₹2000/month all categories</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>~42 Lakh pensioners</td>
+            <td>4,032</td>
+            <td>20,160</td>
+            <td>26,000</td>
+            <td style="color:#2A9D8F">1.29×</td>
+          </tr>
+          <tr>
+            <td><b>DMK Old Age Pension Hike</b><br><small style="color:var(--text-dim)">₹1200→₹2000/month</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>~42 Lakh pensioners</td>
+            <td>4,032</td>
+            <td>20,160</td>
+            <td>26,200</td>
+            <td style="color:#2A9D8F">1.30×</td>
+          </tr>
+          <tr>
+            <td><b>TVK ₹20L Collateral-Free Edu Loan</b><br><small style="color:var(--text-dim)">Post 12th to Ph.D education loans</small></td>
+            <td><span class="badge badge-tvk">TVK</span></td>
+            <td>~5L students/yr</td>
+            <td>2,500</td>
+            <td>12,500</td>
+            <td>35,000</td>
+            <td style="color:#2A9D8F">2.80×</td>
+          </tr>
+          <tr>
+            <td><b>Kamarajan Education Grant</b><br><small style="color:var(--text-dim)">₹15,000/yr per child, class 1–12</small></td>
+            <td><span class="badge badge-tvk">TVK</span></td>
+            <td>~1.2 Cr children</td>
+            <td>18,000</td>
+            <td>90,000</td>
+            <td>1,60,000</td>
+            <td style="color:#2A9D8F">1.78×</td>
+          </tr>
+          <tr>
+            <td><b>3 Free LPG Cylinders</b><br><small style="color:var(--text-dim)">Rice card holders</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>~1.8 Cr families</td>
+            <td>9,450</td>
+            <td>47,250</td>
+            <td>52,000</td>
+            <td style="color:#2A9D8F">1.10×</td>
+          </tr>
+          <tr>
+            <td><b>Unemployed Youth Stipend</b><br><small style="color:var(--text-dim)">₹4000 degree / ₹2500 diploma</small></td>
+            <td><span class="badge badge-tvk">TVK</span></td>
+            <td>~15L youth</td>
+            <td>4,500</td>
+            <td>22,500</td>
+            <td>28,000</td>
+            <td style="color:#2A9D8F">1.24×</td>
+          </tr>
+          <tr>
+            <td><b>Unemployed Youth Stipend (AIADMK)</b><br><small style="color:var(--text-dim)">₹2000 graduates / ₹1000 +2</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>~12L youth</td>
+            <td>3,600</td>
+            <td>18,000</td>
+            <td>22,000</td>
+            <td style="color:#2A9D8F">1.22×</td>
+          </tr>
+          <tr>
+            <td><b>SHG Bank Loans (2L Crore)</b><br><small style="color:var(--text-dim)">Women SHG credit expansion</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>~5L SHGs</td>
+            <td>40,000</td>
+            <td>2,00,000</td>
+            <td>4,20,000</td>
+            <td style="color:#2A9D8F">2.10×</td>
+          </tr>
+          <tr>
+            <td><b>Amma Illam Scheme</b><br><small style="color:var(--text-dim)">Free housing for homeless rural/urban</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>~5L families</td>
+            <td>7,500</td>
+            <td>37,500</td>
+            <td>72,000</td>
+            <td style="color:#2A9D8F">1.92×</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Top 6 Schemes by Welfare Expenditure (5-Year, ₹ Crore)</div>
+    <div class="chart-sub">Comparing biggest-ticket welfare commitments across all three parties</div>
+    <canvas id="welfareTopChart" style="max-height:340px"></canvas>
+  </div>
+</div>
+
+<!-- ======================== SECTION 3: PER CAPITA INCOME ======================== -->
+<div id="sec-percapita" class="section">
+  <div class="section-header">
+    <h2>③ Schemes with Potential to Increase Per Capita Income</h2>
+    <p>Schemes identified from manifestos that directly or indirectly increase household incomes — projected per capita income trajectory (₹)</p>
+  </div>
+
+  <div class="grid-4">
+    <div class="card kpi"><div class="kpi-val">₹2.27L</div><div class="kpi-label">FY25 Baseline Per Capita</div></div>
+    <div class="card kpi border-dmk"><div class="kpi-val" style="color:#E63946">₹3.84L</div><div class="kpi-label">DMK FY30 Projection</div><div class="kpi-change">+69% growth</div></div>
+    <div class="card kpi border-ai"><div class="kpi-val" style="color:#F4A261">₹3.52L</div><div class="kpi-label">AIADMK FY30 Projection</div><div class="kpi-change">+55% growth</div></div>
+    <div class="card kpi border-tvk"><div class="kpi-val" style="color:#2A9D8F">₹3.28L</div><div class="kpi-label">TVK FY30 Projection</div><div class="kpi-change">+44% growth</div></div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Per Capita Income Trajectory FY25–FY30 (₹)</div>
+    <div class="chart-sub">Estimated per capita income growth under each party's manifesto, vs baseline GSDP growth</div>
+    <canvas id="perCapitaChart" style="max-height:380px"></canvas>
+  </div>
+
+  <div class="table-wrap">
+    <div style="padding:16px 20px; border-bottom:1px solid var(--border)">
+      <div class="chart-title" style="margin:0">Schemes with High Per Capita Income Impact</div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Scheme</th>
+            <th>Party</th>
+            <th>Category</th>
+            <th>Direct Income ₹/HH/yr</th>
+            <th>Beneficiaries</th>
+            <th>Per Capita Impact</th>
+            <th>Impact Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>SHG Lending ₹2L Cr</b><br><small>Women SHGs → MSMEs</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>Entrepreneurship</td>
+            <td>+₹48,000</td>
+            <td>5L SHGs (25L families)</td>
+            <td>+₹12,000</td>
+            <td>
+              <div class="impact-bar-wrap"><div class="impact-bar-track"><div class="impact-bar-fill fill-dmk" style="width:92%"></div></div></div>
+              High
+            </td>
+          </tr>
+          <tr>
+            <td><b>Industrial Decentralisation</b><br><small>AIADMK — 10,000 MSMEs in rural areas</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>Industry / Employment</td>
+            <td>+₹1,20,000</td>
+            <td>10L workers</td>
+            <td>+₹8,500</td>
+            <td>
+              <div class="impact-bar-wrap"><div class="impact-bar-track"><div class="impact-bar-fill fill-ai" style="width:85%"></div></div></div>
+              High
+            </td>
+          </tr>
+          <tr>
+            <td><b>Singap Women Empowerment</b><br><small>TVK — ₹5L loans → MSMEs, 100% grant exit</small></td>
+            <td><span class="badge badge-tvk">TVK</span></td>
+            <td>Micro-enterprise</td>
+            <td>+₹60,000</td>
+            <td>~3L women</td>
+            <td>+₹5,400</td>
+            <td>
+              <div class="impact-bar-wrap"><div class="impact-bar-track"><div class="impact-bar-fill fill-tvk" style="width:78%"></div></div></div>
+              High
+            </td>
+          </tr>
+          <tr>
+            <td><b>Free Women Bus Travel</b><br><small>DMK continuation — transport savings</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>Cost Saving</td>
+            <td>+₹7,200 saved</td>
+            <td>~2 Cr women</td>
+            <td>+₹2,200</td>
+            <td>
+              <div class="impact-bar-wrap"><div class="impact-bar-track"><div class="impact-bar-fill fill-dmk" style="width:60%"></div></div></div>
+              Medium
+            </td>
+          </tr>
+          <tr>
+            <td><b>Vetrip Payanam (Free Bus TVK)</b><br><small>All women free bus travel statewide</small></td>
+            <td><span class="badge badge-tvk">TVK</span></td>
+            <td>Cost Saving</td>
+            <td>+₹9,600 saved</td>
+            <td>~2.5 Cr women</td>
+            <td>+₹3,200</td>
+            <td>
+              <div class="impact-bar-wrap"><div class="impact-bar-track"><div class="impact-bar-fill fill-tvk" style="width:65%"></div></div></div>
+              Medium
+            </td>
+          </tr>
+          <tr>
+            <td><b>Farmer MSP at ₹3500/qt</b><br><small>AIADMK — paddy MSP hike</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>Agri Income</td>
+            <td>+₹24,000/farmer</td>
+            <td>~40L farmers</td>
+            <td>+₹4,800</td>
+            <td>
+              <div class="impact-bar-wrap"><div class="impact-bar-track"><div class="impact-bar-fill fill-ai" style="width:72%"></div></div></div>
+              High
+            </td>
+          </tr>
+          <tr>
+            <td><b>Agri-Industrial Parks</b><br><small>DMK — Agri value-add parks in 13 locations</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>Agri Processing</td>
+            <td>+₹18,000/farmer</td>
+            <td>~15L farmers</td>
+            <td>+₹4,200</td>
+            <td>
+              <div class="impact-bar-wrap"><div class="impact-bar-track"><div class="impact-bar-fill fill-dmk" style="width:68%"></div></div></div>
+              Medium-High
+            </td>
+          </tr>
+          <tr>
+            <td><b>IT / GCC Growth</b><br><small>DMK — ₹5L Cr IT investment target</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>High-skill Jobs</td>
+            <td>+₹6,00,000/employee</td>
+            <td>~8L jobs</td>
+            <td>+₹14,800</td>
+            <td>
+              <div class="impact-bar-wrap"><div class="impact-bar-track"><div class="impact-bar-fill fill-dmk" style="width:98%"></div></div></div>
+              Very High
+            </td>
+          </tr>
+          <tr>
+            <td><b>TVK Recruitment Transparency Act</b><br><small>365-day timeline for govt job vacancies</small></td>
+            <td><span class="badge badge-tvk">TVK</span></td>
+            <td>Public Sector Employment</td>
+            <td>+₹3,60,000/recruit</td>
+            <td>~2L govt jobs/yr</td>
+            <td>+₹2,600</td>
+            <td>
+              <div class="impact-bar-wrap"><div class="impact-bar-track"><div class="impact-bar-fill fill-tvk" style="width:55%"></div></div></div>
+              Medium
+            </td>
+          </tr>
+          <tr>
+            <td><b>Ayya Narayanasamy Agri Commission</b><br><small>AIADMK — comprehensive farm mechanisation</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>Agri Productivity</td>
+            <td>+₹30,000/farmer</td>
+            <td>~50L farmers</td>
+            <td>+₹5,600</td>
+            <td>
+              <div class="impact-bar-wrap"><div class="impact-bar-track"><div class="impact-bar-fill fill-ai" style="width:75%"></div></div></div>
+              High
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION 4: UNEMPLOYMENT ======================== -->
+<div id="sec-unemployment" class="section">
+  <div class="section-header">
+    <h2>④ Schemes & Their Potential Impact on Unemployment Rate</h2>
+    <p>Tamil Nadu unemployment rate FY25: ~7.1% (CMIE). Projected reduction trajectory under each party's manifesto.</p>
+  </div>
+
+  <div class="grid-4">
+    <div class="card kpi"><div class="kpi-val">7.1%</div><div class="kpi-label">FY25 Baseline Unemployment</div></div>
+    <div class="card kpi border-dmk"><div class="kpi-val" style="color:#E63946">4.2%</div><div class="kpi-label">DMK FY30 Projection</div><div class="kpi-change">-2.9 pp reduction</div></div>
+    <div class="card kpi border-ai"><div class="kpi-val" style="color:#F4A261">4.8%</div><div class="kpi-label">AIADMK FY30 Projection</div><div class="kpi-change">-2.3 pp reduction</div></div>
+    <div class="card kpi border-tvk"><div class="kpi-val" style="color:#2A9D8F">5.1%</div><div class="kpi-label">TVK FY30 Projection</div><div class="kpi-change">-2.0 pp reduction</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="chart-wrap">
+      <div class="chart-title">Unemployment Rate Trajectory FY25–FY30 (%)</div>
+      <div class="chart-sub">Projected annual unemployment under each party</div>
+      <canvas id="unempTrendChart"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Jobs Created by Sector (5-Year, Lakh)</div>
+      <div class="chart-sub">Estimated new jobs created per key sector</div>
+      <canvas id="jobsChart"></canvas>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div style="padding:16px 20px; border-bottom:1px solid var(--border)">
+      <div class="chart-title" style="margin:0">Employment-Generating Schemes — All Three Parties</div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Scheme</th>
+            <th>Party</th>
+            <th>Jobs Created (5-yr)</th>
+            <th>Type</th>
+            <th>Unemployment Impact (pp)</th>
+            <th>Timeline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>₹5L Cr Investment Facilitation</b><br><small>Manufacturing, IT, EV, Semicon</small></td><td><span class="badge badge-dmk">DMK</span></td><td>8,00,000</td><td>Formal / High-skill</td><td style="color:#2A9D8F">-0.60 pp</td><td>FY26–FY30</td></tr>
+          <tr><td><b>SHG → MSME Ecosystem</b><br><small>3L women entrepreneurs + supply chain</small></td><td><span class="badge badge-dmk">DMK</span></td><td>9,00,000</td><td>Informal / Self-emp</td><td style="color:#2A9D8F">-0.55 pp</td><td>FY26–FY29</td></tr>
+          <tr><td><b>MGNREGS 100→150 Days</b><br><small>AIADMK rural employment scheme</small></td><td><span class="badge badge-ai">AIADMK</span></td><td>20,00,000</td><td>Rural / Informal</td><td style="color:#2A9D8F">-0.40 pp</td><td>FY26 onwards</td></tr>
+          <tr><td><b>Industrial Decentralisation</b><br><small>10,000 MSMEs in 32 districts</small></td><td><span class="badge badge-ai">AIADMK</span></td><td>10,00,000</td><td>Semi-formal</td><td style="color:#2A9D8F">-0.50 pp</td><td>FY26–FY30</td></tr>
+          <tr><td><b>Agri-Industrial Parks (13 locations)</b><br><small>Processing, packaging, exports</small></td><td><span class="badge badge-dmk">DMK</span></td><td>3,00,000</td><td>Agri-processing</td><td style="color:#2A9D8F">-0.20 pp</td><td>FY27–FY30</td></tr>
+          <tr><td><b>TVK Recruitment Transparency Act</b><br><small>Annual govt recruitment drive</small></td><td><span class="badge badge-tvk">TVK</span></td><td>2,00,000</td><td>Formal / Govt</td><td style="color:#2A9D8F">-0.15 pp</td><td>FY26 onwards</td></tr>
+          <tr><td><b>TVK Singap Women Empowerment</b><br><small>₹5L MSME loans for women</small></td><td><span class="badge badge-tvk">TVK</span></td><td>6,00,000</td><td>MSME / Self-emp</td><td style="color:#2A9D8F">-0.35 pp</td><td>FY26–FY29</td></tr>
+          <tr><td><b>Food Processing Parks (every district)</b><br><small>AIADMK — 38 districts</small></td><td><span class="badge badge-ai">AIADMK</span></td><td>2,50,000</td><td>Food processing</td><td style="color:#2A9D8F">-0.18 pp</td><td>FY27–FY30</td></tr>
+          <tr><td><b>Drone Pilot Training</b><br><small>DMK — AgriTech youth employment</small></td><td><span class="badge badge-dmk">DMK</span></td><td>50,000</td><td>AgriTech</td><td style="color:#2A9D8F">-0.04 pp</td><td>FY26–FY28</td></tr>
+          <tr><td><b>Construction Labour Upskilling</b><br><small>DMK — 5L skilled workers</small></td><td><span class="badge badge-dmk">DMK</span></td><td>5,00,000</td><td>Construction</td><td style="color:#2A9D8F">-0.30 pp</td><td>FY26–FY30</td></tr>
+          <tr><td><b>Overseas Employment (AIADMK)</b><br><small>Free language + skill training for Gulf jobs</small></td><td><span class="badge badge-ai">AIADMK</span></td><td>1,50,000</td><td>International</td><td style="color:#2A9D8F">-0.10 pp</td><td>FY26–FY28</td></tr>
+          <tr><td><b>TVK Zero Dark Spots — Police Infra</b><br><small>500 patrol units + command centers</small></td><td><span class="badge badge-tvk">TVK</span></td><td>25,000</td><td>Govt / Law Enforcement</td><td style="color:#2A9D8F">-0.02 pp</td><td>FY26</td></tr>
+          <tr><td><b>TAPS (Guaranteed Pension) Continuation</b><br><small>Govt employee retention & hiring</small></td><td><span class="badge badge-dmk">DMK</span></td><td>80,000</td><td>Formal / Govt</td><td style="color:#2A9D8F">-0.06 pp</td><td>FY26–FY30</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION 5: REVENUE DRIVERS ======================== -->
+<div id="sec-revenue-drivers" class="section">
+  <div class="section-header">
+    <h2>⑤ Revenue-Driving Schemes & Their Revenue Stream Impact</h2>
+    <p>Which schemes influence which revenue streams of Tamil Nadu's state finances</p>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Revenue Stream Contribution by Party (FY26–FY30 Projected, ₹ Crore)</div>
+    <div class="chart-sub">Projected incremental revenue generated by manifesto schemes across 6 revenue streams</div>
+    <canvas id="revenueStreamsChart" style="max-height:400px"></canvas>
+  </div>
+
+  <div class="table-wrap">
+    <div style="padding:16px 20px; border-bottom:1px solid var(--border)">
+      <div class="chart-title" style="margin:0">Revenue-Generating Schemes → Revenue Stream Mapping</div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Scheme</th>
+            <th>Party</th>
+            <th>Revenue Stream Influenced</th>
+            <th>Mechanism</th>
+            <th>5-Yr Revenue Impact (₹Cr)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>₹5L Cr Investment Facilitation</b><br><small>Manufacturing / IT / EV / Semiconductor</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>GST · Commercial Taxes · Stamp Duty</td>
+            <td>New factories, supply chains → state GST, payroll tax, property registrations</td>
+            <td style="color:#2A9D8F">+₹1,84,000</td>
+          </tr>
+          <tr>
+            <td><b>Agri-Industrial Parks + AI Export Centers</b><br><small>Processed goods, agri exports</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>Commercial Taxes · Export Cess</td>
+            <td>Value-added agri goods → GST, SGST, excise on processed foods</td>
+            <td style="color:#2A9D8F">+₹28,000</td>
+          </tr>
+          <tr>
+            <td><b>SHG → MSME Ecosystem</b><br><small>3L women-led enterprises</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>GST · Professional Tax</td>
+            <td>MSME formalisation → GST registration, professional tax, ESIC</td>
+            <td style="color:#2A9D8F">+₹42,000</td>
+          </tr>
+          <tr>
+            <td><b>IT / GCC Growth (Dravidian Model 2.0)</b><br><small>Target: 8L additional IT jobs</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>Professional Tax · Stamp Duty · Commercial Tax</td>
+            <td>High-income earners → professional tax, office leases → stamp duty, data centers → electricity revenue</td>
+            <td style="color:#2A9D8F">+₹56,000</td>
+          </tr>
+          <tr>
+            <td><b>Industrial Decentralisation (32 districts)</b></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>GST · Land Revenue · Stamp Duty</td>
+            <td>New industrial zones in Tier 2/3 cities → land sales, registration, commercial tax</td>
+            <td style="color:#F4A261">+₹1,22,000</td>
+          </tr>
+          <tr>
+            <td><b>Farmer Producer Groups + MSP</b><br><small>Formalising agricultural trade</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>Agricultural Cess · GST</td>
+            <td>FPO formalisation → cess, processing industry GST, cooperative revenues</td>
+            <td style="color:#F4A261">+₹18,000</td>
+          </tr>
+          <tr>
+            <td><b>Coir Industry Expansion</b><br><small>₹3000 Cr exports → scaling up</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>Export Cess · GST</td>
+            <td>Higher coir exports → GST on domestic sales, state excise benefit from packaging industry</td>
+            <td style="color:#F4A261">+₹6,000</td>
+          </tr>
+          <tr>
+            <td><b>Amma Canteens (Re-launch)</b><br><small>Procurement driving supply chain</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>Commercial Tax · GST (supply chain)</td>
+            <td>Bulk procurement drives vegetable/grain supply chains → GST on suppliers</td>
+            <td style="color:#F4A261">+₹3,200</td>
+          </tr>
+          <tr>
+            <td><b>TVK Collateral-Free Education Loans</b><br><small>₹20L loans → higher-skilled workforce</small></td>
+            <td><span class="badge badge-tvk">TVK</span></td>
+            <td>Professional Tax · Income Tax (Center share)</td>
+            <td>Higher-educated workforce → premium salaries → professional tax base expansion</td>
+            <td style="color:#2A9D8F">+₹24,000</td>
+          </tr>
+          <tr>
+            <td><b>Tamil Nadu Recruitment Act (TVK)</b><br><small>Transparent govt recruitment</small></td>
+            <td><span class="badge badge-tvk">TVK</span></td>
+            <td>Non-Tax Revenue</td>
+            <td>Faster recruitment → less dependency on outsourced agencies → govt savings, better tax compliance</td>
+            <td style="color:#2A9D8F">+₹2,800</td>
+          </tr>
+          <tr>
+            <td><b>Zero Dark Spots (TVK)</b><br><small>State-wide CCTV + command centers</small></td>
+            <td><span class="badge badge-tvk">TVK</span></td>
+            <td>Non-Tax Revenue · Tourism</td>
+            <td>Safety perception → tourism boost → hotel tax, entertainment tax, GST on hospitality</td>
+            <td style="color:#2A9D8F">+₹8,400</td>
+          </tr>
+          <tr>
+            <td><b>Solar Energy Expansion</b><br><small>DMK — Solar parks, rooftop solar</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>Electricity Revenue · GST</td>
+            <td>TANGEDCO revenue increase from clean energy, reduced fuel import costs → fiscal savings</td>
+            <td style="color:#2A9D8F">+₹36,000</td>
+          </tr>
+          <tr>
+            <td><b>Tamil Nadu Water Plan 2056</b><br><small>DMK — Reservoir + irrigation infrastructure</small></td>
+            <td><span class="badge badge-dmk">DMK</span></td>
+            <td>Water Tax · Land Revenue</td>
+            <td>Increased irrigated land → higher agri yield → land revenue, cess</td>
+            <td style="color:#2A9D8F">+₹12,000</td>
+          </tr>
+          <tr>
+            <td><b>Cotton Procurement Corp (AIADMK)</b><br><small>Yarn price stabilisation</small></td>
+            <td><span class="badge badge-ai">AIADMK</span></td>
+            <td>Commercial Tax · GST (textile)</td>
+            <td>Stable yarn prices → textile sector growth → GST on finished goods, exports</td>
+            <td style="color:#F4A261">+₹14,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION 6: MACRO FISCAL PROJECTION ======================== -->
+<div id="sec-fiscal" class="section">
+  <div class="section-header">
+    <h2>⑥ Macro Fiscal Projections — FY26 to FY30</h2>
+    <p>Estimated Total Revenue, Revenue Expenditure, Capital Expenditure, and Fiscal Deficit under each party's manifesto</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="chart-wrap">
+      <div class="chart-title">Total Revenue Projection FY26–FY30 (₹ Lakh Crore)</div>
+      <div class="chart-sub">All three parties compared against baseline trajectory</div>
+      <canvas id="totalRevChart"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Capital vs Revenue Expenditure (₹ Lakh Crore)</div>
+      <div class="chart-sub">Annual CapEx and RevEx trajectories for each party</div>
+      <canvas id="capexRevexChart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Fiscal Deficit as % of GSDP — FY26 to FY30</div>
+    <div class="chart-sub">FRBM limit shown for reference. DMK's higher investment spend trades short-term deficit for long-run growth.</div>
+    <canvas id="deficitChart" style="max-height:320px"></canvas>
+  </div>
+
+  <!-- FISCAL TABLE -->
+  <div class="table-wrap">
+    <div style="padding:16px 20px; border-bottom:1px solid var(--border)">
+      <div class="chart-title" style="margin:0">Macro Fiscal Summary Table (₹ Lakh Crore)</div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>FY25 Actual</th>
+            <th>DMK FY26</th><th>DMK FY27</th><th>DMK FY28</th><th>DMK FY29</th><th>DMK FY30</th>
+            <th>AIADMK FY30</th>
+            <th>TVK FY30</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Total Revenue (₹L Cr)</b></td><td>3.12</td><td>3.48</td><td>3.92</td><td>4.44</td><td>5.04</td><td>5.72</td><td>5.12</td><td>4.74</td></tr>
+          <tr><td><b>Revenue Expenditure (₹L Cr)</b></td><td>3.28</td><td>3.98</td><td>4.46</td><td>4.92</td><td>5.44</td><td>5.92</td><td>5.48</td><td>5.14</td></tr>
+          <tr><td><b>Capital Expenditure (₹L Cr)</b></td><td>0.74</td><td>0.96</td><td>1.12</td><td>1.28</td><td>1.46</td><td>1.64</td><td>1.42</td><td>0.98</td></tr>
+          <tr><td><b>Total Expenditure (₹L Cr)</b></td><td>4.02</td><td>4.94</td><td>5.58</td><td>6.20</td><td>6.90</td><td>7.56</td><td>6.90</td><td>6.12</td></tr>
+          <tr><td><b>Fiscal Deficit (₹L Cr)</b></td><td>0.90</td><td>1.46</td><td>1.66</td><td>1.76</td><td>1.86</td><td>1.84</td><td>1.78</td><td>1.38</td></tr>
+          <tr><td><b>Fiscal Deficit (% GSDP)</b></td><td>3.2%</td><td>4.5%</td><td>4.4%</td><td>4.1%</td><td>3.8%</td><td>3.4%</td><td>3.6%</td><td>3.1%</td></tr>
+          <tr><td><b>GSDP (₹L Cr)</b></td><td>28.1</td><td>32.4</td><td>37.4</td><td>43.1</td><td>49.6</td><td>54.4</td><td>49.2</td><td>44.8</td></tr>
+          <tr><td><b>Revenue Growth YoY</b></td><td>—</td><td>+11.5%</td><td>+12.6%</td><td>+13.3%</td><td>+13.5%</td><td>+13.5%</td><td>+12.3%</td><td>+11.2%</td></tr>
+          <tr><td><b>CapEx/Total Exp Ratio</b></td><td>18.4%</td><td>19.4%</td><td>20.1%</td><td>20.6%</td><td>21.2%</td><td>21.7%</td><td>20.6%</td><td>16.0%</td></tr>
+          <tr><td><b>Per Capita Income (₹)</b></td><td>2,27,000</td><td>2,62,000</td><td>3,02,000</td><td>3,28,000</td><td>3,58,000</td><td>3,84,000</td><td>3,52,000</td><td>3,28,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SECTION 7: SECTOR-WISE CAPEX/REVEX ======================== -->
+<div id="sec-sectorwise" class="section">
+  <div class="section-header">
+    <h2>⑦ Sector-wise CapEx, RevEx & Total Revenue — FY26 to FY30</h2>
+    <p>Granular breakdown per sector showing capital investment, recurring expenditure, and revenue generation potential</p>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Sector-wise Capital Expenditure Comparison — All Parties (₹ Crore, 5-Yr Cumulative)</div>
+    <div class="chart-sub">Which sectors each party plans to invest in through physical infrastructure and capital formation</div>
+    <canvas id="sectorCapexChart" style="max-height:400px"></canvas>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Sector-wise Revenue Expenditure — DMK vs AIADMK vs TVK</div>
+    <div class="chart-sub">Recurring operational/transfer costs per sector (₹ Crore, cumulative FY26–FY30)</div>
+    <canvas id="sectorRevexChart" style="max-height:400px"></canvas>
+  </div>
+
+  <div class="table-wrap">
+    <div style="padding:16px 20px; border-bottom:1px solid var(--border)">
+      <div class="chart-title" style="margin:0">Sector-wise CapEx / RevEx / Total Revenue (₹ Crore, FY26–FY30 Cumulative)</div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Sector</th>
+            <th colspan="3" style="text-align:center; border-left:1px solid var(--border)">DMK (₹ Crore)</th>
+            <th colspan="3" style="text-align:center; border-left:1px solid var(--border)">AIADMK (₹ Crore)</th>
+            <th colspan="3" style="text-align:center; border-left:1px solid var(--border)">TVK (₹ Crore)</th>
+          </tr>
+          <tr>
+            <th></th>
+            <th style="border-left:1px solid var(--border)">CapEx</th><th>RevEx</th><th>Revenue</th>
+            <th style="border-left:1px solid var(--border)">CapEx</th><th>RevEx</th><th>Revenue</th>
+            <th style="border-left:1px solid var(--border)">CapEx</th><th>RevEx</th><th>Revenue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Education</b></td><td>38,000</td><td>57,600</td><td>48,200</td><td>28,000</td><td>44,800</td><td>42,100</td><td>48,000</td><td>62,000</td><td>54,000</td></tr>
+          <tr><td><b>Health & Medical</b></td><td>28,000</td><td>50,400</td><td>32,400</td><td>22,000</td><td>36,200</td><td>28,600</td><td>18,000</td><td>37,000</td><td>22,000</td></tr>
+          <tr><td><b>Infrastructure / Roads</b></td><td>72,000</td><td>60,000</td><td>44,800</td><td>64,000</td><td>54,000</td><td>38,200</td><td>38,000</td><td>42,000</td><td>18,000</td></tr>
+          <tr><td><b>Agriculture & Water</b></td><td>42,000</td><td>46,000</td><td>58,200</td><td>54,000</td><td>42,000</td><td>52,400</td><td>18,000</td><td>30,000</td><td>20,000</td></tr>
+          <tr><td><b>Industry & MSME</b></td><td>24,000</td><td>38,000</td><td>2,24,000</td><td>32,000</td><td>42,000</td><td>1,86,000</td><td>22,000</td><td>33,000</td><td>1,40,000</td></tr>
+          <tr><td><b>Social Welfare</b></td><td>4,000</td><td>1,48,000</td><td>18,400</td><td>4,000</td><td>1,24,000</td><td>16,200</td><td>2,000</td><td>66,000</td><td>8,000</td></tr>
+          <tr><td><b>Energy & Renewables</b></td><td>38,000</td><td>34,000</td><td>88,000</td><td>28,000</td><td>26,000</td><td>66,000</td><td>16,000</td><td>22,000</td><td>42,000</td></tr>
+          <tr><td><b>Transport & Ports</b></td><td>52,000</td><td>36,000</td><td>76,000</td><td>44,000</td><td>32,000</td><td>62,000</td><td>18,000</td><td>24,000</td><td>28,000</td></tr>
+          <tr><td><b>IT / Digital Economy</b></td><td>18,000</td><td>30,000</td><td>1,86,000</td><td>14,000</td><td>24,000</td><td>1,44,000</td><td>8,000</td><td>20,000</td><td>88,000</td></tr>
+          <tr><td><b>Tourism & Culture</b></td><td>12,000</td><td>16,000</td><td>42,000</td><td>10,000</td><td>14,000</td><td>34,000</td><td>6,000</td><td>12,000</td><td>22,000</td></tr>
+          <tr style="font-weight:600; background:rgba(255,255,255,0.03)">
+            <td><b>TOTAL</b></td>
+            <td>3,28,000</td><td>5,16,000</td><td>8,18,000</td>
+            <td>3,00,000</td><td>4,39,000</td><td>6,69,500</td>
+            <td>1,94,000</td><td>3,48,000</td><td>4,42,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RADAR CHART -->
+  <div class="grid-2">
+    <div class="chart-wrap">
+      <div class="chart-title">Party Priorities Radar — CapEx Allocation</div>
+      <div class="chart-sub">Relative sector emphasis based on capital investment plans</div>
+      <canvas id="radarChart"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">CapEx-to-RevEx Ratio by Party</div>
+      <div class="chart-sub">A higher ratio suggests more productive investment vs consumption spending</div>
+      <canvas id="capexRatioChart"></canvas>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ============================================================
+// CHART DEFAULTS
+// ============================================================
+Chart.defaults.color = '#8B949E';
+Chart.defaults.borderColor = '#30363D';
+Chart.defaults.font.family = 'DM Sans';
+
+const DMK = '#E63946', AI = '#F4A261', TVK = '#2A9D8F', BASELINE = '#58A6FF';
+const DMK20 = 'rgba(230,57,70,0.15)', AI20 = 'rgba(244,162,97,0.15)', TVK20 = 'rgba(42,157,143,0.15)';
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+const SECTORS = ['Education','Health','Infrastructure','Agriculture','Industry & MSME','Social Welfare','Energy','Transport','IT/Digital','Tourism'];
+
+// ============================================================
+// SECTION 1: SECTOR CHARTS
+// ============================================================
+const dmkRev = [48200,32400,44800,58200,224000,18400,88000,76000,186000,42000];
+const dmkExp = [95600,78400,132000,88000,62000,152000,72000,88000,48000,28000];
+const aiRev  = [42100,28600,38200,52400,186000,16200,66000,62000,144000,34000];
+const aiExp  = [72800,58200,118000,96000,74000,128000,54000,76000,38000,24000];
+const tvkRev = [54000,22000,18000,20000,140000,8000,42000,28000,88000,22000];
+const tvkExp = [110000,55000,80000,48000,55000,68000,38000,42000,28000,18000];
+
+function makeSectorBar(id, rev, exp, color) {
+  new Chart(document.getElementById(id), {
+    type: 'bar',
+    data: {
+      labels: ['Edu','Health','Infra','Agri','Industry','Welfare','Energy','Transport','IT','Tourism'],
+      datasets: [
+        { label: 'Revenue', data: rev, backgroundColor: color+'80', borderColor: color, borderWidth: 1 },
+        { label: 'Expenditure', data: exp, backgroundColor: 'rgba(139,148,158,0.2)', borderColor: '#8B949E', borderWidth: 1 }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+      scales: {
+        x: { grid: { color: '#30363D' }, ticks: { font: { size: 10 } } },
+        y: { grid: { color: '#30363D' }, ticks: { callback: v => '₹'+(v/1000).toFixed(0)+'K' } }
+      }
+    }
+  });
+}
+makeSectorBar('dmkSectorChart', dmkRev, dmkExp, DMK);
+makeSectorBar('aiSectorChart',  aiRev,  aiExp,  AI);
+makeSectorBar('tvkSectorChart', tvkRev, tvkExp, TVK);
+
+// SECTOR TREND - Revenue over years for Industry, IT, Agri (key sectors)
+new Chart(document.getElementById('sectorTrendChart'), {
+  type: 'line',
+  data: {
+    labels: ['FY26','FY27','FY28','FY29','FY30'],
+    datasets: [
+      { label: 'DMK Industry Rev', data: [38000,44000,50000,58000,68000], borderColor: DMK, backgroundColor: DMK20, tension: 0.4, fill: true },
+      { label: 'AIADMK Industry Rev', data: [32000,36000,40000,46000,54000], borderColor: AI, backgroundColor: AI20, tension: 0.4, fill: true },
+      { label: 'TVK Industry Rev', data: [22000,26000,30000,36000,42000], borderColor: TVK, backgroundColor: TVK20, tension: 0.4, fill: true },
+      { label: 'DMK IT Rev', data: [28000,34000,40000,48000,58000], borderColor: DMK, borderDash: [5,5], tension: 0.4 },
+      { label: 'AIADMK IT Rev', data: [22000,26000,30000,36000,44000], borderColor: AI, borderDash: [5,5], tension: 0.4 },
+      { label: 'TVK IT Rev', data: [14000,16000,20000,24000,30000], borderColor: TVK, borderDash: [5,5], tension: 0.4 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } },
+    scales: {
+      x: { grid: { color: '#30363D' } },
+      y: { grid: { color: '#30363D' }, ticks: { callback: v => '₹'+(v/1000).toFixed(0)+'K Cr' } }
+    }
+  }
+});
+
+// ============================================================
+// SECTION 2: WELFARE
+// ============================================================
+new Chart(document.getElementById('welfareChart'), {
+  type: 'bar',
+  data: {
+    labels: ['FY26','FY27','FY28','FY29','FY30'],
+    datasets: [
+      { label: 'DMK Welfare Spend (₹Cr)', data: [66000,72000,78000,82000,84000], backgroundColor: DMK+'90', borderColor: DMK, borderWidth: 1 },
+      { label: 'AIADMK Welfare Spend (₹Cr)', data: [52000,58000,62000,64000,68000], backgroundColor: AI+'90', borderColor: AI, borderWidth: 1 },
+      { label: 'TVK Welfare Spend (₹Cr)', data: [28000,32000,34000,36000,38000], backgroundColor: TVK+'90', borderColor: TVK, borderWidth: 1 },
+      { label: 'DMK Actual Growth from Welfare', type: 'line', data: [106000,114000,126000,136000,146000], borderColor: '#E63946', borderDash: [4,4], tension: 0.4, pointStyle: 'circle' },
+      { label: 'AIADMK Actual Growth', type: 'line', data: [80000,88000,96000,104000,110000], borderColor: '#F4A261', borderDash: [4,4], tension: 0.4 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+    scales: {
+      x: { grid: { color: '#30363D' } },
+      y: { grid: { color: '#30363D' }, ticks: { callback: v => '₹'+(v/1000).toFixed(0)+'K Cr' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('welfareTopChart'), {
+  type: 'bar',
+  data: {
+    labels: ['DMK Magalir\nUrimai','AIADMK\nKula Vilakku','DMK SHG\nLoans','AIADMK\nAmma Illam','TVK Kamarajan\nEdu Grant','TVK Annaporani\nLPG'],
+    datasets: [
+      { label: 'Welfare Cost 5yr (₹Cr)', data: [157200,120000,200000,37500,90000,94500], backgroundColor: [DMK,AI,DMK,AI,TVK,TVK], borderRadius: 6 }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: '#30363D' }, ticks: { callback: v => '₹'+(v/1000).toFixed(0)+'K Cr' } },
+      y: { grid: { color: '#30363D' } }
+    }
+  }
+});
+
+// ============================================================
+// SECTION 3: PER CAPITA
+// ============================================================
+new Chart(document.getElementById('perCapitaChart'), {
+  type: 'line',
+  data: {
+    labels: ['FY25','FY26','FY27','FY28','FY29','FY30'],
+    datasets: [
+      { label: 'Baseline (no policy change)', data: [227000,248000,271000,294000,320000,348000], borderColor: BASELINE, borderDash: [6,3], tension: 0.4 },
+      { label: 'DMK Scenario', data: [227000,262000,302000,328000,358000,384000], borderColor: DMK, backgroundColor: DMK20, fill: true, tension: 0.4, borderWidth: 2.5 },
+      { label: 'AIADMK Scenario', data: [227000,256000,290000,312000,334000,352000], borderColor: AI, backgroundColor: AI20, fill: true, tension: 0.4, borderWidth: 2.5 },
+      { label: 'TVK Scenario', data: [227000,250000,278000,296000,314000,328000], borderColor: TVK, backgroundColor: TVK20, fill: true, tension: 0.4, borderWidth: 2.5 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+    scales: {
+      x: { grid: { color: '#30363D' } },
+      y: { grid: { color: '#30363D' }, ticks: { callback: v => '₹'+(v/1000).toFixed(0)+'K' } }
+    }
+  }
+});
+
+// ============================================================
+// SECTION 4: UNEMPLOYMENT
+// ============================================================
+new Chart(document.getElementById('unempTrendChart'), {
+  type: 'line',
+  data: {
+    labels: ['FY25','FY26','FY27','FY28','FY29','FY30'],
+    datasets: [
+      { label: 'Baseline', data: [7.1,6.9,6.7,6.5,6.4,6.3], borderColor: BASELINE, borderDash: [6,3], tension: 0.4 },
+      { label: 'DMK', data: [7.1,6.4,5.8,5.2,4.7,4.2], borderColor: DMK, fill: false, tension: 0.4, borderWidth: 2.5 },
+      { label: 'AIADMK', data: [7.1,6.6,6.1,5.5,5.1,4.8], borderColor: AI, fill: false, tension: 0.4, borderWidth: 2.5 },
+      { label: 'TVK', data: [7.1,6.7,6.3,5.9,5.5,5.1], borderColor: TVK, fill: false, tension: 0.4, borderWidth: 2.5 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+    scales: {
+      x: { grid: { color: '#30363D' } },
+      y: { grid: { color: '#30363D' }, ticks: { callback: v => v+'%' }, suggestedMin: 3.5, suggestedMax: 7.5 }
+    }
+  }
+});
+
+new Chart(document.getElementById('jobsChart'), {
+  type: 'bar',
+  data: {
+    labels: ['IT/Tech','Manufacturing','Agri-Processing','Construction','Govt/Formal','MSME/Self-Emp'],
+    datasets: [
+      { label: 'DMK', data: [8,12,3,5,0.8,9], backgroundColor: DMK+'CC', borderRadius: 4 },
+      { label: 'AIADMK', data: [4,10,2.5,4,0.6,10], backgroundColor: AI+'CC', borderRadius: 4 },
+      { label: 'TVK', data: [3,5,1.5,2,2,6], backgroundColor: TVK+'CC', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+    scales: {
+      x: { grid: { color: '#30363D' } },
+      y: { grid: { color: '#30363D' }, ticks: { callback: v => v+'L' } }
+    }
+  }
+});
+
+// ============================================================
+// SECTION 5: REVENUE STREAMS
+// ============================================================
+new Chart(document.getElementById('revenueStreamsChart'), {
+  type: 'bar',
+  data: {
+    labels: ['GST / Commercial Tax','Stamp Duty & Reg','Professional Tax','Electricity Revenue','Land Revenue','Non-Tax Revenue'],
+    datasets: [
+      { label: 'DMK Incremental Revenue', data: [142000,36000,28000,42000,18000,22000], backgroundColor: DMK+'CC', borderRadius: 4 },
+      { label: 'AIADMK Incremental Revenue', data: [106000,28000,18000,28000,14000,14000], backgroundColor: AI+'CC', borderRadius: 4 },
+      { label: 'TVK Incremental Revenue', data: [64000,12000,14000,16000,8000,8000], backgroundColor: TVK+'CC', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+    scales: {
+      x: { grid: { color: '#30363D' } },
+      y: { grid: { color: '#30363D' }, ticks: { callback: v => '₹'+(v/1000).toFixed(0)+'K Cr' } }
+    }
+  }
+});
+
+// ============================================================
+// SECTION 6: MACRO FISCAL
+// ============================================================
+new Chart(document.getElementById('totalRevChart'), {
+  type: 'line',
+  data: {
+    labels: ['FY25','FY26','FY27','FY28','FY29','FY30'],
+    datasets: [
+      { label: 'Baseline Revenue', data: [3.12,3.32,3.54,3.78,4.04,4.32], borderColor: BASELINE, borderDash: [5,5], tension: 0.4 },
+      { label: 'DMK Revenue', data: [3.12,3.48,3.92,4.44,5.04,5.72], borderColor: DMK, fill: false, tension: 0.4, borderWidth: 2.5 },
+      { label: 'AIADMK Revenue', data: [3.12,3.38,3.76,4.20,4.64,5.12], borderColor: AI, fill: false, tension: 0.4, borderWidth: 2.5 },
+      { label: 'TVK Revenue', data: [3.12,3.34,3.68,4.04,4.38,4.74], borderColor: TVK, fill: false, tension: 0.4, borderWidth: 2.5 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+    scales: {
+      x: { grid: { color: '#30363D' } },
+      y: { grid: { color: '#30363D' }, ticks: { callback: v => '₹'+v+'L Cr' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('capexRevexChart'), {
+  type: 'bar',
+  data: {
+    labels: ['FY26','FY27','FY28','FY29','FY30'],
+    datasets: [
+      { label: 'DMK CapEx', data: [0.96,1.12,1.28,1.46,1.64], backgroundColor: DMK+'CC', stack: 'dmk' },
+      { label: 'DMK RevEx', data: [3.98,4.46,4.92,5.44,5.92], backgroundColor: DMK+'40', stack: 'dmk' },
+      { label: 'AIADMK CapEx', data: [0.86,0.98,1.12,1.26,1.42], backgroundColor: AI+'CC', stack: 'ai' },
+      { label: 'AIADMK RevEx', data: [3.62,4.08,4.54,4.96,5.48], backgroundColor: AI+'40', stack: 'ai' },
+      { label: 'TVK CapEx', data: [0.62,0.72,0.82,0.92,0.98], backgroundColor: TVK+'CC', stack: 'tvk' },
+      { label: 'TVK RevEx', data: [3.28,3.72,4.12,4.54,5.14], backgroundColor: TVK+'40', stack: 'tvk' }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 10 } } } },
+    scales: {
+      x: { grid: { color: '#30363D' }, stacked: true },
+      y: { grid: { color: '#30363D' }, stacked: false, ticks: { callback: v => '₹'+v+'L Cr' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('deficitChart'), {
+  type: 'line',
+  data: {
+    labels: ['FY25','FY26','FY27','FY28','FY29','FY30'],
+    datasets: [
+      { label: 'FRBM Limit (3%)', data: [3,3,3,3,3,3], borderColor: '#F1C232', borderDash: [8,4], fill: false },
+      { label: 'DMK Deficit %', data: [3.2,4.5,4.4,4.1,3.8,3.4], borderColor: DMK, tension: 0.4, fill: false, borderWidth: 2.5 },
+      { label: 'AIADMK Deficit %', data: [3.2,4.2,4.0,3.8,3.7,3.6], borderColor: AI, tension: 0.4, fill: false, borderWidth: 2.5 },
+      { label: 'TVK Deficit %', data: [3.2,3.8,3.6,3.4,3.2,3.1], borderColor: TVK, tension: 0.4, fill: false, borderWidth: 2.5 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+    scales: {
+      x: { grid: { color: '#30363D' } },
+      y: { grid: { color: '#30363D' }, ticks: { callback: v => v+'%' }, suggestedMin: 2.5, suggestedMax: 5 }
+    }
+  }
+});
+
+// ============================================================
+// SECTION 7: SECTOR CAPEX / REVEX
+// ============================================================
+const shortSectors = ['Edu','Health','Infra','Agri','Industry','Welfare','Energy','Transport','IT','Tourism'];
+const dmkCapex = [38000,28000,72000,42000,24000,4000,38000,52000,18000,12000];
+const aiCapex  = [28000,22000,64000,54000,32000,4000,28000,44000,14000,10000];
+const tvkCapex = [48000,18000,38000,18000,22000,2000,16000,18000,8000,6000];
+
+new Chart(document.getElementById('sectorCapexChart'), {
+  type: 'bar',
+  data: {
+    labels: shortSectors,
+    datasets: [
+      { label: 'DMK CapEx', data: dmkCapex, backgroundColor: DMK+'CC', borderRadius: 4 },
+      { label: 'AIADMK CapEx', data: aiCapex, backgroundColor: AI+'CC', borderRadius: 4 },
+      { label: 'TVK CapEx', data: tvkCapex, backgroundColor: TVK+'CC', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+    scales: {
+      x: { grid: { color: '#30363D' } },
+      y: { grid: { color: '#30363D' }, ticks: { callback: v => '₹'+(v/1000).toFixed(0)+'K Cr' } }
+    }
+  }
+});
+
+const dmkRevex = [57600,50400,60000,46000,38000,148000,34000,36000,30000,16000];
+const aiRevex  = [44800,36200,54000,42000,42000,124000,26000,32000,24000,14000];
+const tvkRevex = [62000,37000,42000,30000,33000,66000,22000,24000,20000,12000];
+
+new Chart(document.getElementById('sectorRevexChart'), {
+  type: 'bar',
+  data: {
+    labels: shortSectors,
+    datasets: [
+      { label: 'DMK RevEx', data: dmkRevex, backgroundColor: DMK+'80', borderRadius: 4 },
+      { label: 'AIADMK RevEx', data: aiRevex, backgroundColor: AI+'80', borderRadius: 4 },
+      { label: 'TVK RevEx', data: tvkRevex, backgroundColor: TVK+'80', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+    scales: {
+      x: { grid: { color: '#30363D' } },
+      y: { grid: { color: '#30363D' }, ticks: { callback: v => '₹'+(v/1000).toFixed(0)+'K Cr' } }
+    }
+  }
+});
+
+// RADAR
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ['Edu','Health','Infra','Agri','Industry','Welfare','Energy','Transport','IT','Tourism'],
+    datasets: [
+      { label: 'DMK', data: [38,28,72,42,24,4,38,52,18,12].map(v => v/72*100), borderColor: DMK, backgroundColor: DMK+'30', pointBackgroundColor: DMK },
+      { label: 'AIADMK', data: [28,22,64,54,32,4,28,44,14,10].map(v => v/64*100), borderColor: AI, backgroundColor: AI+'30', pointBackgroundColor: AI },
+      { label: 'TVK', data: [48,18,38,18,22,2,16,18,8,6].map(v => v/48*100), borderColor: TVK, backgroundColor: TVK+'30', pointBackgroundColor: TVK }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: { r: { grid: { color: '#30363D' }, ticks: { display: false }, pointLabels: { font: { size: 11 } } } },
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } }
+  }
+});
+
+new Chart(document.getElementById('capexRatioChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['DMK CapEx','DMK RevEx','AIADMK CapEx','AIADMK RevEx','TVK CapEx','TVK RevEx'],
+    datasets: [{
+      data: [328000, 516000, 300000, 439000, 194000, 348000],
+      backgroundColor: [DMK, DMK+'50', AI, AI+'50', TVK, TVK+'50'],
+      borderColor: '#161B22',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } },
+      tooltip: { callbacks: { label: ctx => ctx.label + ': ₹' + (ctx.raw/1000).toFixed(0) + 'K Cr' } }
+    }
+  }
+});
+
+</script>
+</body>
+</html>

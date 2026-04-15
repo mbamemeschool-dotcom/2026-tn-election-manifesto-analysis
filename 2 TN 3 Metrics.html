@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Nadu — 3 Metrics: Actual vs Trend with Political Era | FY2000–FY2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#07090f;color:#c2ccdf;font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.65}
+
+/* ─── PAGE HEADER ─── */
+.pg-header{
+  padding:48px 44px 36px;
+  background:radial-gradient(ellipse 80% 50% at 50% -5%,rgba(77,124,254,.065),transparent 65%);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#4d7cfe;display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.eyebrow::before{content:'';width:16px;height:1px;background:#4d7cfe}
+h1{font-family:'Fraunces',serif;font-size:clamp(28px,4vw,52px);font-weight:900;line-height:1.04;letter-spacing:-2px;color:#fff;margin-bottom:10px}
+.pg-sub{font-size:14px;color:#5e6680;max-width:740px;margin-bottom:26px;line-height:1.75}
+
+/* ─── LEGEND ─── */
+.legend-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.lg{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#7888a4}
+.lg-solid{width:26px;height:3px;border-radius:2px}
+.lg-dash{width:26px;height:0;border-top:2.5px dashed;opacity:.9}
+.lg-sq{width:12px;height:12px;border-radius:3px;opacity:.75}
+.lg-sep{width:1px;height:14px;background:rgba(255,255,255,.08);flex-shrink:0}
+/* Party swatches */
+.lg-dmk{width:14px;height:14px;border-radius:3px;background:rgba(230,57,70,.5);border:1px solid rgba(230,57,70,.7)}
+.lg-admk{width:14px;height:14px;border-radius:3px;background:rgba(0,188,212,.4);border:1px solid rgba(0,188,212,.65)}
+
+/* ─── METRIC SECTIONS ─── */
+.metric-section{padding:36px 44px 32px;border-bottom:1px solid rgba(255,255,255,.055)}
+.metric-section:last-child{border-bottom:none}
+.metric-tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#3d4460;margin-bottom:6px}
+h2{font-family:'Fraunces',serif;font-size:clamp(18px,2.5vw,26px);font-weight:700;color:#fff;letter-spacing:-.5px;margin-bottom:3px}
+.sh-sub{font-size:11.5px;color:#5e6680;max-width:680px;line-height:1.6;margin-bottom:14px}
+
+/* KPI chips */
+.kpi-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.kpi{display:inline-flex;flex-direction:column;padding:9px 14px;border-radius:8px;border:1px solid;min-width:118px}
+.kpi-lbl{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.kpi-val{font-family:'Fraunces',serif;font-size:18px;font-weight:700;line-height:1}
+.kpi-note{font-size:10px;opacity:.68;margin-top:3px}
+.kpi-pos{background:rgba(45,224,138,.07);border-color:rgba(45,224,138,.25);color:#2de08a}
+.kpi-neg{background:rgba(230,57,70,.07);border-color:rgba(230,57,70,.25);color:#e63946}
+.kpi-neu{background:rgba(245,184,0,.07);border-color:rgba(245,184,0,.25);color:#f5b800}
+.kpi-gry{background:rgba(100,120,160,.06);border-color:rgba(100,120,160,.18);color:#8090b0}
+
+/* Chart wraps */
+.main-wrap{position:relative;height:340px;width:100%;margin-bottom:0}
+.divider-bar{display:flex;align-items:center;gap:10px;padding:8px 0 4px}
+.db-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#3d4460;white-space:nowrap}
+.db-line{flex:1;height:1px;background:rgba(255,255,255,.04)}
+.db-pos{font-size:9px;font-weight:700;color:#2de08a}
+.db-neg{font-size:9px;font-weight:700;color:#e63946}
+.diff-wrap{position:relative;height:130px;width:100%}
+
+/* ─── SOURCE ─── */
+.source-bar{padding:18px 44px;font-size:10.5px;color:#2e3450;line-height:1.8;border-top:1px solid rgba(255,255,255,.04)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:760px){
+  .pg-header,.metric-section,.source-bar{padding-left:20px;padding-right:20px}
+  .main-wrap{height:280px}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ PAGE HEADER ════ -->
+<header class="pg-header">
+  <div class="eyebrow">Tamil Nadu · Scenario Analysis · FY2000–FY2026</div>
+  <h1>Actual vs Historical Trend<br>with Political Era Context</h1>
+  <p class="pg-sub">
+    Trend line = FY2000–FY2020 CAGR projected forward unchanged. Coloured fill between lines shows favourable (green) vs unfavourable (red) gaps.
+    Background shading shows which party ruled — <strong style="color:#e63946">DMK in red</strong>, <strong style="color:#00bcd4">AIADMK in cyan</strong>.
+    Dashed verticals mark each state election year.
+  </p>
+  <div class="legend-wrap">
+    <div class="lg"><div class="lg-solid" style="background:#4d7cfe"></div> Actual value</div>
+    <div class="lg"><div class="lg-dash" style="border-color:#f5b800"></div> Trend (CAGR extended)</div>
+    <div class="lg-sep"></div>
+    <div class="lg"><div class="lg-sq" style="background:#2de08a"></div> Actual better than trend</div>
+    <div class="lg"><div class="lg-sq" style="background:#e63946"></div> Actual worse than trend</div>
+    <div class="lg-sep"></div>
+    <div class="lg"><div class="lg-dmk"></div> DMK rule</div>
+    <div class="lg"><div class="lg-admk"></div> AIADMK rule</div>
+    <div class="lg-sep"></div>
+    <div class="lg" style="color:#3d4460">% = (actual − trend) ÷ trend × 100</div>
+  </div>
+</header>
+
+
+<!-- ═══ METRIC 1 — FORMAL JOBS ═══ -->
+<section class="metric-section">
+  <div class="metric-tag">Metric 01 of 03 · EPFO Net Additions</div>
+  <h2>Formal Jobs Created (Lakh)</h2>
+  <p class="sh-sub">CAGR FY00–FY20 = <strong style="color:#f5b800">+7.85%/yr</strong>. Higher is better — green fill means actual outpaces historical trend.</p>
+  <div class="kpi-row">
+    <div class="kpi kpi-gry"><div class="kpi-lbl">FY00 Anchor</div><div class="kpi-val">1.5L</div><div class="kpi-note">Actual = Trend start</div></div>
+    <div class="kpi kpi-gry"><div class="kpi-lbl">FY20 Anchor</div><div class="kpi-val">6.8L</div><div class="kpi-note">Actual = Trend end</div></div>
+    <div class="kpi kpi-neg"><div class="kpi-lbl">FY21 COVID</div><div class="kpi-val">−61.8%</div><div class="kpi-note">2.8L vs 7.3L trend</div></div>
+    <div class="kpi kpi-pos"><div class="kpi-lbl">FY22 Rebound</div><div class="kpi-val">+61.8%</div><div class="kpi-note">12.8L vs 7.9L trend</div></div>
+    <div class="kpi kpi-pos"><div class="kpi-lbl">FY25 Premium</div><div class="kpi-val">+71.3%</div><div class="kpi-note">17.0L vs 9.9L trend</div></div>
+  </div>
+  <div class="main-wrap"><canvas id="c_jobs_main" role="img" aria-label="Formal jobs actual vs trend with political era background"></canvas></div>
+  <div class="divider-bar">
+    <span class="db-label">Gap — % vs trend</span>
+    <div class="db-line"></div>
+    <span class="db-pos">▲ above trend (good)</span>&nbsp;&nbsp;
+    <span class="db-neg">▼ below trend (bad)</span>
+  </div>
+  <div class="diff-wrap"><canvas id="c_jobs_diff" role="img" aria-label="Formal jobs % difference from trend"></canvas></div>
+</section>
+
+
+<!-- ═══ METRIC 2 — YOUTH UNEMPLOYMENT ═══ -->
+<section class="metric-section">
+  <div class="metric-tag">Metric 02 of 03 · PLFS / NSSO · Ages 15–29</div>
+  <h2>Youth Unemployment Rate (%)</h2>
+  <p class="sh-sub">CAGR FY00–FY20 = <strong style="color:#f5b800">+0.28%/yr</strong> (near-flat trend). <em>Lower is better</em> — green fill means actual unemployment is below the trend (fewer jobless than historical norm).</p>
+  <div class="kpi-row">
+    <div class="kpi kpi-gry"><div class="kpi-lbl">FY00 Anchor</div><div class="kpi-val">17.5%</div><div class="kpi-note">Actual = Trend start</div></div>
+    <div class="kpi kpi-gry"><div class="kpi-lbl">FY20 Anchor</div><div class="kpi-val">18.5%</div><div class="kpi-note">Actual = Trend end</div></div>
+    <div class="kpi kpi-neg"><div class="kpi-lbl">FY21 COVID Spike</div><div class="kpi-val">+25.1%</div><div class="kpi-note">23.2% vs 18.6% trend</div></div>
+    <div class="kpi kpi-pos"><div class="kpi-lbl">FY25 Best Ever</div><div class="kpi-val">−21.1%</div><div class="kpi-note">14.8% vs 18.8% trend</div></div>
+    <div class="kpi kpi-pos"><div class="kpi-lbl">FY26E Trend</div><div class="kpi-val">18.8%</div><div class="kpi-note">Actual est. 13.5% (−28%)</div></div>
+  </div>
+  <div class="main-wrap"><canvas id="c_unemp_main" role="img" aria-label="Youth unemployment actual vs trend with political era background"></canvas></div>
+  <div class="divider-bar">
+    <span class="db-label">Gap — % vs trend</span>
+    <div class="db-line"></div>
+    <span class="db-pos">▼ below trend = good (lower unemployment)</span>&nbsp;&nbsp;
+    <span class="db-neg">▲ above trend = bad (higher unemployment)</span>
+  </div>
+  <div class="diff-wrap"><canvas id="c_unemp_diff" role="img" aria-label="Youth unemployment % difference from trend"></canvas></div>
+</section>
+
+
+<!-- ═══ METRIC 3 — PER CAPITA NSDP ═══ -->
+<section class="metric-section">
+  <div class="metric-tag">Metric 03 of 03 · MOSPI / RBI · Current Prices · ₹ Thousands</div>
+  <h2>Per Capita NSDP (₹ Thousands)</h2>
+  <p class="sh-sub">CAGR FY00–FY20 = <strong style="color:#f5b800">+12.14%/yr</strong>. Higher is better — green fill means income grew faster than historical norm. COVID briefly pulled it below; crossed back above trend in FY23.</p>
+  <div class="kpi-row">
+    <div class="kpi kpi-gry"><div class="kpi-lbl">FY00 Anchor</div><div class="kpi-val">₹18.5K</div><div class="kpi-note">Actual = Trend start</div></div>
+    <div class="kpi kpi-gry"><div class="kpi-lbl">FY20 Anchor</div><div class="kpi-val">₹183K</div><div class="kpi-note">Actual = Trend end</div></div>
+    <div class="kpi kpi-neg"><div class="kpi-lbl">FY21 COVID</div><div class="kpi-val">−10.3%</div><div class="kpi-note">₹184K vs ₹205K trend</div></div>
+    <div class="kpi kpi-neg"><div class="kpi-lbl">FY22 Still Below</div><div class="kpi-val">−7.9%</div><div class="kpi-note">₹212K vs ₹230K trend</div></div>
+    <div class="kpi kpi-pos"><div class="kpi-lbl">FY25 Above Trend</div><div class="kpi-val">+11.5%</div><div class="kpi-note">₹362K vs ₹325K trend</div></div>
+  </div>
+  <div class="main-wrap"><canvas id="c_nsdp_main" role="img" aria-label="Per capita NSDP actual vs trend with political era background"></canvas></div>
+  <div class="divider-bar">
+    <span class="db-label">Gap — % vs trend</span>
+    <div class="db-line"></div>
+    <span class="db-pos">▲ above trend (good)</span>&nbsp;&nbsp;
+    <span class="db-neg">▼ below trend (bad)</span>
+  </div>
+  <div class="diff-wrap"><canvas id="c_nsdp_diff" role="img" aria-label="Per capita NSDP % difference from trend"></canvas></div>
+</section>
+
+
+<div class="source-bar">
+  <strong>Sources:</strong> EPFO payroll bulletins · PLFS Annual Reports 2017–24 (MOSPI) · NSSO employment surveys (pre-2017) · RBI Handbook of Statistics · StatisticsTimes / NITI Aayog state profiles &nbsp;|&nbsp;
+  <strong>Trend:</strong> CAGR of FY2000–FY2020 projected forward at the same constant rate &nbsp;|&nbsp;
+  <strong>Political:</strong> DMK (Karunanidhi) FY00–01, FY07–11; MK Stalin FY22–26E &nbsp;|&nbsp; AIADMK (Jayalalithaa) FY02–06, FY12–16; EPS FY17–21
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+Chart.defaults.color       = '#5e6680';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.04)';
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size   = 11;
+
+// ── LABELS & CONSTANTS ─────────────────────────────────
+const LABELS = [
+  'FY00','FY01','FY02','FY03','FY04','FY05','FY06',
+  'FY07','FY08','FY09','FY10','FY11','FY12','FY13',
+  'FY14','FY15','FY16','FY17','FY18','FY19','FY20',
+  'FY21','FY22','FY23','FY24','FY25','FY26E'
+];
+const N    = 27;
+const GAPS = 26; // for line charts: N-1 gaps between ticks
+
+// ── RAW DATA ───────────────────────────────────────────
+const JOBS_ACT  = [1.5,1.8,1.2,1.5,2.0,2.5,3.0,3.5,4.2,2.5,3.5,4.0,4.2,4.5,4.8,5.0,5.2,6.0,7.2,8.5,6.8,2.8,12.8,14.5,15.8,17.0,18.5];
+const UNEMP_ACT = [17.5,17.8,18.0,17.5,17.2,16.8,16.5,17.2,18.0,19.5,19.2,18.8,18.2,18.8,18.5,18.2,18.2,18.8,20.5,19.2,18.5,23.2,19.8,17.5,16.2,14.8,13.5];
+const NSDP_ACT  = [18.5,20.8,22.5,24.8,28.2,32.0,37.5,45.2,54.8,62.5,73.2,87.5,96.8,107.2,119.5,127.8,129.0,141.0,155.0,171.0,183.0,184.0,212.0,271.0,315.0,362.0,410.0];
+
+// ── TREND & DIFF ───────────────────────────────────────
+function buildTrend(d) {
+  const g = Math.pow(d[20] / d[0], 1 / 20) - 1;
+  return LABELS.map((_, i) => parseFloat((d[0] * Math.pow(1 + g, i)).toFixed(3)));
+}
+function buildDiff(act, trd) {
+  return act.map((a, i) => parseFloat(((a - trd[i]) / trd[i] * 100).toFixed(1)));
+}
+
+const JOBS_TRD  = buildTrend(JOBS_ACT);
+const UNEMP_TRD = buildTrend(UNEMP_ACT);
+const NSDP_TRD  = buildTrend(NSDP_ACT);
+const JOBS_DIFF  = buildDiff(JOBS_ACT, JOBS_TRD);
+const UNEMP_DIFF = buildDiff(UNEMP_ACT, UNEMP_TRD);
+const NSDP_DIFF  = buildDiff(NSDP_ACT, NSDP_TRD);
+
+// ── COLOURS ────────────────────────────────────────────
+const C = {
+  TREND:      '#f5b800',
+  GOOD_FILL:  'rgba(45,224,138,0.16)',
+  BAD_FILL:   'rgba(230,57,70,0.16)',
+  GOOD_LBL:   'rgba(45,224,138,0.95)',
+  BAD_LBL:    'rgba(230,57,70,0.95)',
+  GOOD_BAR:   'rgba(45,224,138,0.72)',
+  BAD_BAR:    'rgba(230,57,70,0.68)',
+  GOOD_BD:    '#2de08a',
+  BAD_BD:     '#e63946',
+  GRID:       'rgba(255,255,255,0.04)',
+  TXT:        '#5e6680',
+  PILL_BG:    'rgba(7,9,15,0.82)',
+  // Political parties
+  DMK_BG:     'rgba(220,48,60,0.13)',
+  DMK_TOP:    'rgba(220,48,60,0.75)',
+  DMK_ELEC:   'rgba(220,48,60,0.90)',
+  DMK_CM:     'rgba(220,48,60,0.50)',
+  ADMK_BG:    'rgba(0,188,212,0.11)',
+  ADMK_TOP:   'rgba(0,188,212,0.65)',
+  ADMK_ELEC:  'rgba(0,188,212,0.90)',
+  ADMK_CM:    'rgba(0,188,212,0.50)',
+  COVID_BG:   'rgba(255,200,0,0.13)',
+  ELEC_LINE:  'rgba(255,255,255,0.20)',
+};
+
+// ── POLITICAL ERA ZONES ───────────────────────────────
+// f/t = from/to index (0-based). Transitions at midpoints.
+const ZONES = [
+  { f:0,    t:1,    lbl:'DMK',    cm:'Karunanidhi',          bgC:C.DMK_BG,   topC:C.DMK_TOP,  cmC:C.DMK_CM  },
+  { f:2,    t:6,    lbl:'AIADMK', cm:'Jayalalithaa',          bgC:C.ADMK_BG,  topC:C.ADMK_TOP, cmC:C.ADMK_CM },
+  { f:7,    t:11,   lbl:'DMK',    cm:'Karunanidhi',          bgC:C.DMK_BG,   topC:C.DMK_TOP,  cmC:C.DMK_CM  },
+  { f:12,   t:21,   lbl:'AIADMK', cm:'Jayalalithaa → EPS',  bgC:C.ADMK_BG,  topC:C.ADMK_TOP, cmC:C.ADMK_CM },
+  { f:22,   t:26,   lbl:'DMK',    cm:'MK Stalin',            bgC:C.DMK_BG,   topC:C.DMK_TOP,  cmC:C.DMK_CM  },
+];
+// Election year lines drawn at midpoints between adjacent indices
+const ELEC_LINES = [1.5, 6.5, 11.5, 16.5, 21.5];
+
+// ── POLITICAL BACKGROUND PLUGIN ───────────────────────
+// Draws party backgrounds (beforeDraw), then labels + election lines (afterDraw).
+// Applied to MAIN line charts only.
+function makeBgPlugin() {
+  return {
+    id: 'bgPlugin_' + (Math.random()*1e6|0),
+
+    beforeDraw(chart) {
+      const { ctx, chartArea: ca } = chart;
+      if (!ca) return;
+      const { left, right, top, bottom } = ca;
+      const W    = right - left;
+      const step = W / GAPS;
+
+      ctx.save();
+
+      // 1. Party background fills
+      ZONES.forEach(z => {
+        // Use midpoints for smooth transitions
+        const x0 = z.f === 0 ? left : left + (z.f - 0.5) * step;
+        const x1 = z.t === GAPS ? right : left + (z.t + 0.5) * step;
+        ctx.fillStyle = z.bgC;
+        ctx.fillRect(Math.max(left, x0), top, Math.min(right, x1) - Math.max(left, x0), bottom - top);
+      });
+
+      // 2. Top accent stripe per zone (2px)
+      ZONES.forEach(z => {
+        const x0 = z.f === 0 ? left : left + (z.f - 0.5) * step;
+        const x1 = z.t === GAPS ? right : left + (z.t + 0.5) * step;
+        ctx.fillStyle = z.topC;
+        ctx.fillRect(Math.max(left, x0), top, Math.min(right, x1) - Math.max(left, x0), 2);
+      });
+
+      // 3. COVID highlight
+      {
+        const cx0 = left + 20.5 * step;
+        const cx1 = left + 21.5 * step;
+        ctx.fillStyle = C.COVID_BG;
+        ctx.fillRect(Math.max(left, cx0), top, Math.min(right, cx1) - Math.max(left, cx0), bottom - top);
+      }
+
+      // 4. Election dashed vertical lines
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = C.ELEC_LINE;
+      ctx.lineWidth = 1.5;
+      ELEC_LINES.forEach(xi => {
+        const px = left + xi * step;
+        if (px < left || px > right) return;
+        ctx.beginPath();
+        ctx.moveTo(px, top);
+        ctx.lineTo(px, bottom);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      ctx.restore();
+    },
+
+    afterDraw(chart) {
+      const { ctx, chartArea: ca } = chart;
+      if (!ca) return;
+      const { left, right, top } = ca;
+      const W    = right - left;
+      const step = W / GAPS;
+
+      ctx.save();
+
+      // Party name labels at the top of each zone
+      ZONES.forEach(z => {
+        const x0 = z.f === 0 ? left : left + (z.f - 0.5) * step;
+        const x1 = z.t === GAPS ? right : left + (z.t + 0.5) * step;
+        const zW  = Math.min(right, x1) - Math.max(left, x0);
+        const xMid = Math.max(left, x0) + zW / 2;
+        if (zW < 24) return;
+
+        // Party name
+        ctx.font = '700 10px "DM Sans",sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = z.topC;
+        ctx.fillText(z.lbl, xMid, top + 7);
+
+        // CM name (only if wide enough)
+        if (zW > 90) {
+          ctx.font = '400 9px "DM Sans",sans-serif';
+          ctx.fillStyle = z.cmC;
+          ctx.fillText(z.cm, xMid, top + 21);
+        }
+      });
+
+      // Election year labels just below x-axis (after axis drawn)
+      const elecYears = ['2001','2006','2011','2016','2021'];
+      ctx.font = '700 8.5px "DM Sans",sans-serif';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      ELEC_LINES.forEach((xi, idx) => {
+        const px = left + xi * step;
+        ctx.textAlign = 'center';
+        // Draw below chart (in the axis area)
+        ctx.fillText('▲ ' + elecYears[idx], px, ca.bottom + 22);
+      });
+
+      // COVID label
+      const covidX = left + 21 * step;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255,200,0,0.75)';
+      ctx.font = '700 9px "DM Sans",sans-serif';
+      ctx.fillText('COVID', covidX, top + 36);
+
+      ctx.restore();
+    }
+  };
+}
+
+// ── SCENARIO FILL + % LABEL PLUGIN ───────────────────
+// higherIsBetter: true = jobs/nsdp, false = unemployment
+function makeFillPlugin(actData, trdData, diffData, higherIsBetter) {
+  return {
+    id: 'fillPlugin_' + (Math.random()*1e6|0),
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea: ca } = chart;
+      if (!ca) return;
+
+      const m0 = chart.getDatasetMeta(0); // actual dataset
+      const m1 = chart.getDatasetMeta(1); // trend dataset
+
+      ctx.save();
+
+      // 1. Fill polygon between lines, segment by segment
+      for (let i = 0; i < N - 1; i++) {
+        const pA0 = m0.data[i], pA1 = m0.data[i + 1];
+        const pT0 = m1.data[i], pT1 = m1.data[i + 1];
+        const avg  = (diffData[i] + diffData[i + 1]) / 2;
+        const good = higherIsBetter ? avg >= 0 : avg <= 0;
+        ctx.fillStyle = good ? C.GOOD_FILL : C.BAD_FILL;
+        ctx.beginPath();
+        ctx.moveTo(pA0.x, pA0.y);
+        ctx.lineTo(pA1.x, pA1.y);
+        ctx.lineTo(pT1.x, pT1.y);
+        ctx.lineTo(pT0.x, pT0.y);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 2. % labels inside the gap
+      ctx.font = '600 9px "DM Sans",sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+
+      for (let i = 0; i < N; i++) {
+        const pA   = m0.data[i];
+        const pT   = m1.data[i];
+        const gap  = Math.abs(pA.y - pT.y);
+        if (gap < 11) continue;
+
+        const yMid = (pA.y + pT.y) / 2;
+        const d    = diffData[i];
+        const good = higherIsBetter ? d >= 0 : d <= 0;
+        const txt  = (d >= 0 ? '+' : '') + d.toFixed(0) + '%';
+
+        // pill
+        const tw = ctx.measureText(txt).width;
+        ctx.fillStyle = C.PILL_BG;
+        ctx.beginPath();
+        ctx.roundRect(pA.x - tw / 2 - 5, yMid - 7, tw + 10, 14, 3);
+        ctx.fill();
+
+        ctx.fillStyle = good ? C.GOOD_LBL : C.BAD_LBL;
+        ctx.fillText(txt, pA.x, yMid);
+      }
+
+      ctx.restore();
+    }
+  };
+}
+
+// ── TOOLTIP BASE ──────────────────────────────────────
+const TT_BASE = {
+  backgroundColor: '#0a0c14',
+  borderColor: 'rgba(255,255,255,0.1)',
+  borderWidth: 1,
+  padding: 12,
+  titleColor: '#fff',
+  bodyColor: '#9ca3af',
+  titleFont: { family: "'DM Sans',sans-serif", weight: '700' },
+  bodyFont:  { family: "'JetBrains Mono',monospace", size: 11 },
+};
+
+// ── MAIN CHART OPTIONS ────────────────────────────────
+function mainOpts(yFmt, yTitle, diffData, higherIsBetter) {
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 850, easing: 'easeInOutQuart' },
+    interaction: { mode: 'index', intersect: false },
+    layout: { padding: { bottom: 28 } }, // space for election year labels
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        ...TT_BASE,
+        callbacks: {
+          title: c => c[0].label,
+          label: c => {
+            const i = c.dataIndex;
+            const d = diffData[i];
+            const sign = d >= 0 ? '+' : '';
+            const good = higherIsBetter ? d >= 0 : d <= 0;
+            if (c.datasetIndex === 0) return `  Actual:  ${yFmt(c.raw)}`;
+            return `  Trend:   ${yFmt(c.raw)}   ${good?'✓':'✗'} ${sign}${d.toFixed(1)}%`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: C.GRID },
+        ticks: { display: false }
+      },
+      y: {
+        grid: { color: C.GRID },
+        ticks: { color: C.TXT, callback: yFmt },
+        title: { display: true, text: yTitle, color: C.TXT, font: { size: 11 } },
+        border: { dash: [3, 3] }
+      }
+    }
+  };
+}
+
+// ── DIFF CHART OPTIONS ────────────────────────────────
+function diffOpts(higherIsBetter, diffData) {
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 850, easing: 'easeInOutQuart' },
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        ...TT_BASE,
+        callbacks: {
+          title: c => c[0].label,
+          label: c => {
+            const d = c.raw;
+            const sign = d >= 0 ? '+' : '';
+            const good = higherIsBetter ? d >= 0 : d <= 0;
+            return `  Gap: ${sign}${d.toFixed(1)}%  ${good ? '(favourable)' : '(unfavourable)'}`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: C.GRID },
+        ticks: {
+          color: C.TXT, maxRotation: 45, minRotation: 45,
+          font: { size: 10 }, autoSkip: false
+        }
+      },
+      y: {
+        grid: { color: C.GRID },
+        border: { dash: [3, 3] },
+        ticks: {
+          color: C.TXT, font: { size: 10 },
+          callback: v => (v >= 0 ? '+' : '') + v.toFixed(0) + '%'
+        },
+        title: { display: true, text: '% vs trend', color: C.TXT, font: { size: 10 } }
+      }
+    }
+  };
+}
+
+// ── DATASET BUILDERS ─────────────────────────────────
+function lineDS(data, color) {
+  return {
+    label: 'Actual',
+    data,
+    borderColor: color,
+    backgroundColor: 'transparent',
+    borderWidth: 2.5,
+    fill: false,
+    tension: 0.35,
+    pointBackgroundColor: data.map((_, i) => i === N-1 ? 'transparent' : color),
+    pointBorderColor:     data.map((_, i) => i === N-1 ? color : 'transparent'),
+    pointBorderWidth: 2,
+    pointRadius:     data.map((_, i) => {
+      if (i === 21) return 6;   // COVID spike
+      if (i === N-1) return 5;  // projected end
+      return 3;
+    }),
+    pointHoverRadius: 7,
+    segment: { borderDash: ctx => ctx.p0DataIndex >= N-2 ? [6,4] : [] }
+  };
+}
+
+function trendDS(data) {
+  return {
+    label: 'Trend',
+    data,
+    borderColor: C.TREND,
+    backgroundColor: 'transparent',
+    borderWidth: 2,
+    borderDash: [7, 4],
+    fill: false,
+    tension: 0.35,
+    pointRadius: 0,
+    pointHoverRadius: 5,
+    pointHoverBackgroundColor: C.TREND,
+  };
+}
+
+function diffBarDS(diffData, higherIsBetter) {
+  return [{
+    label: '% vs trend',
+    data: diffData,
+    backgroundColor: diffData.map(d => (higherIsBetter ? d >= 0 : d <= 0) ? C.GOOD_BAR : C.BAD_BAR),
+    borderColor:     diffData.map(d => (higherIsBetter ? d >= 0 : d <= 0) ? C.GOOD_BD  : C.BAD_BD),
+    borderWidth: 1,
+    borderRadius: 3,
+    borderSkipped: false,
+  }];
+}
+
+// ── BUILD ALL 6 CHARTS ────────────────────────────────
+// JOBS main
+new Chart(
+  document.getElementById('c_jobs_main').getContext('2d'),
+  {
+    type: 'line',
+    data: { labels: LABELS, datasets: [lineDS(JOBS_ACT,'#4d7cfe'), trendDS(JOBS_TRD)] },
+    options: mainOpts(v => v.toFixed(1)+'L', 'Lakh (EPFO net additions)', JOBS_DIFF, true),
+    plugins: [makeBgPlugin(), makeFillPlugin(JOBS_ACT, JOBS_TRD, JOBS_DIFF, true)]
+  }
+);
+// JOBS diff
+new Chart(
+  document.getElementById('c_jobs_diff').getContext('2d'),
+  { type:'bar', data:{labels:LABELS, datasets:diffBarDS(JOBS_DIFF,true)}, options:diffOpts(true,JOBS_DIFF) }
+);
+
+// UNEMP main
+new Chart(
+  document.getElementById('c_unemp_main').getContext('2d'),
+  {
+    type: 'line',
+    data: { labels: LABELS, datasets: [lineDS(UNEMP_ACT,'#f5b800'), trendDS(UNEMP_TRD)] },
+    options: mainOpts(v => v.toFixed(1)+'%', 'Youth unemployment % (15–29)', UNEMP_DIFF, false),
+    plugins: [makeBgPlugin(), makeFillPlugin(UNEMP_ACT, UNEMP_TRD, UNEMP_DIFF, false)]
+  }
+);
+// UNEMP diff
+new Chart(
+  document.getElementById('c_unemp_diff').getContext('2d'),
+  { type:'bar', data:{labels:LABELS, datasets:diffBarDS(UNEMP_DIFF,false)}, options:diffOpts(false,UNEMP_DIFF) }
+);
+
+// NSDP main
+new Chart(
+  document.getElementById('c_nsdp_main').getContext('2d'),
+  {
+    type: 'line',
+    data: { labels: LABELS, datasets: [lineDS(NSDP_ACT,'#2de08a'), trendDS(NSDP_TRD)] },
+    options: mainOpts(
+      v => v >= 100 ? '₹'+(v/100).toFixed(2)+'L' : '₹'+v.toFixed(0)+'K',
+      'Per capita NSDP (₹ thousands, current prices)',
+      NSDP_DIFF, true
+    ),
+    plugins: [makeBgPlugin(), makeFillPlugin(NSDP_ACT, NSDP_TRD, NSDP_DIFF, true)]
+  }
+);
+// NSDP diff
+new Chart(
+  document.getElementById('c_nsdp_diff').getContext('2d'),
+  { type:'bar', data:{labels:LABELS, datasets:diffBarDS(NSDP_DIFF,true)}, options:diffOpts(true,NSDP_DIFF) }
+);
+</script>
+</body>
+</html>
